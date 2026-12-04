@@ -14,6 +14,31 @@ export interface SkillGuide {
 }
 
 export const SKILL_GUIDES: Record<string, SkillGuide> = {
+  "af-s3": {
+    summary: "Làm quen với các chữ cái còn lại trong bảng chữ cái.",
+    homeActivity:
+      "Chọn một chữ mỗi ngày, cùng bé tìm chữ đó trên lịch, bao bì hoặc biển hiệu.",
+  },
+  "nk-s3": {
+    summary: "Thêm và bớt trong phạm vi 10 bằng đồ vật thật.",
+    homeActivity:
+      "Dùng hạt, kẹo hoặc đồ chơi: thêm vào, lấy bớt ra và hỏi bé còn lại bao nhiêu.",
+  },
+  "iq-s3": {
+    summary: "Suy luận qua đặc điểm của hình, nhóm đồ vật và dãy số.",
+    homeActivity:
+      "Đố bé: “Thứ gì có ba cạnh? Thứ gì tròn?” rồi cùng tìm đồ vật như vậy trong nhà.",
+  },
+  "mg-s3": {
+    summary: "Ghi nhớ số lượng, màu sắc và thứ tự dài hơn.",
+    homeActivity:
+      "Xếp 4–5 đồ chơi thành hàng, cho bé nhìn rồi xáo trộn, nhờ bé xếp lại như cũ.",
+  },
+  "ei-s3": {
+    summary: "Làm quen số đếm 1–5 và tên hình bằng tiếng Anh.",
+    homeActivity:
+      "Khi đếm đồ vật, đếm thêm một lần bằng tiếng Anh: one, two, three…",
+  },
   "af-s1": {
     summary: "Nhận ra hình dáng một số chữ cái quen thuộc.",
     homeActivity:

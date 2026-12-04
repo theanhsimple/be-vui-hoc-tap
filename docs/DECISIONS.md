@@ -177,6 +177,9 @@ Two more lessons per skill (56 lessons, 222 questions; new lessons have 5 questi
 ### D-058 · 2026-11-27 · Approved — Offline support in the device edition
 `scripts/build-sw.mjs` writes a versioned service worker that precaches every page, asset and RSC payload (~13 MB, ~1000 files); pages are network-first (fresh when online), static assets cache-first; old caches are removed on activation. Server edition unaffected.
 
+### D-059 · 2026-12-04 · Approved (product owner: "tiếp tục thêm bài học và cải tiến, chủ động") — Content release 3 and milestone badges
+A third skill in five worlds — Bảng chữ cái (the rest of the Vietnamese alphabet), Thêm và bớt (adding/taking away within 10 with pictures, missing numbers), Suy luận (shape features, categories, number patterns), Nhớ nhiều hơn (remember quantities, colours, five-item order, number cards), Numbers & shapes (English 1–5 and shape names) — plus four more challenges: 80 lessons, 340 questions (`src/data/demo/expansion3.ts`, keys derived; new semantic tests for sums, differences, missing numbers, remembered quantities, shape features, English numbers). Five effort-based badges (2 lessons in IQ Castle / English Island, 10 and 30 lessons, all 7 worlds), still no scores or rankings. Display fixes found while checking: long glyphs ("2 + 1", "6 7 ? 9") are sized to fit; a single remembered group gets a large tile so it can be counted. Draft content pending education review (P-4).
+
 ## Pending decisions
 
 | ID | Question | Owner |

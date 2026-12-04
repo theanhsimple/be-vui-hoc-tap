@@ -90,6 +90,64 @@ export const REWARDS: readonly RewardDefinition[] = [
       target: 1,
     }),
   },
+  {
+    id: "little-thinker",
+    name: "Nhà tư duy nhí",
+    nameEn: "Little Thinker",
+    criteria: "Hoàn thành 2 bài ở Lâu Đài Tư Duy",
+    illustration: "badge.little-thinker",
+    progress: (p) => ({
+      current: Math.min(completedIn(p, "iq-castle"), 2),
+      target: 2,
+    }),
+  },
+  {
+    id: "english-friend",
+    name: "Bạn nhỏ tiếng Anh",
+    nameEn: "English Friend",
+    criteria: "Hoàn thành 2 bài ở Đảo Tiếng Anh",
+    illustration: "badge.english-friend",
+    progress: (p) => ({
+      current: Math.min(completedIn(p, "english-island"), 2),
+      target: 2,
+    }),
+  },
+  {
+    id: "hard-worker",
+    name: "Bé chăm chỉ",
+    nameEn: "Hard Worker",
+    criteria: "Hoàn thành 10 bài học",
+    illustration: "badge.hard-worker",
+    progress: (p) => ({
+      current: Math.min(Object.keys(p.lessons).length, 10),
+      target: 10,
+    }),
+  },
+  {
+    id: "world-traveler",
+    name: "Nhà du hành",
+    nameEn: "World Traveler",
+    criteria: "Học ở cả 7 thế giới",
+    illustration: "badge.world-traveler",
+    progress: (p) => ({
+      current: Math.min(
+        new Set(Object.values(p.lessons).map((l) => l.worldId)).size,
+        7,
+      ),
+      target: 7,
+    }),
+  },
+  {
+    id: "super-learner",
+    name: "Siêu sao học tập",
+    nameEn: "Super Learner",
+    criteria: "Hoàn thành 30 bài học",
+    illustration: "badge.super-learner",
+    progress: (p) => ({
+      current: Math.min(Object.keys(p.lessons).length, 30),
+      target: 30,
+    }),
+  },
 ];
 
 export function rewardById(id: RewardId): RewardDefinition {

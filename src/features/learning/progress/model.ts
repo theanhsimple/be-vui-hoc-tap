@@ -40,7 +40,12 @@ export type RewardId =
   | "little-reader"
   | "number-finder"
   | "memory-master"
-  | "brave-challenger";
+  | "brave-challenger"
+  | "little-thinker"
+  | "english-friend"
+  | "hard-worker"
+  | "world-traveler"
+  | "super-learner";
 
 export type HistoryEvent =
   | { type: "lesson"; lessonId: string; stars: number; at: string }

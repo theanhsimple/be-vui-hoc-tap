@@ -172,6 +172,10 @@ Static build of the same app for GitHub Pages; learning engine runs on the devic
 
 56 lessons / 222 questions (D-057) and offline support (D-058). Verified: 439 unit tests (incl. semantic checks of every question), 54 DB tests on the regenerated seed, all 138 new questions rendered at 375 px and 1180 px without overflow or console errors, a full lesson played offline after the first visit, device E2E flow and 15 routes × 4 viewports (axe 0 serious/critical).
 
+## Release 3 — Third skills, more challenges, milestone badges ✅
+
+80 lessons / 340 questions / 19 skills / 11 badges (D-059). Verified: 437 unit tests, 54 DB tests on the regenerated seed, all 118 new questions rendered at 375 px and 1180 px (screenshots reviewed: two display bugs found and fixed), device E2E flow, a full lesson offline, 15 routes × 4 viewports (one axe contrast finding on the badge page was the entrance fade still running; 0 after it finishes).
+
 ## Sprint 06 — Admin CMS & Production QA
 
 **Deliverables**

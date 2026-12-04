@@ -1,6 +1,7 @@
 import type { AnswerKey } from "@/features/learning/grading/keys";
 
 import { EXPANSION_KEYS } from "./expansion";
+import { EXPANSION3_KEYS } from "./expansion3";
 
 /**
  * DEMO ANSWER KEYS. Server edition: only the seed generator reads them (they
@@ -123,6 +124,8 @@ export const DEMO_ANSWER_KEYS: Readonly<Record<string, AnswerKey>> = {
   "ca-l4-q3": choice("c", "b"),
   // Release 2 lessons (derived from their specs in expansion.ts).
   ...EXPANSION_KEYS,
+  // Release 3 lessons (expansion3.ts).
+  ...EXPANSION3_KEYS,
 };
 
 export function getDemoAnswerKey(questionId: string): AnswerKey | undefined {

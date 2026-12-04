@@ -50,9 +50,9 @@ function play(s: DeviceState, child: string, lessonId: string, right = true) {
 }
 
 describe("device engine — grading (same rules as PostgreSQL)", () => {
-  it("grades all 222 questions correct with the key and wrong otherwise", () => {
+  it("grades all 340 questions correct with the key and wrong otherwise", () => {
     const qs = LESSONS.flatMap((l) => l.questions);
-    expect(qs).toHaveLength(222);
+    expect(qs).toHaveLength(340);
     for (const q of qs) {
       const key = DEMO_ANSWER_KEYS[q.id]!;
       const ok = E.gradeResponse(q, key, correctResponse(q));
@@ -260,7 +260,7 @@ describe("device engine — placement, report, children", () => {
     });
     expect(r.totals.activeSeconds).toBeGreaterThan(0);
     expect(r.last7).toHaveLength(7);
-    expect(r.skills).toHaveLength(14);
+    expect(r.skills).toHaveLength(19);
     expect(r.recent[0]).toMatchObject({ lessonId: "nk-l3" });
   });
 

@@ -686,4 +686,126 @@ export const CONTENT_ART = {
       }
     />
   ),
+  "badge.little-thinker": () => (
+    <Art
+      shadow={false}
+      draw={({ f }) =>
+        medal(
+          <>
+            <circle cx="60" cy="62" r="12" fill={f("yellow")} />
+            <rect
+              x="54"
+              y="74"
+              width="12"
+              height="8"
+              rx="2"
+              fill={f("lavender")}
+            />
+            <path
+              d="M60 42v-4M44 48l-3-3M76 48l3-3"
+              style={{
+                stroke: "var(--yellow-strong)",
+                strokeWidth: 3,
+                strokeLinecap: "round",
+              }}
+            />
+          </>,
+          "lavender",
+          f,
+        )
+      }
+    />
+  ),
+  "badge.english-friend": () => (
+    <Art
+      shadow={false}
+      draw={({ f }) =>
+        medal(
+          <text
+            x="60"
+            y="78"
+            textAnchor="middle"
+            fontSize="26"
+            fontWeight="800"
+            style={{ fill: "var(--mint-strong)" }}
+          >
+            Hi!
+          </text>,
+          "mint",
+          f,
+        )
+      }
+    />
+  ),
+  "badge.hard-worker": () => (
+    <Art
+      shadow={false}
+      draw={({ f }) =>
+        medal(
+          <text
+            x="60"
+            y="79"
+            textAnchor="middle"
+            fontSize="30"
+            fontWeight="800"
+            style={{ fill: "var(--coral-strong)" }}
+          >
+            10
+          </text>,
+          "coral",
+          f,
+        )
+      }
+    />
+  ),
+  "badge.world-traveler": () => (
+    <Art
+      shadow={false}
+      draw={({ f }) =>
+        medal(
+          <>
+            <circle cx="60" cy="68" r="15" fill={f("blue")} />
+            <path
+              d="M52 60q6 2 4 8t6 10M66 56q-2 6 4 8"
+              style={{
+                stroke: "var(--mint-strong)",
+                strokeWidth: 4,
+                fill: "none",
+                strokeLinecap: "round",
+              }}
+            />
+          </>,
+          "blue",
+          f,
+        )
+      }
+    />
+  ),
+  "badge.super-learner": () => (
+    <Art
+      shadow={false}
+      draw={({ f }) =>
+        medal(
+          <>
+            <path
+              d="M60 46l7 14 15 2-11 11 3 15-14-7-14 7 3-15-11-11 15-2z"
+              fill={f("coral")}
+            />
+            <text
+              x="60"
+              y="76"
+              textAnchor="middle"
+              fontSize="12"
+              fontWeight="800"
+              style={{ fill: "var(--surface)" }}
+            >
+              30
+            </text>
+          </>,
+          "lavender",
+          f,
+        )
+      }
+    />
+  ),
 } satisfies Record<string, () => ReactNode>;

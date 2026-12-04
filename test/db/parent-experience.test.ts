@@ -280,7 +280,9 @@ describe("child report", () => {
       completed: 1,
       total: LESSONS.filter((l) => l.worldId === "alphabet-forest").length,
     });
-    expect(report.skills).toHaveLength(14);
+    expect(report.skills).toHaveLength(
+      new Set(LESSONS.map((l) => l.skillId)).size,
+    );
     expect(report.skills.find((s) => s.skillId === "af-s1")).toMatchObject({
       state: "learning",
     });

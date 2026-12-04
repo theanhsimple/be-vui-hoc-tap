@@ -18,6 +18,13 @@ const lessons = contentRepository
   .listLessonIds()
   .map((id) => contentRepository.getLesson(id)!);
 const questions = lessons.flatMap((l) => l.questions);
+const NUMBER_WORDS: Record<string, number> = {
+  one: 1,
+  two: 2,
+  three: 3,
+  four: 4,
+  five: 5,
+};
 const key = (q: LearningQuestion) => DEMO_ANSWER_KEYS[q.id] as AnswerKey;
 
 const visualId = (v: Visual) =>
@@ -48,7 +55,7 @@ const chosen = (q: LearningQuestion) => {
 };
 
 describe("demo content library — structure", () => {
-  it("has 7 worlds, ≥2 skills and ≥2 lessons each, ≥3 questions per lesson, 222 questions", () => {
+  it("has 7 worlds, ≥2 skills and ≥2 lessons each, ≥3 questions per lesson, 340 questions", () => {
     expect(catalog.worlds).toHaveLength(7);
     for (const w of catalog.worlds) {
       expect(w.skills.length, w.id).toBeGreaterThanOrEqual(2);
@@ -59,8 +66,8 @@ describe("demo content library — structure", () => {
     }
     for (const l of lessons)
       expect(l.questions.length, l.id).toBeGreaterThanOrEqual(3);
-    expect(questions).toHaveLength(222);
-    expect(lessons).toHaveLength(56);
+    expect(questions).toHaveLength(340);
+    expect(lessons).toHaveLength(80);
   });
 
   it("uses all six question types", () => {
@@ -373,12 +380,22 @@ describe("demo content library — semantic answer checks", () => {
       "the chicken": "animal.chicken",
       "the banana": "food.banana",
       "the pencil": "object.pencil",
+      "the circle": "shape.circle",
+      "the square": "shape.square",
+      "the triangle": "shape.triangle",
+      "the star": "shape.star",
     };
     const qs = find(/^Find /);
     expect(qs.length).toBeGreaterThanOrEqual(12);
     for (const q of qs) {
       const word = q.prompt.match(/^Find (.+?)!/)![1]!;
-      expect(visualId(chosen(q)!.visual), q.id).toBe(words[word]);
+      if (word in NUMBER_WORDS) {
+        expect(numberOf(chosen(q)!), q.id).toBe(NUMBER_WORDS[word]);
+        expect(
+          optionsOf(q).filter((o) => numberOf(o) === NUMBER_WORDS[word]),
+          q.id,
+        ).toHaveLength(1);
+      } else expect(visualId(chosen(q)!.visual), q.id).toBe(words[word]);
     }
   });
 
@@ -452,6 +469,7 @@ describe("release 2 question types — semantic checks", () => {
     quả: "food.",
     "con vật": "animal.",
     hình: "shape.",
+    màu: "color.",
   };
   const isSchoolThing = (v: Visual) =>
     v.kind === "illustration" &&
@@ -469,7 +487,7 @@ describe("release 2 question types — semantic checks", () => {
   });
 
   it("'Cái nào không phải là …' picks the only option outside the category", () => {
-    for (const q of find(/^Cái nào không phải là (quả|con vật|hình)\?$/)) {
+    for (const q of find(/^Cái nào không phải là (quả|con vật|hình|màu)\?$/)) {
       const prefix = CATEGORY[q.prompt.match(/là (.+)\?$/)![1]!]!;
       const outside = optionsOf(q).filter(
         (o) => !visualId(o.visual).startsWith(prefix),
@@ -546,5 +564,83 @@ describe("release 2 question types — semantic checks", () => {
           visualId(byId(q.config.left, l).visual),
         );
     }
+  });
+});
+
+describe("release 3 question types — semantic checks", () => {
+  const find = (re: RegExp) => questions.filter((q) => re.test(q.prompt));
+  const glyphText = (q: LearningQuestion) =>
+    q.stimulus?.kind === "glyph" ? q.stimulus.text : "";
+
+  it("adding: 'thêm' questions show a + b and pick the sum", () => {
+    const qs = find(/, thêm \d+ .+ Có tất cả mấy/);
+    expect(qs.length).toBeGreaterThanOrEqual(10);
+    for (const q of qs) {
+      const [a, b] = q.prompt.match(/\d+/g)!.map(Number);
+      expect(glyphText(q), q.id).toBe(`${a} + ${b}`);
+      expect(numberOf(chosen(q)!), q.id).toBe(a! + b!);
+      expect(a! + b!).toBeLessThanOrEqual(10);
+    }
+  });
+
+  it("taking away: 'Còn lại mấy' questions show a − b and pick the difference", () => {
+    const qs = find(/Còn lại mấy/);
+    expect(qs.length).toBeGreaterThanOrEqual(5);
+    for (const q of qs) {
+      const [a, b] = q.prompt.match(/\d+/g)!.map(Number);
+      expect(glyphText(q), q.id).toBe(`${a} − ${b}`);
+      expect(numberOf(chosen(q)!), q.id).toBe(a! - b!);
+      expect(a! - b!).toBeGreaterThanOrEqual(0);
+    }
+  });
+
+  it("missing number: the gap continues the counting run", () => {
+    const qs = find(/^Số nào còn thiếu trong dãy\?$/);
+    expect(qs.length).toBeGreaterThanOrEqual(5);
+    for (const q of qs) {
+      const tokens = glyphText(q).split(" ");
+      const gap = tokens.indexOf("?");
+      const first = gap === 0 ? Number(tokens[1]) - 1 : Number(tokens[0]);
+      tokens.forEach((t, i) => {
+        if (i !== gap) expect(Number(t), q.id).toBe(first + i);
+      });
+      expect(numberOf(chosen(q)!), q.id).toBe(first + gap);
+    }
+  });
+
+  it("'Con vừa thấy mấy …?' picks the number of things shown", () => {
+    const qs = find(/^Con vừa thấy mấy /);
+    expect(qs.length).toBeGreaterThanOrEqual(4);
+    for (const q of qs) {
+      const shown = q.memorize!.visuals[0]!;
+      expect(shown.kind, q.id).toBe("group");
+      if (shown.kind === "group")
+        expect(numberOf(chosen(q)!), q.id).toBe(shown.count);
+    }
+  });
+
+  it("shape-feature questions pick the right shape", () => {
+    const want: Record<string, string> = {
+      "Hình nào có 3 cạnh?": "shape.triangle",
+      "Hình nào không có góc?": "shape.circle",
+      "Hình nào có 4 cạnh bằng nhau?": "shape.square",
+      "Hình nào có 5 cánh?": "shape.star",
+    };
+    const qs = questions.filter((q) => q.prompt in want);
+    expect(qs.length).toBeGreaterThanOrEqual(4);
+    for (const q of qs) {
+      expect(visualId(chosen(q)!.visual), q.id).toBe(want[q.prompt]);
+      expect(
+        optionsOf(q).filter((o) => visualId(o.visual) === want[q.prompt]),
+        q.id,
+      ).toHaveLength(1);
+    }
+  });
+
+  it("five worlds have 3 skills; School Town and Challenge Arena have 2", () => {
+    for (const w of catalog.worlds)
+      expect(w.skills.length, w.id).toBe(
+        ["school-town", "challenge-arena"].includes(w.id) ? 2 : 3,
+      );
   });
 });

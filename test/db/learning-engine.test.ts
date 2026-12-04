@@ -1,5 +1,7 @@
 import { randomUUID } from "node:crypto";
 
+import { REWARDS } from "@/features/learning/progress/rewards";
+
 import {
   bootstrapStaffRole,
   correctResponse,
@@ -93,14 +95,10 @@ describe("server-side grading", () => {
     ]);
     const o = await overview(child);
     expect(o.lessons.every((x) => x.state === "completed")).toBe(true);
-    expect(o.rewards.map((r) => r.id).sort()).toEqual([
-      "brave-challenger",
-      "curious-mind",
-      "explorer-star",
-      "little-reader",
-      "memory-master",
-      "number-finder",
-    ]);
+    // Every badge is reachable by finishing the whole library.
+    expect(o.rewards.map((r) => r.id).sort()).toEqual(
+      REWARDS.map((r) => r.id).sort(),
+    );
   });
 
   it("wrong answers: retry first, reveal only when the question closes", async () => {

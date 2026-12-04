@@ -327,6 +327,201 @@ on conflict (question_id) do update set answer = excluded.answer, hint_eliminate
 insert into public.lesson_questions (lesson_id, question_id, position)
 values ((select id from public.lessons where slug = 'af-l8'), (select id from public.questions where slug = 'af-l8-q5'), 5)
 on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.skills (module_id, slug, title_vi, sort_order, parent_summary_vi, home_activity_vi, status, published_at)
+values ((select id from public.modules where slug = 'alphabet-forest'), 'af-s3', 'Bảng chữ cái', 30, 'Làm quen với các chữ cái còn lại trong bảng chữ cái.', 'Chọn một chữ mỗi ngày, cùng bé tìm chữ đó trên lịch, bao bì hoặc biển hiệu.', 'published', now())
+on conflict (slug) do update set title_vi = excluded.title_vi, sort_order = excluded.sort_order, parent_summary_vi = excluded.parent_summary_vi, home_activity_vi = excluded.home_activity_vi;
+insert into public.lessons (skill_id, slug, title_vi, objective_vi, minutes, cover, sort_order, status, published_at)
+values ((select id from public.skills where slug = 'af-s3'), 'af-l9', 'Chữ G, H, I', 'Con sẽ nhận ra chữ G, H và I.', 6, '{"kind":"glyph","text":"G","tone":"lavender"}'::jsonb, 10, 'published', now())
+on conflict (slug) do update set title_vi = excluded.title_vi, objective_vi = excluded.objective_vi, minutes = excluded.minutes, cover = excluded.cover, sort_order = excluded.sort_order;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('af-l9-q1', (select id from public.skills where slug = 'af-s3'), 'image_choice', 1, 'Đâu là chữ G?', null, null, null, null, '{"options":[{"id":"a","label":"Chữ C","visual":{"kind":"glyph","text":"C","tone":"lavender"}},{"id":"b","label":"Chữ G","visual":{"kind":"glyph","text":"G","tone":"lavender"}},{"id":"c","label":"Chữ Q","visual":{"kind":"glyph","text":"Q","tone":"lavender"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'af-l9-q1'), '{"type":"choice","optionId":"b"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'af-l9'), (select id from public.questions where slug = 'af-l9-q1'), 1)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('af-l9-q2', (select id from public.skills where slug = 'af-s3'), 'image_choice', 1, 'Đâu là chữ H?', null, null, null, null, '{"options":[{"id":"a","label":"Chữ H","visual":{"kind":"glyph","text":"H","tone":"lavender"}},{"id":"b","label":"Chữ K","visual":{"kind":"glyph","text":"K","tone":"lavender"}},{"id":"c","label":"Chữ N","visual":{"kind":"glyph","text":"N","tone":"lavender"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'af-l9-q2'), '{"type":"choice","optionId":"a"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'af-l9'), (select id from public.questions where slug = 'af-l9-q2'), 2)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('af-l9-q3', (select id from public.skills where slug = 'af-s3'), 'image_choice', 1, 'Đâu là chữ I?', null, null, null, null, '{"options":[{"id":"a","label":"Chữ L","visual":{"kind":"glyph","text":"L","tone":"lavender"}},{"id":"b","label":"Chữ T","visual":{"kind":"glyph","text":"T","tone":"lavender"}},{"id":"c","label":"Chữ I","visual":{"kind":"glyph","text":"I","tone":"lavender"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'af-l9-q3'), '{"type":"choice","optionId":"c"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'af-l9'), (select id from public.questions where slug = 'af-l9-q3'), 3)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('af-l9-q4', (select id from public.skills where slug = 'af-s3'), 'matching', 2, 'Nối chữ in hoa với chữ thường giống nó.', null, null, null, null, '{"left":[{"id":"l1","label":"Chữ G","visual":{"kind":"glyph","text":"G","tone":"lavender"}},{"id":"l2","label":"Chữ H","visual":{"kind":"glyph","text":"H","tone":"lavender"}},{"id":"l3","label":"Chữ I","visual":{"kind":"glyph","text":"I","tone":"lavender"}}],"right":[{"id":"r1","label":"Chữ h","visual":{"kind":"glyph","text":"h","tone":"mint"}},{"id":"r2","label":"Chữ i","visual":{"kind":"glyph","text":"i","tone":"mint"}},{"id":"r3","label":"Chữ g","visual":{"kind":"glyph","text":"g","tone":"mint"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'af-l9-q4'), '{"type":"matching","pairs":[["l1","r3"],["l2","r1"],["l3","r2"]]}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'af-l9'), (select id from public.questions where slug = 'af-l9-q4'), 4)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('af-l9-q5', (select id from public.skills where slug = 'af-s3'), 'memory', 2, 'Tìm hai chữ giống nhau.', null, null, null, null, '{"cards":[{"id":"m3","pairKey":"k1","label":"Chữ H","visual":{"kind":"glyph","text":"H","tone":"lavender"}},{"id":"m1","pairKey":"k0","label":"Chữ G","visual":{"kind":"glyph","text":"G","tone":"lavender"}},{"id":"m5","pairKey":"k2","label":"Chữ I","visual":{"kind":"glyph","text":"I","tone":"lavender"}},{"id":"m2","pairKey":"k0","label":"Chữ G","visual":{"kind":"glyph","text":"G","tone":"lavender"}},{"id":"m6","pairKey":"k2","label":"Chữ I","visual":{"kind":"glyph","text":"I","tone":"lavender"}},{"id":"m4","pairKey":"k1","label":"Chữ H","visual":{"kind":"glyph","text":"H","tone":"lavender"}}],"columns":3,"peekAfterMismatches":4}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'af-l9-q5'), '{"type":"memory","pairs":[["m3","m4"],["m1","m2"],["m5","m6"]]}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'af-l9'), (select id from public.questions where slug = 'af-l9-q5'), 5)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.lessons (skill_id, slug, title_vi, objective_vi, minutes, cover, sort_order, status, published_at)
+values ((select id from public.skills where slug = 'af-s3'), 'af-l10', 'Chữ K, L, N, Ê', 'Con sẽ nhận ra chữ K, L, N và Ê.', 6, '{"kind":"glyph","text":"K","tone":"lavender"}'::jsonb, 20, 'published', now())
+on conflict (slug) do update set title_vi = excluded.title_vi, objective_vi = excluded.objective_vi, minutes = excluded.minutes, cover = excluded.cover, sort_order = excluded.sort_order;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('af-l10-q1', (select id from public.skills where slug = 'af-s3'), 'image_choice', 1, 'Đâu là chữ K?', null, null, null, null, '{"options":[{"id":"a","label":"Chữ H","visual":{"kind":"glyph","text":"H","tone":"lavender"}},{"id":"b","label":"Chữ X","visual":{"kind":"glyph","text":"X","tone":"lavender"}},{"id":"c","label":"Chữ K","visual":{"kind":"glyph","text":"K","tone":"lavender"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'af-l10-q1'), '{"type":"choice","optionId":"c"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'af-l10'), (select id from public.questions where slug = 'af-l10-q1'), 1)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('af-l10-q2', (select id from public.skills where slug = 'af-s3'), 'image_choice', 1, 'Đâu là chữ L?', null, null, null, null, '{"options":[{"id":"a","label":"Chữ L","visual":{"kind":"glyph","text":"L","tone":"lavender"}},{"id":"b","label":"Chữ I","visual":{"kind":"glyph","text":"I","tone":"lavender"}},{"id":"c","label":"Chữ T","visual":{"kind":"glyph","text":"T","tone":"lavender"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'af-l10-q2'), '{"type":"choice","optionId":"a"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'af-l10'), (select id from public.questions where slug = 'af-l10-q2'), 2)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('af-l10-q3', (select id from public.skills where slug = 'af-s3'), 'image_choice', 2, 'Đâu là chữ N?', null, null, null, null, '{"options":[{"id":"a","label":"Chữ M","visual":{"kind":"glyph","text":"M","tone":"lavender"}},{"id":"b","label":"Chữ N","visual":{"kind":"glyph","text":"N","tone":"lavender"}},{"id":"c","label":"Chữ H","visual":{"kind":"glyph","text":"H","tone":"lavender"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'af-l10-q3'), '{"type":"choice","optionId":"b"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'af-l10'), (select id from public.questions where slug = 'af-l10-q3'), 3)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('af-l10-q4', (select id from public.skills where slug = 'af-s3'), 'image_choice', 2, 'Đâu là chữ Ê?', null, null, null, null, '{"options":[{"id":"a","label":"Chữ E","visual":{"kind":"glyph","text":"E","tone":"lavender"}},{"id":"b","label":"Chữ Ơ","visual":{"kind":"glyph","text":"Ơ","tone":"lavender"}},{"id":"c","label":"Chữ Ê","visual":{"kind":"glyph","text":"Ê","tone":"lavender"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'af-l10-q4'), '{"type":"choice","optionId":"c"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'af-l10'), (select id from public.questions where slug = 'af-l10-q4'), 4)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('af-l10-q5', (select id from public.skills where slug = 'af-s3'), 'matching', 2, 'Nối chữ in hoa với chữ thường giống nó.', null, null, null, null, '{"left":[{"id":"l1","label":"Chữ K","visual":{"kind":"glyph","text":"K","tone":"lavender"}},{"id":"l2","label":"Chữ L","visual":{"kind":"glyph","text":"L","tone":"lavender"}},{"id":"l3","label":"Chữ N","visual":{"kind":"glyph","text":"N","tone":"lavender"}}],"right":[{"id":"r1","label":"Chữ n","visual":{"kind":"glyph","text":"n","tone":"mint"}},{"id":"r2","label":"Chữ k","visual":{"kind":"glyph","text":"k","tone":"mint"}},{"id":"r3","label":"Chữ l","visual":{"kind":"glyph","text":"l","tone":"mint"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'af-l10-q5'), '{"type":"matching","pairs":[["l1","r2"],["l2","r3"],["l3","r1"]]}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'af-l10'), (select id from public.questions where slug = 'af-l10-q5'), 5)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.lessons (skill_id, slug, title_vi, objective_vi, minutes, cover, sort_order, status, published_at)
+values ((select id from public.skills where slug = 'af-s3'), 'af-l11', 'Chữ P, Q, R, S', 'Con sẽ nhận ra chữ P, Q, R và S.', 6, '{"kind":"glyph","text":"P","tone":"lavender"}'::jsonb, 30, 'published', now())
+on conflict (slug) do update set title_vi = excluded.title_vi, objective_vi = excluded.objective_vi, minutes = excluded.minutes, cover = excluded.cover, sort_order = excluded.sort_order;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('af-l11-q1', (select id from public.skills where slug = 'af-s3'), 'image_choice', 1, 'Đâu là chữ P?', null, null, null, null, '{"options":[{"id":"a","label":"Chữ B","visual":{"kind":"glyph","text":"B","tone":"lavender"}},{"id":"b","label":"Chữ P","visual":{"kind":"glyph","text":"P","tone":"lavender"}},{"id":"c","label":"Chữ R","visual":{"kind":"glyph","text":"R","tone":"lavender"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'af-l11-q1'), '{"type":"choice","optionId":"b"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'af-l11'), (select id from public.questions where slug = 'af-l11-q1'), 1)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('af-l11-q2', (select id from public.skills where slug = 'af-s3'), 'image_choice', 2, 'Đâu là chữ Q?', null, null, null, null, '{"options":[{"id":"a","label":"Chữ O","visual":{"kind":"glyph","text":"O","tone":"lavender"}},{"id":"b","label":"Chữ G","visual":{"kind":"glyph","text":"G","tone":"lavender"}},{"id":"c","label":"Chữ Q","visual":{"kind":"glyph","text":"Q","tone":"lavender"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'af-l11-q2'), '{"type":"choice","optionId":"c"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'af-l11'), (select id from public.questions where slug = 'af-l11-q2'), 2)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('af-l11-q3', (select id from public.skills where slug = 'af-s3'), 'image_choice', 2, 'Đâu là chữ R?', null, null, null, null, '{"options":[{"id":"a","label":"Chữ R","visual":{"kind":"glyph","text":"R","tone":"lavender"}},{"id":"b","label":"Chữ P","visual":{"kind":"glyph","text":"P","tone":"lavender"}},{"id":"c","label":"Chữ K","visual":{"kind":"glyph","text":"K","tone":"lavender"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'af-l11-q3'), '{"type":"choice","optionId":"a"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'af-l11'), (select id from public.questions where slug = 'af-l11-q3'), 3)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('af-l11-q4', (select id from public.skills where slug = 'af-s3'), 'image_choice', 1, 'Đâu là chữ S?', null, null, null, null, '{"options":[{"id":"a","label":"Chữ X","visual":{"kind":"glyph","text":"X","tone":"lavender"}},{"id":"b","label":"Chữ S","visual":{"kind":"glyph","text":"S","tone":"lavender"}},{"id":"c","label":"Chữ C","visual":{"kind":"glyph","text":"C","tone":"lavender"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'af-l11-q4'), '{"type":"choice","optionId":"b"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'af-l11'), (select id from public.questions where slug = 'af-l11-q4'), 4)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('af-l11-q5', (select id from public.skills where slug = 'af-s3'), 'matching', 3, 'Nối chữ in hoa với chữ thường giống nó.', null, null, null, null, '{"left":[{"id":"l1","label":"Chữ P","visual":{"kind":"glyph","text":"P","tone":"lavender"}},{"id":"l2","label":"Chữ Q","visual":{"kind":"glyph","text":"Q","tone":"lavender"}},{"id":"l3","label":"Chữ R","visual":{"kind":"glyph","text":"R","tone":"lavender"}},{"id":"l4","label":"Chữ S","visual":{"kind":"glyph","text":"S","tone":"lavender"}}],"right":[{"id":"r1","label":"Chữ s","visual":{"kind":"glyph","text":"s","tone":"mint"}},{"id":"r2","label":"Chữ p","visual":{"kind":"glyph","text":"p","tone":"mint"}},{"id":"r3","label":"Chữ r","visual":{"kind":"glyph","text":"r","tone":"mint"}},{"id":"r4","label":"Chữ q","visual":{"kind":"glyph","text":"q","tone":"mint"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'af-l11-q5'), '{"type":"matching","pairs":[["l1","r2"],["l2","r4"],["l3","r3"],["l4","r1"]]}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'af-l11'), (select id from public.questions where slug = 'af-l11-q5'), 5)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.lessons (skill_id, slug, title_vi, objective_vi, minutes, cover, sort_order, status, published_at)
+values ((select id from public.skills where slug = 'af-s3'), 'af-l12', 'Chữ U, V, X, Y', 'Con sẽ nhận ra chữ U, V, X và Y.', 6, '{"kind":"glyph","text":"Y","tone":"lavender"}'::jsonb, 40, 'published', now())
+on conflict (slug) do update set title_vi = excluded.title_vi, objective_vi = excluded.objective_vi, minutes = excluded.minutes, cover = excluded.cover, sort_order = excluded.sort_order;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('af-l12-q1', (select id from public.skills where slug = 'af-s3'), 'image_choice', 1, 'Đâu là chữ U?', null, null, null, null, '{"options":[{"id":"a","label":"Chữ U","visual":{"kind":"glyph","text":"U","tone":"lavender"}},{"id":"b","label":"Chữ V","visual":{"kind":"glyph","text":"V","tone":"lavender"}},{"id":"c","label":"Chữ Ư","visual":{"kind":"glyph","text":"Ư","tone":"lavender"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'af-l12-q1'), '{"type":"choice","optionId":"a"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'af-l12'), (select id from public.questions where slug = 'af-l12-q1'), 1)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('af-l12-q2', (select id from public.skills where slug = 'af-s3'), 'image_choice', 2, 'Đâu là chữ V?', null, null, null, null, '{"options":[{"id":"a","label":"Chữ Y","visual":{"kind":"glyph","text":"Y","tone":"lavender"}},{"id":"b","label":"Chữ V","visual":{"kind":"glyph","text":"V","tone":"lavender"}},{"id":"c","label":"Chữ U","visual":{"kind":"glyph","text":"U","tone":"lavender"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'af-l12-q2'), '{"type":"choice","optionId":"b"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'af-l12'), (select id from public.questions where slug = 'af-l12-q2'), 2)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('af-l12-q3', (select id from public.skills where slug = 'af-s3'), 'image_choice', 1, 'Đâu là chữ X?', null, null, null, null, '{"options":[{"id":"a","label":"Chữ K","visual":{"kind":"glyph","text":"K","tone":"lavender"}},{"id":"b","label":"Chữ S","visual":{"kind":"glyph","text":"S","tone":"lavender"}},{"id":"c","label":"Chữ X","visual":{"kind":"glyph","text":"X","tone":"lavender"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'af-l12-q3'), '{"type":"choice","optionId":"c"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'af-l12'), (select id from public.questions where slug = 'af-l12-q3'), 3)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('af-l12-q4', (select id from public.skills where slug = 'af-s3'), 'image_choice', 2, 'Đâu là chữ Y?', null, null, null, null, '{"options":[{"id":"a","label":"Chữ V","visual":{"kind":"glyph","text":"V","tone":"lavender"}},{"id":"b","label":"Chữ X","visual":{"kind":"glyph","text":"X","tone":"lavender"}},{"id":"c","label":"Chữ Y","visual":{"kind":"glyph","text":"Y","tone":"lavender"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'af-l12-q4'), '{"type":"choice","optionId":"c"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'af-l12'), (select id from public.questions where slug = 'af-l12-q4'), 4)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('af-l12-q5', (select id from public.skills where slug = 'af-s3'), 'memory', 3, 'Tìm hai chữ giống nhau.', null, null, null, null, '{"cards":[{"id":"m1","pairKey":"k0","label":"Chữ U","visual":{"kind":"glyph","text":"U","tone":"lavender"}},{"id":"m3","pairKey":"k1","label":"Chữ V","visual":{"kind":"glyph","text":"V","tone":"lavender"}},{"id":"m5","pairKey":"k2","label":"Chữ X","visual":{"kind":"glyph","text":"X","tone":"lavender"}},{"id":"m7","pairKey":"k3","label":"Chữ Y","visual":{"kind":"glyph","text":"Y","tone":"lavender"}},{"id":"m4","pairKey":"k1","label":"Chữ V","visual":{"kind":"glyph","text":"V","tone":"lavender"}},{"id":"m2","pairKey":"k0","label":"Chữ U","visual":{"kind":"glyph","text":"U","tone":"lavender"}},{"id":"m8","pairKey":"k3","label":"Chữ Y","visual":{"kind":"glyph","text":"Y","tone":"lavender"}},{"id":"m6","pairKey":"k2","label":"Chữ X","visual":{"kind":"glyph","text":"X","tone":"lavender"}}],"columns":4,"peekAfterMismatches":5}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'af-l12-q5'), '{"type":"memory","pairs":[["m1","m2"],["m3","m4"],["m5","m6"],["m7","m8"]]}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'af-l12'), (select id from public.questions where slug = 'af-l12-q5'), 5)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
 
 -- Number Kingdom
 insert into public.modules (slug, title_vi, title_en, category, description, tone, illustration, sort_order, unlock_min_completed_lessons, status, published_at)
@@ -649,6 +844,201 @@ values ((select id from public.questions where slug = 'nk-l8-q5'), '{"type":"ord
 on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
 insert into public.lesson_questions (lesson_id, question_id, position)
 values ((select id from public.lessons where slug = 'nk-l8'), (select id from public.questions where slug = 'nk-l8-q5'), 5)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.skills (module_id, slug, title_vi, sort_order, parent_summary_vi, home_activity_vi, status, published_at)
+values ((select id from public.modules where slug = 'number-kingdom'), 'nk-s3', 'Thêm và bớt', 30, 'Thêm và bớt trong phạm vi 10 bằng đồ vật thật.', 'Dùng hạt, kẹo hoặc đồ chơi: thêm vào, lấy bớt ra và hỏi bé còn lại bao nhiêu.', 'published', now())
+on conflict (slug) do update set title_vi = excluded.title_vi, sort_order = excluded.sort_order, parent_summary_vi = excluded.parent_summary_vi, home_activity_vi = excluded.home_activity_vi;
+insert into public.lessons (skill_id, slug, title_vi, objective_vi, minutes, cover, sort_order, status, published_at)
+values ((select id from public.skills where slug = 'nk-s3'), 'nk-l9', 'Thêm một', 'Con sẽ đếm khi có thêm đồ vật.', 6, '{"kind":"glyph","text":"+","tone":"mint"}'::jsonb, 10, 'published', now())
+on conflict (slug) do update set title_vi = excluded.title_vi, objective_vi = excluded.objective_vi, minutes = excluded.minutes, cover = excluded.cover, sort_order = excluded.sort_order;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('nk-l9-q1', (select id from public.skills where slug = 'nk-s3'), 'single_choice', 1, 'Có 2 quả táo, thêm 1 quả. Có tất cả mấy quả?', null, '{"kind":"glyph","text":"2 + 1","tone":"mint"}'::jsonb, null, '{"hint":"Đếm 2 rồi đếm thêm 1 nữa nhé."}'::jsonb, '{"options":[{"id":"a","label":"Số 3","visual":{"kind":"glyph","text":"3","tone":"blue"}},{"id":"b","label":"Số 2","visual":{"kind":"glyph","text":"2","tone":"blue"}},{"id":"c","label":"Số 4","visual":{"kind":"glyph","text":"4","tone":"blue"}}],"confirm":true}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'nk-l9-q1'), '{"type":"choice","optionId":"a"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'nk-l9'), (select id from public.questions where slug = 'nk-l9-q1'), 1)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('nk-l9-q2', (select id from public.skills where slug = 'nk-s3'), 'single_choice', 1, 'Có 3 quả bóng, thêm 1 quả. Có tất cả mấy quả?', null, '{"kind":"glyph","text":"3 + 1","tone":"mint"}'::jsonb, null, '{"hint":"Đếm 3 rồi đếm thêm 1 nữa nhé."}'::jsonb, '{"options":[{"id":"a","label":"Số 5","visual":{"kind":"glyph","text":"5","tone":"blue"}},{"id":"b","label":"Số 4","visual":{"kind":"glyph","text":"4","tone":"blue"}},{"id":"c","label":"Số 3","visual":{"kind":"glyph","text":"3","tone":"blue"}}],"confirm":true}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'nk-l9-q2'), '{"type":"choice","optionId":"b"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'nk-l9'), (select id from public.questions where slug = 'nk-l9-q2'), 2)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('nk-l9-q3', (select id from public.skills where slug = 'nk-s3'), 'single_choice', 2, 'Có 4 con cá, thêm 1 con. Có tất cả mấy con?', null, '{"kind":"glyph","text":"4 + 1","tone":"mint"}'::jsonb, null, '{"hint":"Đếm 4 rồi đếm thêm 1 nữa nhé."}'::jsonb, '{"options":[{"id":"a","label":"Số 4","visual":{"kind":"glyph","text":"4","tone":"blue"}},{"id":"b","label":"Số 6","visual":{"kind":"glyph","text":"6","tone":"blue"}},{"id":"c","label":"Số 5","visual":{"kind":"glyph","text":"5","tone":"blue"}}],"confirm":true}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'nk-l9-q3'), '{"type":"choice","optionId":"c"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'nk-l9'), (select id from public.questions where slug = 'nk-l9-q3'), 3)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('nk-l9-q4', (select id from public.skills where slug = 'nk-s3'), 'single_choice', 1, 'Có 1 con chim, thêm 1 con. Có tất cả mấy con?', null, '{"kind":"glyph","text":"1 + 1","tone":"mint"}'::jsonb, null, '{"hint":"Đếm 1 rồi đếm thêm 1 nữa nhé."}'::jsonb, '{"options":[{"id":"a","label":"Số 2","visual":{"kind":"glyph","text":"2","tone":"blue"}},{"id":"b","label":"Số 1","visual":{"kind":"glyph","text":"1","tone":"blue"}},{"id":"c","label":"Số 3","visual":{"kind":"glyph","text":"3","tone":"blue"}}],"confirm":true}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'nk-l9-q4'), '{"type":"choice","optionId":"a"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'nk-l9'), (select id from public.questions where slug = 'nk-l9-q4'), 4)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('nk-l9-q5', (select id from public.skills where slug = 'nk-s3'), 'single_choice', 2, 'Có 2 ngôi sao, thêm 2 ngôi sao. Có tất cả mấy ngôi sao?', null, '{"kind":"glyph","text":"2 + 2","tone":"mint"}'::jsonb, null, '{"hint":"Đếm 2 rồi đếm thêm 2 nữa nhé."}'::jsonb, '{"options":[{"id":"a","label":"Số 3","visual":{"kind":"glyph","text":"3","tone":"blue"}},{"id":"b","label":"Số 5","visual":{"kind":"glyph","text":"5","tone":"blue"}},{"id":"c","label":"Số 4","visual":{"kind":"glyph","text":"4","tone":"blue"}}],"confirm":true}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'nk-l9-q5'), '{"type":"choice","optionId":"c"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'nk-l9'), (select id from public.questions where slug = 'nk-l9-q5'), 5)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.lessons (skill_id, slug, title_vi, objective_vi, minutes, cover, sort_order, status, published_at)
+values ((select id from public.skills where slug = 'nk-s3'), 'nk-l10', 'Bớt một', 'Con sẽ đếm khi bớt đi đồ vật.', 6, '{"kind":"glyph","text":"−","tone":"coral"}'::jsonb, 20, 'published', now())
+on conflict (slug) do update set title_vi = excluded.title_vi, objective_vi = excluded.objective_vi, minutes = excluded.minutes, cover = excluded.cover, sort_order = excluded.sort_order;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('nk-l10-q1', (select id from public.skills where slug = 'nk-s3'), 'single_choice', 1, 'Có 3 quả táo, ăn 1 quả. Còn lại mấy quả?', null, '{"kind":"glyph","text":"3 − 1","tone":"coral"}'::jsonb, null, '{"hint":"Có 3, bớt đi 1: đếm lùi nhé."}'::jsonb, '{"options":[{"id":"a","label":"Số 2","visual":{"kind":"glyph","text":"2","tone":"blue"}},{"id":"b","label":"Số 3","visual":{"kind":"glyph","text":"3","tone":"blue"}},{"id":"c","label":"Số 1","visual":{"kind":"glyph","text":"1","tone":"blue"}}],"confirm":true}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'nk-l10-q1'), '{"type":"choice","optionId":"a"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'nk-l10'), (select id from public.questions where slug = 'nk-l10-q1'), 1)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('nk-l10-q2', (select id from public.skills where slug = 'nk-s3'), 'single_choice', 2, 'Có 4 con chim, bay đi 1 con. Còn lại mấy con?', null, '{"kind":"glyph","text":"4 − 1","tone":"coral"}'::jsonb, null, '{"hint":"Có 4, bớt đi 1: đếm lùi nhé."}'::jsonb, '{"options":[{"id":"a","label":"Số 4","visual":{"kind":"glyph","text":"4","tone":"blue"}},{"id":"b","label":"Số 2","visual":{"kind":"glyph","text":"2","tone":"blue"}},{"id":"c","label":"Số 3","visual":{"kind":"glyph","text":"3","tone":"blue"}}],"confirm":true}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'nk-l10-q2'), '{"type":"choice","optionId":"c"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'nk-l10'), (select id from public.questions where slug = 'nk-l10-q2'), 2)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('nk-l10-q3', (select id from public.skills where slug = 'nk-s3'), 'single_choice', 2, 'Có 5 quả cam, ăn 1 quả. Còn lại mấy quả?', null, '{"kind":"glyph","text":"5 − 1","tone":"coral"}'::jsonb, null, '{"hint":"Có 5, bớt đi 1: đếm lùi nhé."}'::jsonb, '{"options":[{"id":"a","label":"Số 4","visual":{"kind":"glyph","text":"4","tone":"blue"}},{"id":"b","label":"Số 5","visual":{"kind":"glyph","text":"5","tone":"blue"}},{"id":"c","label":"Số 3","visual":{"kind":"glyph","text":"3","tone":"blue"}}],"confirm":true}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'nk-l10-q3'), '{"type":"choice","optionId":"a"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'nk-l10'), (select id from public.questions where slug = 'nk-l10-q3'), 3)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('nk-l10-q4', (select id from public.skills where slug = 'nk-s3'), 'single_choice', 1, 'Có 2 con cá, bơi đi 1 con. Còn lại mấy con?', null, '{"kind":"glyph","text":"2 − 1","tone":"coral"}'::jsonb, null, '{"hint":"Có 2, bớt đi 1: đếm lùi nhé."}'::jsonb, '{"options":[{"id":"a","label":"Số 2","visual":{"kind":"glyph","text":"2","tone":"blue"}},{"id":"b","label":"Số 0","visual":{"kind":"glyph","text":"0","tone":"blue"}},{"id":"c","label":"Số 1","visual":{"kind":"glyph","text":"1","tone":"blue"}}],"confirm":true}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'nk-l10-q4'), '{"type":"choice","optionId":"c"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'nk-l10'), (select id from public.questions where slug = 'nk-l10-q4'), 4)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('nk-l10-q5', (select id from public.skills where slug = 'nk-s3'), 'single_choice', 3, 'Có 5 quả chuối, ăn 2 quả. Còn lại mấy quả?', null, '{"kind":"glyph","text":"5 − 2","tone":"coral"}'::jsonb, null, '{"hint":"Có 5, bớt đi 2: đếm lùi nhé."}'::jsonb, '{"options":[{"id":"a","label":"Số 2","visual":{"kind":"glyph","text":"2","tone":"blue"}},{"id":"b","label":"Số 4","visual":{"kind":"glyph","text":"4","tone":"blue"}},{"id":"c","label":"Số 3","visual":{"kind":"glyph","text":"3","tone":"blue"}}],"confirm":true}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'nk-l10-q5'), '{"type":"choice","optionId":"c"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'nk-l10'), (select id from public.questions where slug = 'nk-l10-q5'), 5)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.lessons (skill_id, slug, title_vi, objective_vi, minutes, cover, sort_order, status, published_at)
+values ((select id from public.skills where slug = 'nk-s3'), 'nk-l11', 'Gộp hai nhóm', 'Con sẽ gộp hai nhóm và đếm tất cả.', 6, '{"kind":"group","name":"food.apple","count":5}'::jsonb, 30, 'published', now())
+on conflict (slug) do update set title_vi = excluded.title_vi, objective_vi = excluded.objective_vi, minutes = excluded.minutes, cover = excluded.cover, sort_order = excluded.sort_order;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('nk-l11-q1', (select id from public.skills where slug = 'nk-s3'), 'single_choice', 2, 'Có 3 ngôi sao, thêm 2 ngôi sao. Có tất cả mấy ngôi sao?', null, '{"kind":"glyph","text":"3 + 2","tone":"mint"}'::jsonb, null, '{"hint":"Đếm 3 rồi đếm thêm 2 nữa nhé."}'::jsonb, '{"options":[{"id":"a","label":"Số 5","visual":{"kind":"glyph","text":"5","tone":"blue"}},{"id":"b","label":"Số 6","visual":{"kind":"glyph","text":"6","tone":"blue"}},{"id":"c","label":"Số 4","visual":{"kind":"glyph","text":"4","tone":"blue"}}],"confirm":true}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'nk-l11-q1'), '{"type":"choice","optionId":"a"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'nk-l11'), (select id from public.questions where slug = 'nk-l11-q1'), 1)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('nk-l11-q2', (select id from public.skills where slug = 'nk-s3'), 'single_choice', 2, 'Có 4 quả táo, thêm 3 quả. Có tất cả mấy quả?', null, '{"kind":"glyph","text":"4 + 3","tone":"mint"}'::jsonb, null, '{"hint":"Đếm 4 rồi đếm thêm 3 nữa nhé."}'::jsonb, '{"options":[{"id":"a","label":"Số 6","visual":{"kind":"glyph","text":"6","tone":"blue"}},{"id":"b","label":"Số 8","visual":{"kind":"glyph","text":"8","tone":"blue"}},{"id":"c","label":"Số 7","visual":{"kind":"glyph","text":"7","tone":"blue"}}],"confirm":true}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'nk-l11-q2'), '{"type":"choice","optionId":"c"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'nk-l11'), (select id from public.questions where slug = 'nk-l11-q2'), 2)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('nk-l11-q3', (select id from public.skills where slug = 'nk-s3'), 'single_choice', 2, 'Có 5 quả bóng, thêm 2 quả. Có tất cả mấy quả?', null, '{"kind":"glyph","text":"5 + 2","tone":"mint"}'::jsonb, null, '{"hint":"Đếm 5 rồi đếm thêm 2 nữa nhé."}'::jsonb, '{"options":[{"id":"a","label":"Số 7","visual":{"kind":"glyph","text":"7","tone":"blue"}},{"id":"b","label":"Số 6","visual":{"kind":"glyph","text":"6","tone":"blue"}},{"id":"c","label":"Số 8","visual":{"kind":"glyph","text":"8","tone":"blue"}}],"confirm":true}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'nk-l11-q3'), '{"type":"choice","optionId":"a"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'nk-l11'), (select id from public.questions where slug = 'nk-l11-q3'), 3)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('nk-l11-q4', (select id from public.skills where slug = 'nk-s3'), 'single_choice', 3, 'Có 6 con cá, thêm 3 con. Có tất cả mấy con?', null, '{"kind":"glyph","text":"6 + 3","tone":"mint"}'::jsonb, null, '{"hint":"Đếm 6 rồi đếm thêm 3 nữa nhé."}'::jsonb, '{"options":[{"id":"a","label":"Số 8","visual":{"kind":"glyph","text":"8","tone":"blue"}},{"id":"b","label":"Số 10","visual":{"kind":"glyph","text":"10","tone":"blue"}},{"id":"c","label":"Số 9","visual":{"kind":"glyph","text":"9","tone":"blue"}}],"confirm":true}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'nk-l11-q4'), '{"type":"choice","optionId":"c"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'nk-l11'), (select id from public.questions where slug = 'nk-l11-q4'), 4)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('nk-l11-q5', (select id from public.skills where slug = 'nk-s3'), 'single_choice', 2, 'Có 2 con gà, thêm 2 con. Có tất cả mấy con?', null, '{"kind":"glyph","text":"2 + 2","tone":"mint"}'::jsonb, null, '{"hint":"Đếm 2 rồi đếm thêm 2 nữa nhé."}'::jsonb, '{"options":[{"id":"a","label":"Số 4","visual":{"kind":"glyph","text":"4","tone":"blue"}},{"id":"b","label":"Số 3","visual":{"kind":"glyph","text":"3","tone":"blue"}},{"id":"c","label":"Số 5","visual":{"kind":"glyph","text":"5","tone":"blue"}}],"confirm":true}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'nk-l11-q5'), '{"type":"choice","optionId":"a"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'nk-l11'), (select id from public.questions where slug = 'nk-l11-q5'), 5)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.lessons (skill_id, slug, title_vi, objective_vi, minutes, cover, sort_order, status, published_at)
+values ((select id from public.skills where slug = 'nk-s3'), 'nk-l12', 'Số còn thiếu', 'Con sẽ tìm số còn thiếu trong dãy số.', 6, '{"kind":"glyph","text":"?","tone":"blue"}'::jsonb, 40, 'published', now())
+on conflict (slug) do update set title_vi = excluded.title_vi, objective_vi = excluded.objective_vi, minutes = excluded.minutes, cover = excluded.cover, sort_order = excluded.sort_order;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('nk-l12-q1', (select id from public.skills where slug = 'nk-s3'), 'single_choice', 1, 'Số nào còn thiếu trong dãy?', null, '{"kind":"glyph","text":"1 2 ? 4","tone":"blue"}'::jsonb, null, '{"hint":"Đếm từ số đầu tiên nhé."}'::jsonb, '{"options":[{"id":"a","label":"Số 3","visual":{"kind":"glyph","text":"3","tone":"blue"}},{"id":"b","label":"Số 4","visual":{"kind":"glyph","text":"4","tone":"blue"}},{"id":"c","label":"Số 2","visual":{"kind":"glyph","text":"2","tone":"blue"}}],"confirm":true}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'nk-l12-q1'), '{"type":"choice","optionId":"a"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'nk-l12'), (select id from public.questions where slug = 'nk-l12-q1'), 1)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('nk-l12-q2', (select id from public.skills where slug = 'nk-s3'), 'single_choice', 2, 'Số nào còn thiếu trong dãy?', null, '{"kind":"glyph","text":"3 ? 5 6","tone":"blue"}'::jsonb, null, '{"hint":"Đếm từ số đầu tiên nhé."}'::jsonb, '{"options":[{"id":"a","label":"Số 5","visual":{"kind":"glyph","text":"5","tone":"blue"}},{"id":"b","label":"Số 4","visual":{"kind":"glyph","text":"4","tone":"blue"}},{"id":"c","label":"Số 6","visual":{"kind":"glyph","text":"6","tone":"blue"}}],"confirm":true}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'nk-l12-q2'), '{"type":"choice","optionId":"b"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'nk-l12'), (select id from public.questions where slug = 'nk-l12-q2'), 2)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('nk-l12-q3', (select id from public.skills where slug = 'nk-s3'), 'single_choice', 2, 'Số nào còn thiếu trong dãy?', null, '{"kind":"glyph","text":"5 6 7 ?","tone":"blue"}'::jsonb, null, '{"hint":"Đếm từ số đầu tiên nhé."}'::jsonb, '{"options":[{"id":"a","label":"Số 7","visual":{"kind":"glyph","text":"7","tone":"blue"}},{"id":"b","label":"Số 9","visual":{"kind":"glyph","text":"9","tone":"blue"}},{"id":"c","label":"Số 8","visual":{"kind":"glyph","text":"8","tone":"blue"}}],"confirm":true}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'nk-l12-q3'), '{"type":"choice","optionId":"c"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'nk-l12'), (select id from public.questions where slug = 'nk-l12-q3'), 3)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('nk-l12-q4', (select id from public.skills where slug = 'nk-s3'), 'single_choice', 2, 'Số nào còn thiếu trong dãy?', null, '{"kind":"glyph","text":"6 7 ? 9","tone":"blue"}'::jsonb, null, '{"hint":"Đếm từ số đầu tiên nhé."}'::jsonb, '{"options":[{"id":"a","label":"Số 8","visual":{"kind":"glyph","text":"8","tone":"blue"}},{"id":"b","label":"Số 7","visual":{"kind":"glyph","text":"7","tone":"blue"}},{"id":"c","label":"Số 9","visual":{"kind":"glyph","text":"9","tone":"blue"}}],"confirm":true}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'nk-l12-q4'), '{"type":"choice","optionId":"a"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'nk-l12'), (select id from public.questions where slug = 'nk-l12-q4'), 4)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('nk-l12-q5', (select id from public.skills where slug = 'nk-s3'), 'ordering', 2, 'Xếp các số từ bé đến lớn.', null, null, null, '{"hint":"Số nào đếm trước tiên?"}'::jsonb, '{"items":[{"id":"i1","label":"Số 10","visual":{"kind":"glyph","text":"10","tone":"blue"}},{"id":"i2","label":"Số 7","visual":{"kind":"glyph","text":"7","tone":"blue"}},{"id":"i3","label":"Số 9","visual":{"kind":"glyph","text":"9","tone":"blue"}},{"id":"i4","label":"Số 8","visual":{"kind":"glyph","text":"8","tone":"blue"}},{"id":"i5","label":"Số 6","visual":{"kind":"glyph","text":"6","tone":"blue"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'nk-l12-q5'), '{"type":"ordering","order":["i5","i2","i4","i3","i1"]}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'nk-l12'), (select id from public.questions where slug = 'nk-l12-q5'), 5)
 on conflict (lesson_id, position) do update set question_id = excluded.question_id;
 
 -- IQ Castle
@@ -973,6 +1363,201 @@ on conflict (question_id) do update set answer = excluded.answer, hint_eliminate
 insert into public.lesson_questions (lesson_id, question_id, position)
 values ((select id from public.lessons where slug = 'iq-l8'), (select id from public.questions where slug = 'iq-l8-q5'), 5)
 on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.skills (module_id, slug, title_vi, sort_order, parent_summary_vi, home_activity_vi, status, published_at)
+values ((select id from public.modules where slug = 'iq-castle'), 'iq-s3', 'Suy luận', 30, 'Suy luận qua đặc điểm của hình, nhóm đồ vật và dãy số.', 'Đố bé: “Thứ gì có ba cạnh? Thứ gì tròn?” rồi cùng tìm đồ vật như vậy trong nhà.', 'published', now())
+on conflict (slug) do update set title_vi = excluded.title_vi, sort_order = excluded.sort_order, parent_summary_vi = excluded.parent_summary_vi, home_activity_vi = excluded.home_activity_vi;
+insert into public.lessons (skill_id, slug, title_vi, objective_vi, minutes, cover, sort_order, status, published_at)
+values ((select id from public.skills where slug = 'iq-s3'), 'iq-l9', 'Đặc điểm của hình', 'Con sẽ nhận ra hình qua số cạnh và góc.', 6, '{"kind":"illustration","name":"shape.triangle"}'::jsonb, 10, 'published', now())
+on conflict (slug) do update set title_vi = excluded.title_vi, objective_vi = excluded.objective_vi, minutes = excluded.minutes, cover = excluded.cover, sort_order = excluded.sort_order;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('iq-l9-q1', (select id from public.skills where slug = 'iq-s3'), 'image_choice', 1, 'Hình nào có 3 cạnh?', null, null, null, null, '{"options":[{"id":"a","label":"Hình vuông","visual":{"kind":"illustration","name":"shape.square"}},{"id":"b","label":"Hình tam giác","visual":{"kind":"illustration","name":"shape.triangle"}},{"id":"c","label":"Hình tròn","visual":{"kind":"illustration","name":"shape.circle"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'iq-l9-q1'), '{"type":"choice","optionId":"b"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'iq-l9'), (select id from public.questions where slug = 'iq-l9-q1'), 1)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('iq-l9-q2', (select id from public.skills where slug = 'iq-s3'), 'image_choice', 2, 'Hình nào không có góc?', null, null, null, null, '{"options":[{"id":"a","label":"Hình tròn","visual":{"kind":"illustration","name":"shape.circle"}},{"id":"b","label":"Hình vuông","visual":{"kind":"illustration","name":"shape.square"}},{"id":"c","label":"Hình tam giác","visual":{"kind":"illustration","name":"shape.triangle"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'iq-l9-q2'), '{"type":"choice","optionId":"a"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'iq-l9'), (select id from public.questions where slug = 'iq-l9-q2'), 2)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('iq-l9-q3', (select id from public.skills where slug = 'iq-s3'), 'image_choice', 2, 'Hình nào có 4 cạnh bằng nhau?', null, null, null, null, '{"options":[{"id":"a","label":"Hình tam giác","visual":{"kind":"illustration","name":"shape.triangle"}},{"id":"b","label":"Ngôi sao","visual":{"kind":"illustration","name":"shape.star"}},{"id":"c","label":"Hình vuông","visual":{"kind":"illustration","name":"shape.square"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'iq-l9-q3'), '{"type":"choice","optionId":"c"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'iq-l9'), (select id from public.questions where slug = 'iq-l9-q3'), 3)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('iq-l9-q4', (select id from public.skills where slug = 'iq-s3'), 'image_choice', 1, 'Hình nào có 5 cánh?', null, null, null, null, '{"options":[{"id":"a","label":"Hình tròn","visual":{"kind":"illustration","name":"shape.circle"}},{"id":"b","label":"Ngôi sao","visual":{"kind":"illustration","name":"shape.star"}},{"id":"c","label":"Hình tam giác","visual":{"kind":"illustration","name":"shape.triangle"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'iq-l9-q4'), '{"type":"choice","optionId":"b"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'iq-l9'), (select id from public.questions where slug = 'iq-l9-q4'), 4)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('iq-l9-q5', (select id from public.skills where slug = 'iq-s3'), 'pattern', 2, 'Chọn hình tiếp theo.', null, null, null, '{"hint":"Nói to quy luật rồi đoán tiếp nhé."}'::jsonb, '{"sequence":[{"id":"s1","label":"Hình tam giác","visual":{"kind":"illustration","name":"shape.triangle"}},{"id":"s2","label":"Hình vuông","visual":{"kind":"illustration","name":"shape.square"}},{"id":"s3","label":"Hình tròn","visual":{"kind":"illustration","name":"shape.circle"}},{"id":"s4","label":"Hình tam giác","visual":{"kind":"illustration","name":"shape.triangle"}},{"id":"s5","label":"Hình vuông","visual":{"kind":"illustration","name":"shape.square"}},null],"palette":[{"id":"p1","label":"Hình tam giác","visual":{"kind":"illustration","name":"shape.triangle"}},{"id":"p2","label":"Hình tròn","visual":{"kind":"illustration","name":"shape.circle"}},{"id":"p3","label":"Ngôi sao","visual":{"kind":"illustration","name":"shape.star"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'iq-l9-q5'), '{"type":"pattern","fills":["p2"]}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'iq-l9'), (select id from public.questions where slug = 'iq-l9-q5'), 5)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.lessons (skill_id, slug, title_vi, objective_vi, minutes, cover, sort_order, status, published_at)
+values ((select id from public.skills where slug = 'iq-s3'), 'iq-l10', 'Cùng loại', 'Con sẽ tìm thứ cùng loại và khác loại.', 6, '{"kind":"illustration","name":"color.red"}'::jsonb, 20, 'published', now())
+on conflict (slug) do update set title_vi = excluded.title_vi, objective_vi = excluded.objective_vi, minutes = excluded.minutes, cover = excluded.cover, sort_order = excluded.sort_order;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('iq-l10-q1', (select id from public.skills where slug = 'iq-s3'), 'image_choice', 1, 'Cái nào không phải là màu?', null, null, null, null, '{"options":[{"id":"a","label":"Màu đỏ","visual":{"kind":"illustration","name":"color.red"}},{"id":"b","label":"Quả táo","visual":{"kind":"illustration","name":"food.apple"}},{"id":"c","label":"Màu xanh dương","visual":{"kind":"illustration","name":"color.blue"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'iq-l10-q1'), '{"type":"choice","optionId":"b"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'iq-l10'), (select id from public.questions where slug = 'iq-l10-q1'), 1)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('iq-l10-q2', (select id from public.skills where slug = 'iq-s3'), 'image_choice', 1, 'Cái nào không phải là quả?', null, null, null, null, '{"options":[{"id":"a","label":"Quả cam","visual":{"kind":"illustration","name":"food.orange"}},{"id":"b","label":"Quả chuối","visual":{"kind":"illustration","name":"food.banana"}},{"id":"c","label":"Quả bóng","visual":{"kind":"illustration","name":"object.ball"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'iq-l10-q2'), '{"type":"choice","optionId":"c"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'iq-l10'), (select id from public.questions where slug = 'iq-l10-q2'), 2)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('iq-l10-q3', (select id from public.skills where slug = 'iq-s3'), 'image_choice', 1, 'Đâu là quả?', null, null, null, null, '{"options":[{"id":"a","label":"Chùm nho","visual":{"kind":"illustration","name":"food.grapes"}},{"id":"b","label":"Ngôi sao","visual":{"kind":"illustration","name":"shape.star"}},{"id":"c","label":"Con chó","visual":{"kind":"illustration","name":"animal.dog"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'iq-l10-q3'), '{"type":"choice","optionId":"a"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'iq-l10'), (select id from public.questions where slug = 'iq-l10-q3'), 3)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('iq-l10-q4', (select id from public.skills where slug = 'iq-s3'), 'image_choice', 2, 'Cái nào không phải là con vật?', null, null, null, null, '{"options":[{"id":"a","label":"Con gà","visual":{"kind":"illustration","name":"animal.chicken"}},{"id":"b","label":"Con cá","visual":{"kind":"illustration","name":"animal.fish"}},{"id":"c","label":"Bút chì","visual":{"kind":"illustration","name":"object.pencil"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'iq-l10-q4'), '{"type":"choice","optionId":"c"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'iq-l10'), (select id from public.questions where slug = 'iq-l10-q4'), 4)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('iq-l10-q5', (select id from public.skills where slug = 'iq-s3'), 'matching', 2, 'Nối màu với quả có màu đó.', null, null, null, null, '{"left":[{"id":"l1","label":"Màu cam","visual":{"kind":"illustration","name":"color.orange"}},{"id":"l2","label":"Màu tím","visual":{"kind":"illustration","name":"color.purple"}},{"id":"l3","label":"Màu vàng","visual":{"kind":"illustration","name":"color.yellow"}}],"right":[{"id":"r1","label":"Quả chuối","visual":{"kind":"illustration","name":"food.banana"}},{"id":"r2","label":"Quả cam","visual":{"kind":"illustration","name":"food.orange"}},{"id":"r3","label":"Chùm nho","visual":{"kind":"illustration","name":"food.grapes"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'iq-l10-q5'), '{"type":"matching","pairs":[["l1","r2"],["l2","r3"],["l3","r1"]]}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'iq-l10'), (select id from public.questions where slug = 'iq-l10-q5'), 5)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.lessons (skill_id, slug, title_vi, objective_vi, minutes, cover, sort_order, status, published_at)
+values ((select id from public.skills where slug = 'iq-s3'), 'iq-l11', 'Quy luật số', 'Con sẽ tìm quy luật trong dãy số.', 6, '{"kind":"glyph","text":"1 2 1","tone":"blue"}'::jsonb, 30, 'published', now())
+on conflict (slug) do update set title_vi = excluded.title_vi, objective_vi = excluded.objective_vi, minutes = excluded.minutes, cover = excluded.cover, sort_order = excluded.sort_order;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('iq-l11-q1', (select id from public.skills where slug = 'iq-s3'), 'pattern', 1, 'Chọn số tiếp theo.', null, null, null, '{"hint":"Đọc to dãy số rồi đoán tiếp nhé."}'::jsonb, '{"sequence":[{"id":"s1","label":"Số 1","visual":{"kind":"glyph","text":"1","tone":"blue"}},{"id":"s2","label":"Số 2","visual":{"kind":"glyph","text":"2","tone":"blue"}},{"id":"s3","label":"Số 1","visual":{"kind":"glyph","text":"1","tone":"blue"}},{"id":"s4","label":"Số 2","visual":{"kind":"glyph","text":"2","tone":"blue"}},{"id":"s5","label":"Số 1","visual":{"kind":"glyph","text":"1","tone":"blue"}},null],"palette":[{"id":"p1","label":"Số 1","visual":{"kind":"glyph","text":"1","tone":"blue"}},{"id":"p2","label":"Số 2","visual":{"kind":"glyph","text":"2","tone":"blue"}},{"id":"p3","label":"Số 3","visual":{"kind":"glyph","text":"3","tone":"blue"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'iq-l11-q1'), '{"type":"pattern","fills":["p2"]}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'iq-l11'), (select id from public.questions where slug = 'iq-l11-q1'), 1)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('iq-l11-q2', (select id from public.skills where slug = 'iq-s3'), 'pattern', 2, 'Chọn số tiếp theo.', null, null, null, '{"hint":"Đọc to dãy số rồi đoán tiếp nhé."}'::jsonb, '{"sequence":[{"id":"s1","label":"Số 3","visual":{"kind":"glyph","text":"3","tone":"blue"}},{"id":"s2","label":"Số 3","visual":{"kind":"glyph","text":"3","tone":"blue"}},{"id":"s3","label":"Số 5","visual":{"kind":"glyph","text":"5","tone":"blue"}},{"id":"s4","label":"Số 3","visual":{"kind":"glyph","text":"3","tone":"blue"}},{"id":"s5","label":"Số 3","visual":{"kind":"glyph","text":"3","tone":"blue"}},null],"palette":[{"id":"p1","label":"Số 5","visual":{"kind":"glyph","text":"5","tone":"blue"}},{"id":"p2","label":"Số 3","visual":{"kind":"glyph","text":"3","tone":"blue"}},{"id":"p3","label":"Số 4","visual":{"kind":"glyph","text":"4","tone":"blue"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'iq-l11-q2'), '{"type":"pattern","fills":["p1"]}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'iq-l11'), (select id from public.questions where slug = 'iq-l11-q2'), 2)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('iq-l11-q3', (select id from public.skills where slug = 'iq-s3'), 'pattern', 2, 'Chọn số tiếp theo.', null, null, null, '{"hint":"Đọc to dãy số rồi đoán tiếp nhé."}'::jsonb, '{"sequence":[{"id":"s1","label":"Số 1","visual":{"kind":"glyph","text":"1","tone":"blue"}},{"id":"s2","label":"Số 2","visual":{"kind":"glyph","text":"2","tone":"blue"}},{"id":"s3","label":"Số 3","visual":{"kind":"glyph","text":"3","tone":"blue"}},{"id":"s4","label":"Số 1","visual":{"kind":"glyph","text":"1","tone":"blue"}},{"id":"s5","label":"Số 2","visual":{"kind":"glyph","text":"2","tone":"blue"}},null],"palette":[{"id":"p1","label":"Số 2","visual":{"kind":"glyph","text":"2","tone":"blue"}},{"id":"p2","label":"Số 3","visual":{"kind":"glyph","text":"3","tone":"blue"}},{"id":"p3","label":"Số 1","visual":{"kind":"glyph","text":"1","tone":"blue"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'iq-l11-q3'), '{"type":"pattern","fills":["p2"]}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'iq-l11'), (select id from public.questions where slug = 'iq-l11-q3'), 3)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('iq-l11-q4', (select id from public.skills where slug = 'iq-s3'), 'pattern', 3, 'Chọn hai số còn thiếu.', null, null, null, '{"hint":"Đọc to dãy số rồi đoán tiếp nhé."}'::jsonb, '{"sequence":[{"id":"s1","label":"Số 4","visual":{"kind":"glyph","text":"4","tone":"blue"}},{"id":"s2","label":"Số 5","visual":{"kind":"glyph","text":"5","tone":"blue"}},{"id":"s3","label":"Số 4","visual":{"kind":"glyph","text":"4","tone":"blue"}},{"id":"s4","label":"Số 5","visual":{"kind":"glyph","text":"5","tone":"blue"}},null,null],"palette":[{"id":"p1","label":"Số 5","visual":{"kind":"glyph","text":"5","tone":"blue"}},{"id":"p2","label":"Số 4","visual":{"kind":"glyph","text":"4","tone":"blue"}},{"id":"p3","label":"Số 6","visual":{"kind":"glyph","text":"6","tone":"blue"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'iq-l11-q4'), '{"type":"pattern","fills":["p2","p1"]}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'iq-l11'), (select id from public.questions where slug = 'iq-l11-q4'), 4)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('iq-l11-q5', (select id from public.skills where slug = 'iq-s3'), 'single_choice', 2, 'Số nào còn thiếu trong dãy?', null, '{"kind":"glyph","text":"5 6 ? 8","tone":"blue"}'::jsonb, null, '{"hint":"Đếm từ số đầu tiên nhé."}'::jsonb, '{"options":[{"id":"a","label":"Số 6","visual":{"kind":"glyph","text":"6","tone":"blue"}},{"id":"b","label":"Số 8","visual":{"kind":"glyph","text":"8","tone":"blue"}},{"id":"c","label":"Số 7","visual":{"kind":"glyph","text":"7","tone":"blue"}}],"confirm":true}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'iq-l11-q5'), '{"type":"choice","optionId":"c"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'iq-l11'), (select id from public.questions where slug = 'iq-l11-q5'), 5)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.lessons (skill_id, slug, title_vi, objective_vi, minutes, cover, sort_order, status, published_at)
+values ((select id from public.skills where slug = 'iq-s3'), 'iq-l12', 'Thử thách tư duy', 'Con sẽ dùng nhiều cách nghĩ trong một bài.', 6, '{"kind":"illustration","name":"shape.star"}'::jsonb, 40, 'published', now())
+on conflict (slug) do update set title_vi = excluded.title_vi, objective_vi = excluded.objective_vi, minutes = excluded.minutes, cover = excluded.cover, sort_order = excluded.sort_order;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('iq-l12-q1', (select id from public.skills where slug = 'iq-s3'), 'ordering', 2, 'Xếp từ ít đến nhiều.', null, null, null, null, '{"items":[{"id":"i1","label":"4 con cá","visual":{"kind":"group","name":"animal.fish","count":4}},{"id":"i2","label":"1 con cá","visual":{"kind":"group","name":"animal.fish","count":1}},{"id":"i3","label":"3 con cá","visual":{"kind":"group","name":"animal.fish","count":3}},{"id":"i4","label":"2 con cá","visual":{"kind":"group","name":"animal.fish","count":2}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'iq-l12-q1'), '{"type":"ordering","order":["i2","i4","i3","i1"]}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'iq-l12'), (select id from public.questions where slug = 'iq-l12-q1'), 1)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('iq-l12-q2', (select id from public.skills where slug = 'iq-s3'), 'image_choice', 2, 'Nhóm nào có nhiều chùm nho hơn?', null, null, null, null, '{"options":[{"id":"a","label":"3 chùm nho","visual":{"kind":"group","name":"food.grapes","count":3}},{"id":"b","label":"1 chùm nho","visual":{"kind":"group","name":"food.grapes","count":1}},{"id":"c","label":"5 chùm nho","visual":{"kind":"group","name":"food.grapes","count":5}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'iq-l12-q2'), '{"type":"choice","optionId":"c"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'iq-l12'), (select id from public.questions where slug = 'iq-l12-q2'), 2)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('iq-l12-q3', (select id from public.skills where slug = 'iq-s3'), 'pattern', 3, 'Chọn hai màu còn thiếu.', null, null, null, '{"hint":"Nói to quy luật rồi đoán tiếp nhé."}'::jsonb, '{"sequence":[{"id":"s1","label":"Màu tím","visual":{"kind":"illustration","name":"color.purple"}},{"id":"s2","label":"Màu xanh lá","visual":{"kind":"illustration","name":"color.green"}},{"id":"s3","label":"Màu xanh lá","visual":{"kind":"illustration","name":"color.green"}},{"id":"s4","label":"Màu tím","visual":{"kind":"illustration","name":"color.purple"}},null,null],"palette":[{"id":"p1","label":"Màu xanh lá","visual":{"kind":"illustration","name":"color.green"}},{"id":"p2","label":"Màu tím","visual":{"kind":"illustration","name":"color.purple"}},{"id":"p3","label":"Màu đỏ","visual":{"kind":"illustration","name":"color.red"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'iq-l12-q3'), '{"type":"pattern","fills":["p1","p1"]}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'iq-l12'), (select id from public.questions where slug = 'iq-l12-q3'), 3)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('iq-l12-q4', (select id from public.skills where slug = 'iq-s3'), 'image_choice', 1, 'Hình nào khác các hình còn lại?', null, null, null, null, '{"options":[{"id":"a","label":"Hình tròn","visual":{"kind":"illustration","name":"shape.circle"}},{"id":"b","label":"Hình tròn","visual":{"kind":"illustration","name":"shape.circle"}},{"id":"c","label":"Ngôi sao","visual":{"kind":"illustration","name":"shape.star"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'iq-l12-q4'), '{"type":"choice","optionId":"c"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'iq-l12'), (select id from public.questions where slug = 'iq-l12-q4'), 4)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('iq-l12-q5', (select id from public.skills where slug = 'iq-s3'), 'image_choice', 2, 'Hình nào có 3 cạnh?', null, null, null, null, '{"options":[{"id":"a","label":"Ngôi sao","visual":{"kind":"illustration","name":"shape.star"}},{"id":"b","label":"Hình tròn","visual":{"kind":"illustration","name":"shape.circle"}},{"id":"c","label":"Hình tam giác","visual":{"kind":"illustration","name":"shape.triangle"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'iq-l12-q5'), '{"type":"choice","optionId":"c"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'iq-l12'), (select id from public.questions where slug = 'iq-l12-q5'), 5)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
 
 -- Memory Garden
 insert into public.modules (slug, title_vi, title_en, category, description, tone, illustration, sort_order, unlock_min_completed_lessons, status, published_at)
@@ -1277,6 +1862,183 @@ values ((select id from public.questions where slug = 'mg-l8-q5'), '{"type":"cho
 on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
 insert into public.lesson_questions (lesson_id, question_id, position)
 values ((select id from public.lessons where slug = 'mg-l8'), (select id from public.questions where slug = 'mg-l8-q5'), 5)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.skills (module_id, slug, title_vi, sort_order, parent_summary_vi, home_activity_vi, status, published_at)
+values ((select id from public.modules where slug = 'memory-garden'), 'mg-s3', 'Nhớ nhiều hơn', 30, 'Ghi nhớ số lượng, màu sắc và thứ tự dài hơn.', 'Xếp 4–5 đồ chơi thành hàng, cho bé nhìn rồi xáo trộn, nhờ bé xếp lại như cũ.', 'published', now())
+on conflict (slug) do update set title_vi = excluded.title_vi, sort_order = excluded.sort_order, parent_summary_vi = excluded.parent_summary_vi, home_activity_vi = excluded.home_activity_vi;
+insert into public.lessons (skill_id, slug, title_vi, objective_vi, minutes, cover, sort_order, status, published_at)
+values ((select id from public.skills where slug = 'mg-s3'), 'mg-l9', 'Nhớ số lượng', 'Con sẽ nhìn nhanh rồi nhớ có bao nhiêu.', 6, '{"kind":"group","name":"food.apple","count":3}'::jsonb, 10, 'published', now())
+on conflict (slug) do update set title_vi = excluded.title_vi, objective_vi = excluded.objective_vi, minutes = excluded.minutes, cover = excluded.cover, sort_order = excluded.sort_order;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('mg-l9-q1', (select id from public.skills where slug = 'mg-s3'), 'single_choice', 1, 'Con vừa thấy mấy quả táo?', null, null, '{"visuals":[{"kind":"group","name":"food.apple","count":3}],"seconds":4}'::jsonb, null, '{"options":[{"id":"a","label":"Số 2","visual":{"kind":"glyph","text":"2","tone":"blue"}},{"id":"b","label":"Số 3","visual":{"kind":"glyph","text":"3","tone":"blue"}},{"id":"c","label":"Số 4","visual":{"kind":"glyph","text":"4","tone":"blue"}}],"confirm":false}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'mg-l9-q1'), '{"type":"choice","optionId":"b"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'mg-l9'), (select id from public.questions where slug = 'mg-l9-q1'), 1)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('mg-l9-q2', (select id from public.skills where slug = 'mg-s3'), 'single_choice', 2, 'Con vừa thấy mấy quả bóng?', null, null, '{"visuals":[{"kind":"group","name":"object.ball","count":4}],"seconds":4}'::jsonb, null, '{"options":[{"id":"a","label":"Số 4","visual":{"kind":"glyph","text":"4","tone":"blue"}},{"id":"b","label":"Số 5","visual":{"kind":"glyph","text":"5","tone":"blue"}},{"id":"c","label":"Số 3","visual":{"kind":"glyph","text":"3","tone":"blue"}}],"confirm":false}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'mg-l9-q2'), '{"type":"choice","optionId":"a"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'mg-l9'), (select id from public.questions where slug = 'mg-l9-q2'), 2)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('mg-l9-q3', (select id from public.skills where slug = 'mg-s3'), 'single_choice', 2, 'Con vừa thấy mấy con cá?', null, null, '{"visuals":[{"kind":"group","name":"animal.fish","count":5}],"seconds":4}'::jsonb, null, '{"options":[{"id":"a","label":"Số 6","visual":{"kind":"glyph","text":"6","tone":"blue"}},{"id":"b","label":"Số 4","visual":{"kind":"glyph","text":"4","tone":"blue"}},{"id":"c","label":"Số 5","visual":{"kind":"glyph","text":"5","tone":"blue"}}],"confirm":false}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'mg-l9-q3'), '{"type":"choice","optionId":"c"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'mg-l9'), (select id from public.questions where slug = 'mg-l9-q3'), 3)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('mg-l9-q4', (select id from public.skills where slug = 'mg-s3'), 'single_choice', 1, 'Con vừa thấy mấy ngôi sao?', null, null, '{"visuals":[{"kind":"group","name":"shape.star","count":2}],"seconds":4}'::jsonb, null, '{"options":[{"id":"a","label":"Số 2","visual":{"kind":"glyph","text":"2","tone":"blue"}},{"id":"b","label":"Số 1","visual":{"kind":"glyph","text":"1","tone":"blue"}},{"id":"c","label":"Số 3","visual":{"kind":"glyph","text":"3","tone":"blue"}}],"confirm":false}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'mg-l9-q4'), '{"type":"choice","optionId":"a"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'mg-l9'), (select id from public.questions where slug = 'mg-l9-q4'), 4)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('mg-l9-q5', (select id from public.skills where slug = 'mg-s3'), 'image_choice', 2, 'Con vừa thấy hình nào?', null, null, '{"visuals":[{"kind":"illustration","name":"food.banana"},{"kind":"illustration","name":"animal.cat"}],"seconds":4}'::jsonb, null, '{"options":[{"id":"a","label":"Con chó","visual":{"kind":"illustration","name":"animal.dog"}},{"id":"b","label":"Quả chuối","visual":{"kind":"illustration","name":"food.banana"}},{"id":"c","label":"Chùm nho","visual":{"kind":"illustration","name":"food.grapes"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'mg-l9-q5'), '{"type":"choice","optionId":"b"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'mg-l9'), (select id from public.questions where slug = 'mg-l9-q5'), 5)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.lessons (skill_id, slug, title_vi, objective_vi, minutes, cover, sort_order, status, published_at)
+values ((select id from public.skills where slug = 'mg-s3'), 'mg-l10', 'Nhớ màu sắc', 'Con sẽ nhớ những màu vừa thấy.', 6, '{"kind":"illustration","name":"color.purple"}'::jsonb, 20, 'published', now())
+on conflict (slug) do update set title_vi = excluded.title_vi, objective_vi = excluded.objective_vi, minutes = excluded.minutes, cover = excluded.cover, sort_order = excluded.sort_order;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('mg-l10-q1', (select id from public.skills where slug = 'mg-s3'), 'image_choice', 1, 'Con vừa thấy hình nào?', null, null, '{"visuals":[{"kind":"illustration","name":"color.green"}],"seconds":3}'::jsonb, null, '{"options":[{"id":"a","label":"Màu đỏ","visual":{"kind":"illustration","name":"color.red"}},{"id":"b","label":"Màu xanh lá","visual":{"kind":"illustration","name":"color.green"}},{"id":"c","label":"Màu xanh dương","visual":{"kind":"illustration","name":"color.blue"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'mg-l10-q1'), '{"type":"choice","optionId":"b"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'mg-l10'), (select id from public.questions where slug = 'mg-l10-q1'), 1)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('mg-l10-q2', (select id from public.skills where slug = 'mg-s3'), 'image_choice', 2, 'Con vừa thấy hình nào?', null, null, '{"visuals":[{"kind":"illustration","name":"color.purple"},{"kind":"illustration","name":"color.yellow"}],"seconds":4}'::jsonb, null, '{"options":[{"id":"a","label":"Màu tím","visual":{"kind":"illustration","name":"color.purple"}},{"id":"b","label":"Màu đỏ","visual":{"kind":"illustration","name":"color.red"}},{"id":"c","label":"Màu xanh lá","visual":{"kind":"illustration","name":"color.green"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'mg-l10-q2'), '{"type":"choice","optionId":"a"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'mg-l10'), (select id from public.questions where slug = 'mg-l10-q2'), 2)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('mg-l10-q3', (select id from public.skills where slug = 'mg-s3'), 'ordering', 2, 'Xếp lại đúng thứ tự con vừa thấy.', null, null, '{"visuals":[{"kind":"illustration","name":"color.blue"},{"kind":"illustration","name":"color.red"},{"kind":"illustration","name":"color.yellow"}],"seconds":4}'::jsonb, null, '{"items":[{"id":"i1","label":"Màu vàng","visual":{"kind":"illustration","name":"color.yellow"}},{"id":"i2","label":"Màu xanh dương","visual":{"kind":"illustration","name":"color.blue"}},{"id":"i3","label":"Màu đỏ","visual":{"kind":"illustration","name":"color.red"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'mg-l10-q3'), '{"type":"ordering","order":["i2","i3","i1"]}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'mg-l10'), (select id from public.questions where slug = 'mg-l10-q3'), 3)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('mg-l10-q4', (select id from public.skills where slug = 'mg-s3'), 'memory', 2, 'Tìm hai màu giống nhau.', null, null, null, null, '{"cards":[{"id":"m1","pairKey":"k0","label":"Màu đỏ","visual":{"kind":"illustration","name":"color.red"}},{"id":"m3","pairKey":"k1","label":"Màu xanh dương","visual":{"kind":"illustration","name":"color.blue"}},{"id":"m5","pairKey":"k2","label":"Màu vàng","visual":{"kind":"illustration","name":"color.yellow"}},{"id":"m7","pairKey":"k3","label":"Màu tím","visual":{"kind":"illustration","name":"color.purple"}},{"id":"m4","pairKey":"k1","label":"Màu xanh dương","visual":{"kind":"illustration","name":"color.blue"}},{"id":"m2","pairKey":"k0","label":"Màu đỏ","visual":{"kind":"illustration","name":"color.red"}},{"id":"m8","pairKey":"k3","label":"Màu tím","visual":{"kind":"illustration","name":"color.purple"}},{"id":"m6","pairKey":"k2","label":"Màu vàng","visual":{"kind":"illustration","name":"color.yellow"}}],"columns":4,"peekAfterMismatches":5}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'mg-l10-q4'), '{"type":"memory","pairs":[["m1","m2"],["m3","m4"],["m5","m6"],["m7","m8"]]}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'mg-l10'), (select id from public.questions where slug = 'mg-l10-q4'), 4)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.lessons (skill_id, slug, title_vi, objective_vi, minutes, cover, sort_order, status, published_at)
+values ((select id from public.skills where slug = 'mg-s3'), 'mg-l11', 'Nhớ năm hình', 'Con sẽ nhớ và xếp lại năm hình.', 6, '{"kind":"illustration","name":"shape.square"}'::jsonb, 30, 'published', now())
+on conflict (slug) do update set title_vi = excluded.title_vi, objective_vi = excluded.objective_vi, minutes = excluded.minutes, cover = excluded.cover, sort_order = excluded.sort_order;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('mg-l11-q1', (select id from public.skills where slug = 'mg-s3'), 'ordering', 2, 'Xếp lại đúng thứ tự con vừa thấy.', null, null, '{"visuals":[{"kind":"illustration","name":"shape.circle"},{"kind":"illustration","name":"shape.star"},{"kind":"illustration","name":"shape.square"},{"kind":"illustration","name":"shape.triangle"}],"seconds":5}'::jsonb, null, '{"items":[{"id":"i1","label":"Hình tam giác","visual":{"kind":"illustration","name":"shape.triangle"}},{"id":"i2","label":"Hình tròn","visual":{"kind":"illustration","name":"shape.circle"}},{"id":"i3","label":"Hình vuông","visual":{"kind":"illustration","name":"shape.square"}},{"id":"i4","label":"Ngôi sao","visual":{"kind":"illustration","name":"shape.star"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'mg-l11-q1'), '{"type":"ordering","order":["i2","i4","i3","i1"]}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'mg-l11'), (select id from public.questions where slug = 'mg-l11-q1'), 1)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('mg-l11-q2', (select id from public.skills where slug = 'mg-s3'), 'ordering', 3, 'Xếp lại đúng thứ tự con vừa thấy.', null, null, '{"visuals":[{"kind":"illustration","name":"animal.cat"},{"kind":"illustration","name":"animal.dog"},{"kind":"illustration","name":"animal.fish"},{"kind":"illustration","name":"animal.bird"},{"kind":"illustration","name":"animal.chicken"}],"seconds":6}'::jsonb, null, '{"items":[{"id":"i1","label":"Con gà","visual":{"kind":"illustration","name":"animal.chicken"}},{"id":"i2","label":"Con cá","visual":{"kind":"illustration","name":"animal.fish"}},{"id":"i3","label":"Con mèo","visual":{"kind":"illustration","name":"animal.cat"}},{"id":"i4","label":"Con chim","visual":{"kind":"illustration","name":"animal.bird"}},{"id":"i5","label":"Con chó","visual":{"kind":"illustration","name":"animal.dog"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'mg-l11-q2'), '{"type":"ordering","order":["i3","i5","i2","i4","i1"]}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'mg-l11'), (select id from public.questions where slug = 'mg-l11-q2'), 2)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('mg-l11-q3', (select id from public.skills where slug = 'mg-s3'), 'ordering', 3, 'Xếp lại đúng thứ tự con vừa thấy.', null, null, '{"visuals":[{"kind":"illustration","name":"food.apple"},{"kind":"illustration","name":"food.banana"},{"kind":"illustration","name":"food.orange"},{"kind":"illustration","name":"food.grapes"},{"kind":"illustration","name":"object.ball"}],"seconds":6}'::jsonb, null, '{"items":[{"id":"i1","label":"Quả chuối","visual":{"kind":"illustration","name":"food.banana"}},{"id":"i2","label":"Chùm nho","visual":{"kind":"illustration","name":"food.grapes"}},{"id":"i3","label":"Quả bóng","visual":{"kind":"illustration","name":"object.ball"}},{"id":"i4","label":"Quả táo","visual":{"kind":"illustration","name":"food.apple"}},{"id":"i5","label":"Quả cam","visual":{"kind":"illustration","name":"food.orange"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'mg-l11-q3'), '{"type":"ordering","order":["i4","i1","i5","i2","i3"]}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'mg-l11'), (select id from public.questions where slug = 'mg-l11-q3'), 3)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('mg-l11-q4', (select id from public.skills where slug = 'mg-s3'), 'image_choice', 3, 'Con vừa thấy hình nào?', null, null, '{"visuals":[{"kind":"illustration","name":"object.book"},{"kind":"illustration","name":"object.pencil"},{"kind":"illustration","name":"object.ball"}],"seconds":5}'::jsonb, null, '{"options":[{"id":"a","label":"Cặp sách","visual":{"kind":"illustration","name":"object.backpack"}},{"id":"b","label":"Bút chì","visual":{"kind":"illustration","name":"object.pencil"}},{"id":"c","label":"Ăn cơm","visual":{"kind":"illustration","name":"routine.bowl"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'mg-l11-q4'), '{"type":"choice","optionId":"b"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'mg-l11'), (select id from public.questions where slug = 'mg-l11-q4'), 4)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('mg-l11-q5', (select id from public.skills where slug = 'mg-s3'), 'image_choice', 2, 'Con vừa thấy hình nào?', null, null, '{"visuals":[{"kind":"illustration","name":"animal.chicken"},{"kind":"illustration","name":"food.orange"}],"seconds":4}'::jsonb, null, '{"options":[{"id":"a","label":"Quả cam","visual":{"kind":"illustration","name":"food.orange"}},{"id":"b","label":"Con mèo","visual":{"kind":"illustration","name":"animal.cat"}},{"id":"c","label":"Quả chuối","visual":{"kind":"illustration","name":"food.banana"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'mg-l11-q5'), '{"type":"choice","optionId":"a"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'mg-l11'), (select id from public.questions where slug = 'mg-l11-q5'), 5)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.lessons (skill_id, slug, title_vi, objective_vi, minutes, cover, sort_order, status, published_at)
+values ((select id from public.skills where slug = 'mg-s3'), 'mg-l12', 'Lật thẻ số', 'Con sẽ tìm các cặp số giống nhau.', 6, '{"kind":"glyph","text":"7","tone":"blue"}'::jsonb, 40, 'published', now())
+on conflict (slug) do update set title_vi = excluded.title_vi, objective_vi = excluded.objective_vi, minutes = excluded.minutes, cover = excluded.cover, sort_order = excluded.sort_order;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('mg-l12-q1', (select id from public.skills where slug = 'mg-s3'), 'memory', 1, 'Tìm hai số giống nhau.', null, null, null, null, '{"cards":[{"id":"m1","pairKey":"k0","label":"Số 1","visual":{"kind":"glyph","text":"1","tone":"blue"}},{"id":"m3","pairKey":"k1","label":"Số 2","visual":{"kind":"glyph","text":"2","tone":"blue"}},{"id":"m5","pairKey":"k2","label":"Số 3","visual":{"kind":"glyph","text":"3","tone":"blue"}},{"id":"m2","pairKey":"k0","label":"Số 1","visual":{"kind":"glyph","text":"1","tone":"blue"}},{"id":"m6","pairKey":"k2","label":"Số 3","visual":{"kind":"glyph","text":"3","tone":"blue"}},{"id":"m4","pairKey":"k1","label":"Số 2","visual":{"kind":"glyph","text":"2","tone":"blue"}}],"columns":3,"peekAfterMismatches":4}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'mg-l12-q1'), '{"type":"memory","pairs":[["m1","m2"],["m3","m4"],["m5","m6"]]}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'mg-l12'), (select id from public.questions where slug = 'mg-l12-q1'), 1)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('mg-l12-q2', (select id from public.skills where slug = 'mg-s3'), 'memory', 2, 'Tìm hai số giống nhau.', null, null, null, null, '{"cards":[{"id":"m7","pairKey":"k3","label":"Số 7","visual":{"kind":"glyph","text":"7","tone":"blue"}},{"id":"m1","pairKey":"k0","label":"Số 4","visual":{"kind":"glyph","text":"4","tone":"blue"}},{"id":"m3","pairKey":"k1","label":"Số 5","visual":{"kind":"glyph","text":"5","tone":"blue"}},{"id":"m5","pairKey":"k2","label":"Số 6","visual":{"kind":"glyph","text":"6","tone":"blue"}},{"id":"m2","pairKey":"k0","label":"Số 4","visual":{"kind":"glyph","text":"4","tone":"blue"}},{"id":"m8","pairKey":"k3","label":"Số 7","visual":{"kind":"glyph","text":"7","tone":"blue"}},{"id":"m4","pairKey":"k1","label":"Số 5","visual":{"kind":"glyph","text":"5","tone":"blue"}},{"id":"m6","pairKey":"k2","label":"Số 6","visual":{"kind":"glyph","text":"6","tone":"blue"}}],"columns":4,"peekAfterMismatches":5}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'mg-l12-q2'), '{"type":"memory","pairs":[["m7","m8"],["m1","m2"],["m3","m4"],["m5","m6"]]}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'mg-l12'), (select id from public.questions where slug = 'mg-l12-q2'), 2)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('mg-l12-q3', (select id from public.skills where slug = 'mg-s3'), 'memory', 3, 'Tìm hai số giống nhau.', null, null, null, null, '{"cards":[{"id":"m1","pairKey":"k0","label":"Số 3","visual":{"kind":"glyph","text":"3","tone":"blue"}},{"id":"m3","pairKey":"k1","label":"Số 5","visual":{"kind":"glyph","text":"5","tone":"blue"}},{"id":"m5","pairKey":"k2","label":"Số 6","visual":{"kind":"glyph","text":"6","tone":"blue"}},{"id":"m7","pairKey":"k3","label":"Số 8","visual":{"kind":"glyph","text":"8","tone":"blue"}},{"id":"m9","pairKey":"k4","label":"Số 9","visual":{"kind":"glyph","text":"9","tone":"blue"}},{"id":"m11","pairKey":"k5","label":"Số 10","visual":{"kind":"glyph","text":"10","tone":"blue"}},{"id":"m2","pairKey":"k0","label":"Số 3","visual":{"kind":"glyph","text":"3","tone":"blue"}},{"id":"m4","pairKey":"k1","label":"Số 5","visual":{"kind":"glyph","text":"5","tone":"blue"}},{"id":"m12","pairKey":"k5","label":"Số 10","visual":{"kind":"glyph","text":"10","tone":"blue"}},{"id":"m6","pairKey":"k2","label":"Số 6","visual":{"kind":"glyph","text":"6","tone":"blue"}},{"id":"m8","pairKey":"k3","label":"Số 8","visual":{"kind":"glyph","text":"8","tone":"blue"}},{"id":"m10","pairKey":"k4","label":"Số 9","visual":{"kind":"glyph","text":"9","tone":"blue"}}],"columns":4,"peekAfterMismatches":7}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'mg-l12-q3'), '{"type":"memory","pairs":[["m1","m2"],["m3","m4"],["m5","m6"],["m7","m8"],["m9","m10"],["m11","m12"]]}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'mg-l12'), (select id from public.questions where slug = 'mg-l12-q3'), 3)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('mg-l12-q4', (select id from public.skills where slug = 'mg-s3'), 'memory', 2, 'Tìm hai chữ giống nhau.', null, null, null, null, '{"cards":[{"id":"m3","pairKey":"k1","label":"Chữ Ă","visual":{"kind":"glyph","text":"Ă","tone":"lavender"}},{"id":"m1","pairKey":"k0","label":"Chữ A","visual":{"kind":"glyph","text":"A","tone":"lavender"}},{"id":"m5","pairKey":"k2","label":"Chữ Â","visual":{"kind":"glyph","text":"Â","tone":"lavender"}},{"id":"m2","pairKey":"k0","label":"Chữ A","visual":{"kind":"glyph","text":"A","tone":"lavender"}},{"id":"m6","pairKey":"k2","label":"Chữ Â","visual":{"kind":"glyph","text":"Â","tone":"lavender"}},{"id":"m4","pairKey":"k1","label":"Chữ Ă","visual":{"kind":"glyph","text":"Ă","tone":"lavender"}}],"columns":3,"peekAfterMismatches":4}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'mg-l12-q4'), '{"type":"memory","pairs":[["m3","m4"],["m1","m2"],["m5","m6"]]}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'mg-l12'), (select id from public.questions where slug = 'mg-l12-q4'), 4)
 on conflict (lesson_id, position) do update set question_id = excluded.question_id;
 
 -- English Island
@@ -1600,6 +2362,201 @@ values ((select id from public.questions where slug = 'ei-l8-q5'), '{"type":"cho
 on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
 insert into public.lesson_questions (lesson_id, question_id, position)
 values ((select id from public.lessons where slug = 'ei-l8'), (select id from public.questions where slug = 'ei-l8-q5'), 5)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.skills (module_id, slug, title_vi, sort_order, parent_summary_vi, home_activity_vi, status, published_at)
+values ((select id from public.modules where slug = 'english-island'), 'ei-s3', 'Numbers & shapes — Số và hình', 30, 'Làm quen số đếm 1–5 và tên hình bằng tiếng Anh.', 'Khi đếm đồ vật, đếm thêm một lần bằng tiếng Anh: one, two, three…', 'published', now())
+on conflict (slug) do update set title_vi = excluded.title_vi, sort_order = excluded.sort_order, parent_summary_vi = excluded.parent_summary_vi, home_activity_vi = excluded.home_activity_vi;
+insert into public.lessons (skill_id, slug, title_vi, objective_vi, minutes, cover, sort_order, status, published_at)
+values ((select id from public.skills where slug = 'ei-s3'), 'ei-l9', 'One, two, three', 'Con sẽ nghe số đếm tiếng Anh từ 1 đến 3.', 6, '{"kind":"group","name":"shape.star","count":3}'::jsonb, 10, 'published', now())
+on conflict (slug) do update set title_vi = excluded.title_vi, objective_vi = excluded.objective_vi, minutes = excluded.minutes, cover = excluded.cover, sort_order = excluded.sort_order;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('ei-l9-q1', (select id from public.skills where slug = 'ei-s3'), 'image_choice', 1, 'Find one! Con hãy tìm “one”.', null, null, null, '{"correctText":"Yes! one — một.","hint":"“one” là số một."}'::jsonb, '{"options":[{"id":"a","label":"1 ngôi sao","visual":{"kind":"group","name":"shape.star","count":1}},{"id":"b","label":"3 ngôi sao","visual":{"kind":"group","name":"shape.star","count":3}},{"id":"c","label":"2 ngôi sao","visual":{"kind":"group","name":"shape.star","count":2}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'ei-l9-q1'), '{"type":"choice","optionId":"a"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'ei-l9'), (select id from public.questions where slug = 'ei-l9-q1'), 1)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('ei-l9-q2', (select id from public.skills where slug = 'ei-s3'), 'image_choice', 1, 'Find two! Con hãy tìm “two”.', null, null, null, '{"correctText":"Yes! two — hai.","hint":"“two” là số hai."}'::jsonb, '{"options":[{"id":"a","label":"3 ngôi sao","visual":{"kind":"group","name":"shape.star","count":3}},{"id":"b","label":"2 ngôi sao","visual":{"kind":"group","name":"shape.star","count":2}},{"id":"c","label":"1 ngôi sao","visual":{"kind":"group","name":"shape.star","count":1}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'ei-l9-q2'), '{"type":"choice","optionId":"b"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'ei-l9'), (select id from public.questions where slug = 'ei-l9-q2'), 2)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('ei-l9-q3', (select id from public.skills where slug = 'ei-s3'), 'image_choice', 1, 'Find three! Con hãy tìm “three”.', null, null, null, '{"correctText":"Yes! three — ba.","hint":"“three” là số ba."}'::jsonb, '{"options":[{"id":"a","label":"2 ngôi sao","visual":{"kind":"group","name":"shape.star","count":2}},{"id":"b","label":"1 ngôi sao","visual":{"kind":"group","name":"shape.star","count":1}},{"id":"c","label":"3 ngôi sao","visual":{"kind":"group","name":"shape.star","count":3}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'ei-l9-q3'), '{"type":"choice","optionId":"c"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'ei-l9'), (select id from public.questions where slug = 'ei-l9-q3'), 3)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('ei-l9-q4', (select id from public.skills where slug = 'ei-s3'), 'image_choice', 1, 'Find two! Con hãy tìm “two”.', null, null, null, '{"correctText":"Yes! two — hai.","hint":"“two” là số hai."}'::jsonb, '{"options":[{"id":"a","label":"2 ngôi sao","visual":{"kind":"group","name":"shape.star","count":2}},{"id":"b","label":"1 ngôi sao","visual":{"kind":"group","name":"shape.star","count":1}},{"id":"c","label":"3 ngôi sao","visual":{"kind":"group","name":"shape.star","count":3}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'ei-l9-q4'), '{"type":"choice","optionId":"a"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'ei-l9'), (select id from public.questions where slug = 'ei-l9-q4'), 4)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('ei-l9-q5', (select id from public.skills where slug = 'ei-s3'), 'image_choice', 1, 'Find three! Con hãy tìm “three”.', null, null, null, '{"correctText":"Yes! three — ba.","hint":"“three” là số ba."}'::jsonb, '{"options":[{"id":"a","label":"1 ngôi sao","visual":{"kind":"group","name":"shape.star","count":1}},{"id":"b","label":"3 ngôi sao","visual":{"kind":"group","name":"shape.star","count":3}},{"id":"c","label":"2 ngôi sao","visual":{"kind":"group","name":"shape.star","count":2}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'ei-l9-q5'), '{"type":"choice","optionId":"b"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'ei-l9'), (select id from public.questions where slug = 'ei-l9-q5'), 5)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.lessons (skill_id, slug, title_vi, objective_vi, minutes, cover, sort_order, status, published_at)
+values ((select id from public.skills where slug = 'ei-s3'), 'ei-l10', 'Four, five', 'Con sẽ nghe số đếm tiếng Anh đến 5.', 6, '{"kind":"group","name":"shape.star","count":5}'::jsonb, 20, 'published', now())
+on conflict (slug) do update set title_vi = excluded.title_vi, objective_vi = excluded.objective_vi, minutes = excluded.minutes, cover = excluded.cover, sort_order = excluded.sort_order;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('ei-l10-q1', (select id from public.skills where slug = 'ei-s3'), 'image_choice', 1, 'Find four! Con hãy tìm “four”.', null, null, null, '{"correctText":"Yes! four — bốn.","hint":"“four” là số bốn."}'::jsonb, '{"options":[{"id":"a","label":"4 ngôi sao","visual":{"kind":"group","name":"shape.star","count":4}},{"id":"b","label":"2 ngôi sao","visual":{"kind":"group","name":"shape.star","count":2}},{"id":"c","label":"5 ngôi sao","visual":{"kind":"group","name":"shape.star","count":5}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'ei-l10-q1'), '{"type":"choice","optionId":"a"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'ei-l10'), (select id from public.questions where slug = 'ei-l10-q1'), 1)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('ei-l10-q2', (select id from public.skills where slug = 'ei-s3'), 'image_choice', 1, 'Find five! Con hãy tìm “five”.', null, null, null, '{"correctText":"Yes! five — năm.","hint":"“five” là số năm."}'::jsonb, '{"options":[{"id":"a","label":"3 ngôi sao","visual":{"kind":"group","name":"shape.star","count":3}},{"id":"b","label":"5 ngôi sao","visual":{"kind":"group","name":"shape.star","count":5}},{"id":"c","label":"4 ngôi sao","visual":{"kind":"group","name":"shape.star","count":4}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'ei-l10-q2'), '{"type":"choice","optionId":"b"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'ei-l10'), (select id from public.questions where slug = 'ei-l10-q2'), 2)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('ei-l10-q3', (select id from public.skills where slug = 'ei-s3'), 'image_choice', 1, 'Find four! Con hãy tìm “four”.', null, null, null, '{"correctText":"Yes! four — bốn.","hint":"“four” là số bốn."}'::jsonb, '{"options":[{"id":"a","label":"5 ngôi sao","visual":{"kind":"group","name":"shape.star","count":5}},{"id":"b","label":"3 ngôi sao","visual":{"kind":"group","name":"shape.star","count":3}},{"id":"c","label":"4 ngôi sao","visual":{"kind":"group","name":"shape.star","count":4}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'ei-l10-q3'), '{"type":"choice","optionId":"c"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'ei-l10'), (select id from public.questions where slug = 'ei-l10-q3'), 3)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('ei-l10-q4', (select id from public.skills where slug = 'ei-s3'), 'image_choice', 1, 'Find one! Con hãy tìm “one”.', null, null, null, '{"correctText":"Yes! one — một.","hint":"“one” là số một."}'::jsonb, '{"options":[{"id":"a","label":"2 ngôi sao","visual":{"kind":"group","name":"shape.star","count":2}},{"id":"b","label":"1 ngôi sao","visual":{"kind":"group","name":"shape.star","count":1}},{"id":"c","label":"4 ngôi sao","visual":{"kind":"group","name":"shape.star","count":4}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'ei-l10-q4'), '{"type":"choice","optionId":"b"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'ei-l10'), (select id from public.questions where slug = 'ei-l10-q4'), 4)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('ei-l10-q5', (select id from public.skills where slug = 'ei-s3'), 'image_choice', 1, 'Find five! Con hãy tìm “five”.', null, null, null, '{"correctText":"Yes! five — năm.","hint":"“five” là số năm."}'::jsonb, '{"options":[{"id":"a","label":"5 ngôi sao","visual":{"kind":"group","name":"shape.star","count":5}},{"id":"b","label":"4 ngôi sao","visual":{"kind":"group","name":"shape.star","count":4}},{"id":"c","label":"2 ngôi sao","visual":{"kind":"group","name":"shape.star","count":2}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'ei-l10-q5'), '{"type":"choice","optionId":"a"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'ei-l10'), (select id from public.questions where slug = 'ei-l10-q5'), 5)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.lessons (skill_id, slug, title_vi, objective_vi, minutes, cover, sort_order, status, published_at)
+values ((select id from public.skills where slug = 'ei-s3'), 'ei-l11', 'Shapes', 'Con sẽ nghe tên hình bằng tiếng Anh.', 6, '{"kind":"illustration","name":"shape.circle"}'::jsonb, 30, 'published', now())
+on conflict (slug) do update set title_vi = excluded.title_vi, objective_vi = excluded.objective_vi, minutes = excluded.minutes, cover = excluded.cover, sort_order = excluded.sort_order;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('ei-l11-q1', (select id from public.skills where slug = 'ei-s3'), 'image_choice', 1, 'Find the circle! Con hãy tìm “the circle”.', null, null, null, '{"correctText":"Yes! the circle — hình tròn.","hint":"“the circle” là hình tròn."}'::jsonb, '{"options":[{"id":"a","label":"Hình vuông","visual":{"kind":"illustration","name":"shape.square"}},{"id":"b","label":"Hình tròn","visual":{"kind":"illustration","name":"shape.circle"}},{"id":"c","label":"Ngôi sao","visual":{"kind":"illustration","name":"shape.star"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'ei-l11-q1'), '{"type":"choice","optionId":"b"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'ei-l11'), (select id from public.questions where slug = 'ei-l11-q1'), 1)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('ei-l11-q2', (select id from public.skills where slug = 'ei-s3'), 'image_choice', 1, 'Find the square! Con hãy tìm “the square”.', null, null, null, '{"correctText":"Yes! the square — hình vuông.","hint":"“the square” là hình vuông."}'::jsonb, '{"options":[{"id":"a","label":"Hình vuông","visual":{"kind":"illustration","name":"shape.square"}},{"id":"b","label":"Hình tam giác","visual":{"kind":"illustration","name":"shape.triangle"}},{"id":"c","label":"Hình tròn","visual":{"kind":"illustration","name":"shape.circle"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'ei-l11-q2'), '{"type":"choice","optionId":"a"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'ei-l11'), (select id from public.questions where slug = 'ei-l11-q2'), 2)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('ei-l11-q3', (select id from public.skills where slug = 'ei-s3'), 'image_choice', 1, 'Find the triangle! Con hãy tìm “the triangle”.', null, null, null, '{"correctText":"Yes! the triangle — hình tam giác.","hint":"“the triangle” là hình tam giác."}'::jsonb, '{"options":[{"id":"a","label":"Ngôi sao","visual":{"kind":"illustration","name":"shape.star"}},{"id":"b","label":"Hình tròn","visual":{"kind":"illustration","name":"shape.circle"}},{"id":"c","label":"Hình tam giác","visual":{"kind":"illustration","name":"shape.triangle"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'ei-l11-q3'), '{"type":"choice","optionId":"c"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'ei-l11'), (select id from public.questions where slug = 'ei-l11-q3'), 3)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('ei-l11-q4', (select id from public.skills where slug = 'ei-s3'), 'image_choice', 1, 'Find the star! Con hãy tìm “the star”.', null, null, null, '{"correctText":"Yes! the star — ngôi sao.","hint":"“the star” là ngôi sao."}'::jsonb, '{"options":[{"id":"a","label":"Hình tam giác","visual":{"kind":"illustration","name":"shape.triangle"}},{"id":"b","label":"Ngôi sao","visual":{"kind":"illustration","name":"shape.star"}},{"id":"c","label":"Hình vuông","visual":{"kind":"illustration","name":"shape.square"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'ei-l11-q4'), '{"type":"choice","optionId":"b"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'ei-l11'), (select id from public.questions where slug = 'ei-l11-q4'), 4)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('ei-l11-q5', (select id from public.skills where slug = 'ei-s3'), 'image_choice', 1, 'Find the circle! Con hãy tìm “the circle”.', null, null, null, '{"correctText":"Yes! the circle — hình tròn.","hint":"“the circle” là hình tròn."}'::jsonb, '{"options":[{"id":"a","label":"Hình tròn","visual":{"kind":"illustration","name":"shape.circle"}},{"id":"b","label":"Ngôi sao","visual":{"kind":"illustration","name":"shape.star"}},{"id":"c","label":"Hình vuông","visual":{"kind":"illustration","name":"shape.square"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'ei-l11-q5'), '{"type":"choice","optionId":"a"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'ei-l11'), (select id from public.questions where slug = 'ei-l11-q5'), 5)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.lessons (skill_id, slug, title_vi, objective_vi, minutes, cover, sort_order, status, published_at)
+values ((select id from public.skills where slug = 'ei-s3'), 'ei-l12', 'English review', 'Con sẽ ôn màu, con vật, số và hình bằng tiếng Anh.', 6, '{"kind":"illustration","name":"animal.bird"}'::jsonb, 40, 'published', now())
+on conflict (slug) do update set title_vi = excluded.title_vi, objective_vi = excluded.objective_vi, minutes = excluded.minutes, cover = excluded.cover, sort_order = excluded.sort_order;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('ei-l12-q1', (select id from public.skills where slug = 'ei-s3'), 'image_choice', 1, 'Find green! Con hãy tìm “green”.', null, null, null, '{"correctText":"Yes! green — màu xanh lá.","hint":"“green” là màu xanh lá."}'::jsonb, '{"options":[{"id":"a","label":"Màu xanh dương","visual":{"kind":"illustration","name":"color.blue"}},{"id":"b","label":"Màu xanh lá","visual":{"kind":"illustration","name":"color.green"}},{"id":"c","label":"Màu đỏ","visual":{"kind":"illustration","name":"color.red"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'ei-l12-q1'), '{"type":"choice","optionId":"b"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'ei-l12'), (select id from public.questions where slug = 'ei-l12-q1'), 1)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('ei-l12-q2', (select id from public.skills where slug = 'ei-s3'), 'image_choice', 1, 'Find the fish! Con hãy tìm “the fish”.', null, null, null, '{"correctText":"Yes! the fish — con cá.","hint":"“the fish” là con cá."}'::jsonb, '{"options":[{"id":"a","label":"Con cá","visual":{"kind":"illustration","name":"animal.fish"}},{"id":"b","label":"Con chim","visual":{"kind":"illustration","name":"animal.bird"}},{"id":"c","label":"Con chó","visual":{"kind":"illustration","name":"animal.dog"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'ei-l12-q2'), '{"type":"choice","optionId":"a"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'ei-l12'), (select id from public.questions where slug = 'ei-l12-q2'), 2)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('ei-l12-q3', (select id from public.skills where slug = 'ei-s3'), 'image_choice', 1, 'Find three! Con hãy tìm “three”.', null, null, null, '{"correctText":"Yes! three — ba.","hint":"“three” là số ba."}'::jsonb, '{"options":[{"id":"a","label":"4 ngôi sao","visual":{"kind":"group","name":"shape.star","count":4}},{"id":"b","label":"2 ngôi sao","visual":{"kind":"group","name":"shape.star","count":2}},{"id":"c","label":"3 ngôi sao","visual":{"kind":"group","name":"shape.star","count":3}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'ei-l12-q3'), '{"type":"choice","optionId":"c"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'ei-l12'), (select id from public.questions where slug = 'ei-l12-q3'), 3)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('ei-l12-q4', (select id from public.skills where slug = 'ei-s3'), 'image_choice', 1, 'Find the square! Con hãy tìm “the square”.', null, null, null, '{"correctText":"Yes! the square — hình vuông.","hint":"“the square” là hình vuông."}'::jsonb, '{"options":[{"id":"a","label":"Hình tròn","visual":{"kind":"illustration","name":"shape.circle"}},{"id":"b","label":"Hình tam giác","visual":{"kind":"illustration","name":"shape.triangle"}},{"id":"c","label":"Hình vuông","visual":{"kind":"illustration","name":"shape.square"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'ei-l12-q4'), '{"type":"choice","optionId":"c"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'ei-l12'), (select id from public.questions where slug = 'ei-l12-q4'), 4)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('ei-l12-q5', (select id from public.skills where slug = 'ei-s3'), 'image_choice', 1, 'Find the banana! Con hãy tìm “the banana”.', null, null, null, '{"correctText":"Yes! the banana — quả chuối.","hint":"“the banana” là quả chuối."}'::jsonb, '{"options":[{"id":"a","label":"Quả chuối","visual":{"kind":"illustration","name":"food.banana"}},{"id":"b","label":"Quả cam","visual":{"kind":"illustration","name":"food.orange"}},{"id":"c","label":"Quả táo","visual":{"kind":"illustration","name":"food.apple"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'ei-l12-q5'), '{"type":"choice","optionId":"a"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'ei-l12'), (select id from public.questions where slug = 'ei-l12-q5'), 5)
 on conflict (lesson_id, position) do update set question_id = excluded.question_id;
 
 -- School Town
@@ -2088,6 +3045,102 @@ on conflict (question_id) do update set answer = excluded.answer, hint_eliminate
 insert into public.lesson_questions (lesson_id, question_id, position)
 values ((select id from public.lessons where slug = 'ca-l6'), (select id from public.questions where slug = 'ca-l6-q5'), 5)
 on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.lessons (skill_id, slug, title_vi, objective_vi, minutes, cover, sort_order, status, published_at)
+values ((select id from public.skills where slug = 'ca-s1'), 'ca-l9', 'Thử thách số 9', 'Con sẽ thêm, bớt, tìm chữ và nghe tiếng Anh.', 6, '{"kind":"glyph","text":"9","tone":"blue"}'::jsonb, 50, 'published', now())
+on conflict (slug) do update set title_vi = excluded.title_vi, objective_vi = excluded.objective_vi, minutes = excluded.minutes, cover = excluded.cover, sort_order = excluded.sort_order;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('ca-l9-q1', (select id from public.skills where slug = 'ca-s1'), 'single_choice', 2, 'Có 3 quả táo, thêm 2 quả. Có tất cả mấy quả?', null, '{"kind":"glyph","text":"3 + 2","tone":"mint"}'::jsonb, null, '{"hint":"Đếm 3 rồi đếm thêm 2 nữa nhé."}'::jsonb, '{"options":[{"id":"a","label":"Số 4","visual":{"kind":"glyph","text":"4","tone":"blue"}},{"id":"b","label":"Số 6","visual":{"kind":"glyph","text":"6","tone":"blue"}},{"id":"c","label":"Số 5","visual":{"kind":"glyph","text":"5","tone":"blue"}}],"confirm":true}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'ca-l9-q1'), '{"type":"choice","optionId":"c"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'ca-l9'), (select id from public.questions where slug = 'ca-l9-q1'), 1)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('ca-l9-q2', (select id from public.skills where slug = 'ca-s1'), 'image_choice', 2, 'Đâu là chữ Q?', null, null, null, null, '{"options":[{"id":"a","label":"Chữ Q","visual":{"kind":"glyph","text":"Q","tone":"lavender"}},{"id":"b","label":"Chữ O","visual":{"kind":"glyph","text":"O","tone":"lavender"}},{"id":"c","label":"Chữ G","visual":{"kind":"glyph","text":"G","tone":"lavender"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'ca-l9-q2'), '{"type":"choice","optionId":"a"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'ca-l9'), (select id from public.questions where slug = 'ca-l9-q2'), 2)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('ca-l9-q3', (select id from public.skills where slug = 'ca-s1'), 'image_choice', 1, 'Find four! Con hãy tìm “four”.', null, null, null, '{"correctText":"Yes! four — bốn.","hint":"“four” là số bốn."}'::jsonb, '{"options":[{"id":"a","label":"3 ngôi sao","visual":{"kind":"group","name":"shape.star","count":3}},{"id":"b","label":"4 ngôi sao","visual":{"kind":"group","name":"shape.star","count":4}},{"id":"c","label":"5 ngôi sao","visual":{"kind":"group","name":"shape.star","count":5}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'ca-l9-q3'), '{"type":"choice","optionId":"b"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'ca-l9'), (select id from public.questions where slug = 'ca-l9-q3'), 3)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('ca-l9-q4', (select id from public.skills where slug = 'ca-s1'), 'single_choice', 2, 'Có 5 con chim, bay đi 2 con. Còn lại mấy con?', null, '{"kind":"glyph","text":"5 − 2","tone":"coral"}'::jsonb, null, '{"hint":"Có 5, bớt đi 2: đếm lùi nhé."}'::jsonb, '{"options":[{"id":"a","label":"Số 3","visual":{"kind":"glyph","text":"3","tone":"blue"}},{"id":"b","label":"Số 2","visual":{"kind":"glyph","text":"2","tone":"blue"}},{"id":"c","label":"Số 4","visual":{"kind":"glyph","text":"4","tone":"blue"}}],"confirm":true}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'ca-l9-q4'), '{"type":"choice","optionId":"a"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'ca-l9'), (select id from public.questions where slug = 'ca-l9-q4'), 4)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('ca-l9-q5', (select id from public.skills where slug = 'ca-s1'), 'image_choice', 2, 'Tiếng nào bắt đầu bằng chữ M?', null, '{"kind":"glyph","text":"M","tone":"lavender"}'::jsonb, null, '{"hint":"Mờ… mèo."}'::jsonb, '{"options":[{"id":"a","label":"gà","visual":{"kind":"illustration","name":"animal.chicken"}},{"id":"b","label":"cá","visual":{"kind":"illustration","name":"animal.fish"}},{"id":"c","label":"mèo","visual":{"kind":"illustration","name":"animal.cat"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'ca-l9-q5'), '{"type":"choice","optionId":"c"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'ca-l9'), (select id from public.questions where slug = 'ca-l9-q5'), 5)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.lessons (skill_id, slug, title_vi, objective_vi, minutes, cover, sort_order, status, published_at)
+values ((select id from public.skills where slug = 'ca-s1'), 'ca-l10', 'Thử thách số 10', 'Con sẽ ghi nhớ, tìm quy luật và so sánh.', 6, '{"kind":"glyph","text":"10","tone":"blue"}'::jsonb, 60, 'published', now())
+on conflict (slug) do update set title_vi = excluded.title_vi, objective_vi = excluded.objective_vi, minutes = excluded.minutes, cover = excluded.cover, sort_order = excluded.sort_order;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('ca-l10-q1', (select id from public.skills where slug = 'ca-s1'), 'single_choice', 2, 'Con vừa thấy mấy con chim?', null, null, '{"visuals":[{"kind":"group","name":"animal.bird","count":4}],"seconds":4}'::jsonb, null, '{"options":[{"id":"a","label":"Số 3","visual":{"kind":"glyph","text":"3","tone":"blue"}},{"id":"b","label":"Số 5","visual":{"kind":"glyph","text":"5","tone":"blue"}},{"id":"c","label":"Số 4","visual":{"kind":"glyph","text":"4","tone":"blue"}}],"confirm":false}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'ca-l10-q1'), '{"type":"choice","optionId":"c"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'ca-l10'), (select id from public.questions where slug = 'ca-l10-q1'), 1)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('ca-l10-q2', (select id from public.skills where slug = 'ca-s1'), 'pattern', 2, 'Chọn số tiếp theo.', null, null, null, '{"hint":"Đọc to dãy số rồi đoán tiếp nhé."}'::jsonb, '{"sequence":[{"id":"s1","label":"Số 2","visual":{"kind":"glyph","text":"2","tone":"blue"}},{"id":"s2","label":"Số 4","visual":{"kind":"glyph","text":"4","tone":"blue"}},{"id":"s3","label":"Số 2","visual":{"kind":"glyph","text":"2","tone":"blue"}},{"id":"s4","label":"Số 4","visual":{"kind":"glyph","text":"4","tone":"blue"}},{"id":"s5","label":"Số 2","visual":{"kind":"glyph","text":"2","tone":"blue"}},null],"palette":[{"id":"p1","label":"Số 4","visual":{"kind":"glyph","text":"4","tone":"blue"}},{"id":"p2","label":"Số 2","visual":{"kind":"glyph","text":"2","tone":"blue"}},{"id":"p3","label":"Số 3","visual":{"kind":"glyph","text":"3","tone":"blue"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'ca-l10-q2'), '{"type":"pattern","fills":["p1"]}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'ca-l10'), (select id from public.questions where slug = 'ca-l10-q2'), 2)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('ca-l10-q3', (select id from public.skills where slug = 'ca-s1'), 'single_choice', 2, 'Số nào bé nhất?', null, null, null, null, '{"options":[{"id":"a","label":"Số 8","visual":{"kind":"glyph","text":"8","tone":"blue"}},{"id":"b","label":"Số 6","visual":{"kind":"glyph","text":"6","tone":"blue"}},{"id":"c","label":"Số 9","visual":{"kind":"glyph","text":"9","tone":"blue"}}],"confirm":true}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'ca-l10-q3'), '{"type":"choice","optionId":"b"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'ca-l10'), (select id from public.questions where slug = 'ca-l10-q3'), 3)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('ca-l10-q4', (select id from public.skills where slug = 'ca-s1'), 'image_choice', 2, 'Hình nào không có góc?', null, null, null, null, '{"options":[{"id":"a","label":"Hình vuông","visual":{"kind":"illustration","name":"shape.square"}},{"id":"b","label":"Hình tam giác","visual":{"kind":"illustration","name":"shape.triangle"}},{"id":"c","label":"Hình tròn","visual":{"kind":"illustration","name":"shape.circle"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'ca-l10-q4'), '{"type":"choice","optionId":"c"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'ca-l10'), (select id from public.questions where slug = 'ca-l10-q4'), 4)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('ca-l10-q5', (select id from public.skills where slug = 'ca-s1'), 'memory', 2, 'Tìm hai số giống nhau.', null, null, null, null, '{"cards":[{"id":"m3","pairKey":"k1","label":"Số 4","visual":{"kind":"glyph","text":"4","tone":"blue"}},{"id":"m1","pairKey":"k0","label":"Số 2","visual":{"kind":"glyph","text":"2","tone":"blue"}},{"id":"m5","pairKey":"k2","label":"Số 6","visual":{"kind":"glyph","text":"6","tone":"blue"}},{"id":"m2","pairKey":"k0","label":"Số 2","visual":{"kind":"glyph","text":"2","tone":"blue"}},{"id":"m6","pairKey":"k2","label":"Số 6","visual":{"kind":"glyph","text":"6","tone":"blue"}},{"id":"m4","pairKey":"k1","label":"Số 4","visual":{"kind":"glyph","text":"4","tone":"blue"}}],"columns":3,"peekAfterMismatches":4}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'ca-l10-q5'), '{"type":"memory","pairs":[["m3","m4"],["m1","m2"],["m5","m6"]]}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'ca-l10'), (select id from public.questions where slug = 'ca-l10-q5'), 5)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
 insert into public.skills (module_id, slug, title_vi, sort_order, parent_summary_vi, home_activity_vi, status, published_at)
 values ((select id from public.modules where slug = 'challenge-arena'), 'ca-s2', 'Thử thách lớn', 20, 'Kết hợp ghi nhớ, so sánh và tiếng Anh trong một bài.', 'Hỏi bé điều bé thích nhất trong bài thử thách và cùng nghĩ một câu đố tương tự.', 'published', now())
 on conflict (slug) do update set title_vi = excluded.title_vi, sort_order = excluded.sort_order, parent_summary_vi = excluded.parent_summary_vi, home_activity_vi = excluded.home_activity_vi;
@@ -2247,6 +3300,102 @@ on conflict (question_id) do update set answer = excluded.answer, hint_eliminate
 insert into public.lesson_questions (lesson_id, question_id, position)
 values ((select id from public.lessons where slug = 'ca-l8'), (select id from public.questions where slug = 'ca-l8-q5'), 5)
 on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.lessons (skill_id, slug, title_vi, objective_vi, minutes, cover, sort_order, status, published_at)
+values ((select id from public.skills where slug = 'ca-s2'), 'ca-l11', 'Thử thách số 11', 'Con sẽ nối, đếm và tìm số còn thiếu.', 6, '{"kind":"illustration","name":"animal.fish"}'::jsonb, 50, 'published', now())
+on conflict (slug) do update set title_vi = excluded.title_vi, objective_vi = excluded.objective_vi, minutes = excluded.minutes, cover = excluded.cover, sort_order = excluded.sort_order;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('ca-l11-q1', (select id from public.skills where slug = 'ca-s2'), 'matching', 2, 'Nối mỗi nhóm với số đúng.', null, null, null, '{"hint":"Đếm từng nhóm trước nhé."}'::jsonb, '{"left":[{"id":"l1","label":"3 con cá","visual":{"kind":"group","name":"animal.fish","count":3}},{"id":"l2","label":"5 con cá","visual":{"kind":"group","name":"animal.fish","count":5}},{"id":"l3","label":"4 con cá","visual":{"kind":"group","name":"animal.fish","count":4}}],"right":[{"id":"r1","label":"Số 5","visual":{"kind":"glyph","text":"5","tone":"blue"}},{"id":"r2","label":"Số 4","visual":{"kind":"glyph","text":"4","tone":"blue"}},{"id":"r3","label":"Số 3","visual":{"kind":"glyph","text":"3","tone":"blue"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'ca-l11-q1'), '{"type":"matching","pairs":[["l1","r3"],["l2","r1"],["l3","r2"]]}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'ca-l11'), (select id from public.questions where slug = 'ca-l11-q1'), 1)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('ca-l11-q2', (select id from public.skills where slug = 'ca-s2'), 'single_choice', 2, 'Số nào còn thiếu trong dãy?', null, '{"kind":"glyph","text":"2 3 4 ?","tone":"blue"}'::jsonb, null, '{"hint":"Đếm từ số đầu tiên nhé."}'::jsonb, '{"options":[{"id":"a","label":"Số 6","visual":{"kind":"glyph","text":"6","tone":"blue"}},{"id":"b","label":"Số 5","visual":{"kind":"glyph","text":"5","tone":"blue"}},{"id":"c","label":"Số 4","visual":{"kind":"glyph","text":"4","tone":"blue"}}],"confirm":true}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'ca-l11-q2'), '{"type":"choice","optionId":"b"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'ca-l11'), (select id from public.questions where slug = 'ca-l11-q2'), 2)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('ca-l11-q3', (select id from public.skills where slug = 'ca-s2'), 'matching', 2, 'Nối chữ in hoa với chữ thường giống nó.', null, null, null, null, '{"left":[{"id":"l1","label":"Chữ G","visual":{"kind":"glyph","text":"G","tone":"lavender"}},{"id":"l2","label":"Chữ K","visual":{"kind":"glyph","text":"K","tone":"lavender"}},{"id":"l3","label":"Chữ S","visual":{"kind":"glyph","text":"S","tone":"lavender"}}],"right":[{"id":"r1","label":"Chữ s","visual":{"kind":"glyph","text":"s","tone":"mint"}},{"id":"r2","label":"Chữ g","visual":{"kind":"glyph","text":"g","tone":"mint"}},{"id":"r3","label":"Chữ k","visual":{"kind":"glyph","text":"k","tone":"mint"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'ca-l11-q3'), '{"type":"matching","pairs":[["l1","r2"],["l2","r3"],["l3","r1"]]}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'ca-l11'), (select id from public.questions where slug = 'ca-l11-q3'), 3)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('ca-l11-q4', (select id from public.skills where slug = 'ca-s2'), 'single_choice', 2, 'Có bao nhiêu chùm nho?', null, '{"kind":"group","name":"food.grapes","count":8}'::jsonb, null, '{"hint":"Chạm vào từng cái và đếm thật chậm nhé."}'::jsonb, '{"options":[{"id":"a","label":"Số 9","visual":{"kind":"glyph","text":"9","tone":"blue"}},{"id":"b","label":"Số 8","visual":{"kind":"glyph","text":"8","tone":"blue"}},{"id":"c","label":"Số 7","visual":{"kind":"glyph","text":"7","tone":"blue"}}],"confirm":true}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'ca-l11-q4'), '{"type":"choice","optionId":"b"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'ca-l11'), (select id from public.questions where slug = 'ca-l11-q4'), 4)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('ca-l11-q5', (select id from public.skills where slug = 'ca-s2'), 'image_choice', 1, 'Find the triangle! Con hãy tìm “the triangle”.', null, null, null, '{"correctText":"Yes! the triangle — hình tam giác.","hint":"“the triangle” là hình tam giác."}'::jsonb, '{"options":[{"id":"a","label":"Hình tam giác","visual":{"kind":"illustration","name":"shape.triangle"}},{"id":"b","label":"Hình vuông","visual":{"kind":"illustration","name":"shape.square"}},{"id":"c","label":"Ngôi sao","visual":{"kind":"illustration","name":"shape.star"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'ca-l11-q5'), '{"type":"choice","optionId":"a"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'ca-l11'), (select id from public.questions where slug = 'ca-l11-q5'), 5)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.lessons (skill_id, slug, title_vi, objective_vi, minutes, cover, sort_order, status, published_at)
+values ((select id from public.skills where slug = 'ca-s2'), 'ca-l12', 'Thử thách số 12', 'Thử thách tổng hợp lớn nhất.', 6, '{"kind":"illustration","name":"shape.star"}'::jsonb, 60, 'published', now())
+on conflict (slug) do update set title_vi = excluded.title_vi, objective_vi = excluded.objective_vi, minutes = excluded.minutes, cover = excluded.cover, sort_order = excluded.sort_order;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('ca-l12-q1', (select id from public.skills where slug = 'ca-s2'), 'single_choice', 3, 'Có 4 ngôi sao, thêm 4 ngôi sao. Có tất cả mấy ngôi sao?', null, '{"kind":"glyph","text":"4 + 4","tone":"mint"}'::jsonb, null, '{"hint":"Đếm 4 rồi đếm thêm 4 nữa nhé."}'::jsonb, '{"options":[{"id":"a","label":"Số 7","visual":{"kind":"glyph","text":"7","tone":"blue"}},{"id":"b","label":"Số 8","visual":{"kind":"glyph","text":"8","tone":"blue"}},{"id":"c","label":"Số 9","visual":{"kind":"glyph","text":"9","tone":"blue"}}],"confirm":true}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'ca-l12-q1'), '{"type":"choice","optionId":"b"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'ca-l12'), (select id from public.questions where slug = 'ca-l12-q1'), 1)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('ca-l12-q2', (select id from public.skills where slug = 'ca-s2'), 'ordering', 3, 'Xếp lại đúng thứ tự con vừa thấy.', null, null, '{"visuals":[{"kind":"illustration","name":"shape.triangle"},{"kind":"illustration","name":"animal.fish"},{"kind":"illustration","name":"food.apple"},{"kind":"illustration","name":"shape.star"}],"seconds":5}'::jsonb, null, '{"items":[{"id":"i1","label":"Quả táo","visual":{"kind":"illustration","name":"food.apple"}},{"id":"i2","label":"Ngôi sao","visual":{"kind":"illustration","name":"shape.star"}},{"id":"i3","label":"Hình tam giác","visual":{"kind":"illustration","name":"shape.triangle"}},{"id":"i4","label":"Con cá","visual":{"kind":"illustration","name":"animal.fish"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'ca-l12-q2'), '{"type":"ordering","order":["i3","i4","i1","i2"]}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'ca-l12'), (select id from public.questions where slug = 'ca-l12-q2'), 2)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('ca-l12-q3', (select id from public.skills where slug = 'ca-s2'), 'single_choice', 2, 'Số nào đứng ngay trước số 6?', null, '{"kind":"glyph","text":"6","tone":"blue"}'::jsonb, null, '{"hint":"Đếm lùi từ 6 nhé."}'::jsonb, '{"options":[{"id":"a","label":"Số 5","visual":{"kind":"glyph","text":"5","tone":"blue"}},{"id":"b","label":"Số 7","visual":{"kind":"glyph","text":"7","tone":"blue"}},{"id":"c","label":"Số 4","visual":{"kind":"glyph","text":"4","tone":"blue"}}],"confirm":true}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'ca-l12-q3'), '{"type":"choice","optionId":"a"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'ca-l12'), (select id from public.questions where slug = 'ca-l12-q3'), 3)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('ca-l12-q4', (select id from public.skills where slug = 'ca-s2'), 'image_choice', 2, 'Đâu là chữ R?', null, null, null, null, '{"options":[{"id":"a","label":"Chữ P","visual":{"kind":"glyph","text":"P","tone":"lavender"}},{"id":"b","label":"Chữ R","visual":{"kind":"glyph","text":"R","tone":"lavender"}},{"id":"c","label":"Chữ B","visual":{"kind":"glyph","text":"B","tone":"lavender"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'ca-l12-q4'), '{"type":"choice","optionId":"b"}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'ca-l12'), (select id from public.questions where slug = 'ca-l12-q4'), 4)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
+insert into public.questions (slug, skill_id, type, difficulty, prompt_vi, instruction_audio_url, stimulus, memorize, feedback, config, max_attempts, status, published_at)
+values ('ca-l12-q5', (select id from public.skills where slug = 'ca-s2'), 'pattern', 3, 'Chọn hai hình còn thiếu.', null, null, null, '{"hint":"Nói to quy luật rồi đoán tiếp nhé."}'::jsonb, '{"sequence":[{"id":"s1","label":"Hình tròn","visual":{"kind":"illustration","name":"shape.circle"}},{"id":"s2","label":"Hình tam giác","visual":{"kind":"illustration","name":"shape.triangle"}},{"id":"s3","label":"Hình tam giác","visual":{"kind":"illustration","name":"shape.triangle"}},{"id":"s4","label":"Hình tròn","visual":{"kind":"illustration","name":"shape.circle"}},null,null],"palette":[{"id":"p1","label":"Hình tam giác","visual":{"kind":"illustration","name":"shape.triangle"}},{"id":"p2","label":"Hình vuông","visual":{"kind":"illustration","name":"shape.square"}},{"id":"p3","label":"Hình tròn","visual":{"kind":"illustration","name":"shape.circle"}}]}'::jsonb, 2, 'published', now())
+on conflict (slug) do update set skill_id = excluded.skill_id, type = excluded.type, difficulty = excluded.difficulty, prompt_vi = excluded.prompt_vi, instruction_audio_url = excluded.instruction_audio_url, stimulus = excluded.stimulus, memorize = excluded.memorize, feedback = excluded.feedback, config = excluded.config, max_attempts = excluded.max_attempts;
+insert into private.question_answer_keys (question_id, answer, hint_eliminate)
+values ((select id from public.questions where slug = 'ca-l12-q5'), '{"type":"pattern","fills":["p1","p1"]}'::jsonb, null)
+on conflict (question_id) do update set answer = excluded.answer, hint_eliminate = excluded.hint_eliminate;
+insert into public.lesson_questions (lesson_id, question_id, position)
+values ((select id from public.lessons where slug = 'ca-l12'), (select id from public.questions where slug = 'ca-l12-q5'), 5)
+on conflict (lesson_id, position) do update set question_id = excluded.question_id;
 
 -- Rewards
 insert into public.rewards (key, kind, title_vi, title_en, criteria_vi, illustration, rule, sort_order, status, published_at)
@@ -2266,6 +3415,21 @@ values ('memory-master', 'badge', 'Bậc thầy ghi nhớ', 'Memory Master', 'Ho
 on conflict (key) do update set title_vi = excluded.title_vi, title_en = excluded.title_en, criteria_vi = excluded.criteria_vi, illustration = excluded.illustration, rule = excluded.rule, sort_order = excluded.sort_order;
 insert into public.rewards (key, kind, title_vi, title_en, criteria_vi, illustration, rule, sort_order, status, published_at)
 values ('brave-challenger', 'badge', 'Dũng sĩ thử thách', 'Brave Challenger', 'Hoàn thành 1 bài ở Đấu Trường Thử Thách', 'badge.brave-challenger', '{"kind":"module_lessons_completed","module":"challenge-arena","count":1}'::jsonb, 60, 'published', now())
+on conflict (key) do update set title_vi = excluded.title_vi, title_en = excluded.title_en, criteria_vi = excluded.criteria_vi, illustration = excluded.illustration, rule = excluded.rule, sort_order = excluded.sort_order;
+insert into public.rewards (key, kind, title_vi, title_en, criteria_vi, illustration, rule, sort_order, status, published_at)
+values ('little-thinker', 'badge', 'Nhà tư duy nhí', 'Little Thinker', 'Hoàn thành 2 bài ở Lâu Đài Tư Duy', 'badge.little-thinker', '{"kind":"module_lessons_completed","module":"iq-castle","count":2}'::jsonb, 70, 'published', now())
+on conflict (key) do update set title_vi = excluded.title_vi, title_en = excluded.title_en, criteria_vi = excluded.criteria_vi, illustration = excluded.illustration, rule = excluded.rule, sort_order = excluded.sort_order;
+insert into public.rewards (key, kind, title_vi, title_en, criteria_vi, illustration, rule, sort_order, status, published_at)
+values ('english-friend', 'badge', 'Bạn nhỏ tiếng Anh', 'English Friend', 'Hoàn thành 2 bài ở Đảo Tiếng Anh', 'badge.english-friend', '{"kind":"module_lessons_completed","module":"english-island","count":2}'::jsonb, 80, 'published', now())
+on conflict (key) do update set title_vi = excluded.title_vi, title_en = excluded.title_en, criteria_vi = excluded.criteria_vi, illustration = excluded.illustration, rule = excluded.rule, sort_order = excluded.sort_order;
+insert into public.rewards (key, kind, title_vi, title_en, criteria_vi, illustration, rule, sort_order, status, published_at)
+values ('hard-worker', 'badge', 'Bé chăm chỉ', 'Hard Worker', 'Hoàn thành 10 bài học', 'badge.hard-worker', '{"kind":"lessons_completed","count":10}'::jsonb, 90, 'published', now())
+on conflict (key) do update set title_vi = excluded.title_vi, title_en = excluded.title_en, criteria_vi = excluded.criteria_vi, illustration = excluded.illustration, rule = excluded.rule, sort_order = excluded.sort_order;
+insert into public.rewards (key, kind, title_vi, title_en, criteria_vi, illustration, rule, sort_order, status, published_at)
+values ('world-traveler', 'badge', 'Nhà du hành', 'World Traveler', 'Học ở cả 7 thế giới', 'badge.world-traveler', '{"kind":"modules_explored","count":7}'::jsonb, 100, 'published', now())
+on conflict (key) do update set title_vi = excluded.title_vi, title_en = excluded.title_en, criteria_vi = excluded.criteria_vi, illustration = excluded.illustration, rule = excluded.rule, sort_order = excluded.sort_order;
+insert into public.rewards (key, kind, title_vi, title_en, criteria_vi, illustration, rule, sort_order, status, published_at)
+values ('super-learner', 'badge', 'Siêu sao học tập', 'Super Learner', 'Hoàn thành 30 bài học', 'badge.super-learner', '{"kind":"lessons_completed","count":30}'::jsonb, 110, 'published', now())
 on conflict (key) do update set title_vi = excluded.title_vi, title_en = excluded.title_en, criteria_vi = excluded.criteria_vi, illustration = excluded.illustration, rule = excluded.rule, sort_order = excluded.sort_order;
 
 -- Placement activity (observations, not a test)
@@ -2303,14 +3467,14 @@ declare
   v_bad text;
 begin
   select string_agg(q.slug || ':' || private.question_key_problem(q.id), ', ') into v_bad
-  from public.questions q where q.slug in ('af-l1-q1', 'af-l1-q2', 'af-l1-q3', 'af-l2-q1', 'af-l2-q2', 'af-l2-q3', 'af-l5-q1', 'af-l5-q2', 'af-l5-q3', 'af-l5-q4', 'af-l5-q5', 'af-l6-q1', 'af-l6-q2', 'af-l6-q3', 'af-l6-q4', 'af-l6-q5', 'af-l3-q1', 'af-l3-q2', 'af-l3-q3', 'af-l4-q1', 'af-l4-q2', 'af-l4-q3', 'af-l7-q1', 'af-l7-q2', 'af-l7-q3', 'af-l7-q4', 'af-l7-q5', 'af-l8-q1', 'af-l8-q2', 'af-l8-q3', 'af-l8-q4', 'af-l8-q5', 'nk-l1-q1', 'nk-l1-q2', 'nk-l1-q3', 'nk-l2-q1', 'nk-l2-q2', 'nk-l2-q3', 'nk-l5-q1', 'nk-l5-q2', 'nk-l5-q3', 'nk-l5-q4', 'nk-l5-q5', 'nk-l6-q1', 'nk-l6-q2', 'nk-l6-q3', 'nk-l6-q4', 'nk-l6-q5', 'nk-l3-q1', 'nk-l3-q2', 'nk-l3-q3', 'nk-l4-q1', 'nk-l4-q2', 'nk-l4-q3', 'nk-l7-q1', 'nk-l7-q2', 'nk-l7-q3', 'nk-l7-q4', 'nk-l7-q5', 'nk-l8-q1', 'nk-l8-q2', 'nk-l8-q3', 'nk-l8-q4', 'nk-l8-q5', 'iq-l1-q1', 'iq-l1-q2', 'iq-l1-q3', 'iq-l2-q1', 'iq-l2-q2', 'iq-l2-q3', 'iq-l5-q1', 'iq-l5-q2', 'iq-l5-q3', 'iq-l5-q4', 'iq-l5-q5', 'iq-l6-q1', 'iq-l6-q2', 'iq-l6-q3', 'iq-l6-q4', 'iq-l6-q5', 'iq-l3-q1', 'iq-l3-q2', 'iq-l3-q3', 'iq-l4-q1', 'iq-l4-q2', 'iq-l4-q3', 'iq-l7-q1', 'iq-l7-q2', 'iq-l7-q3', 'iq-l7-q4', 'iq-l7-q5', 'iq-l8-q1', 'iq-l8-q2', 'iq-l8-q3', 'iq-l8-q4', 'iq-l8-q5', 'mg-l1-q1', 'mg-l1-q2', 'mg-l1-q3', 'mg-l2-q1', 'mg-l2-q2', 'mg-l2-q3', 'mg-l5-q1', 'mg-l5-q2', 'mg-l5-q3', 'mg-l5-q4', 'mg-l6-q1', 'mg-l6-q2', 'mg-l6-q3', 'mg-l6-q4', 'mg-l3-q1', 'mg-l3-q2', 'mg-l3-q3', 'mg-l4-q1', 'mg-l4-q2', 'mg-l4-q3', 'mg-l7-q1', 'mg-l7-q2', 'mg-l7-q3', 'mg-l7-q4', 'mg-l7-q5', 'mg-l8-q1', 'mg-l8-q2', 'mg-l8-q3', 'mg-l8-q4', 'mg-l8-q5', 'ei-l1-q1', 'ei-l1-q2', 'ei-l1-q3', 'ei-l2-q1', 'ei-l2-q2', 'ei-l2-q3', 'ei-l5-q1', 'ei-l5-q2', 'ei-l5-q3', 'ei-l5-q4', 'ei-l5-q5', 'ei-l6-q1', 'ei-l6-q2', 'ei-l6-q3', 'ei-l6-q4', 'ei-l6-q5', 'ei-l3-q1', 'ei-l3-q2', 'ei-l3-q3', 'ei-l4-q1', 'ei-l4-q2', 'ei-l4-q3', 'ei-l7-q1', 'ei-l7-q2', 'ei-l7-q3', 'ei-l7-q4', 'ei-l7-q5', 'ei-l8-q1', 'ei-l8-q2', 'ei-l8-q3', 'ei-l8-q4', 'ei-l8-q5', 'st-l1-q1', 'st-l1-q2', 'st-l1-q3', 'st-l2-q1', 'st-l2-q2', 'st-l2-q3', 'st-l5-q1', 'st-l5-q2', 'st-l5-q3', 'st-l5-q4', 'st-l5-q5', 'st-l6-q1', 'st-l6-q2', 'st-l6-q3', 'st-l6-q4', 'st-l6-q5', 'st-l3-q1', 'st-l3-q2', 'st-l3-q3', 'st-l4-q1', 'st-l4-q2', 'st-l4-q3', 'st-l7-q1', 'st-l7-q2', 'st-l7-q3', 'st-l7-q4', 'st-l7-q5', 'st-l8-q1', 'st-l8-q2', 'st-l8-q3', 'st-l8-q4', 'st-l8-q5', 'ca-l1-q1', 'ca-l1-q2', 'ca-l1-q3', 'ca-l2-q1', 'ca-l2-q2', 'ca-l2-q3', 'ca-l5-q1', 'ca-l5-q2', 'ca-l5-q3', 'ca-l5-q4', 'ca-l5-q5', 'ca-l6-q1', 'ca-l6-q2', 'ca-l6-q3', 'ca-l6-q4', 'ca-l6-q5', 'ca-l3-q1', 'ca-l3-q2', 'ca-l3-q3', 'ca-l4-q1', 'ca-l4-q2', 'ca-l4-q3', 'ca-l7-q1', 'ca-l7-q2', 'ca-l7-q3', 'ca-l7-q4', 'ca-l7-q5', 'ca-l8-q1', 'ca-l8-q2', 'ca-l8-q3', 'ca-l8-q4', 'ca-l8-q5')
+  from public.questions q where q.slug in ('af-l1-q1', 'af-l1-q2', 'af-l1-q3', 'af-l2-q1', 'af-l2-q2', 'af-l2-q3', 'af-l5-q1', 'af-l5-q2', 'af-l5-q3', 'af-l5-q4', 'af-l5-q5', 'af-l6-q1', 'af-l6-q2', 'af-l6-q3', 'af-l6-q4', 'af-l6-q5', 'af-l3-q1', 'af-l3-q2', 'af-l3-q3', 'af-l4-q1', 'af-l4-q2', 'af-l4-q3', 'af-l7-q1', 'af-l7-q2', 'af-l7-q3', 'af-l7-q4', 'af-l7-q5', 'af-l8-q1', 'af-l8-q2', 'af-l8-q3', 'af-l8-q4', 'af-l8-q5', 'af-l9-q1', 'af-l9-q2', 'af-l9-q3', 'af-l9-q4', 'af-l9-q5', 'af-l10-q1', 'af-l10-q2', 'af-l10-q3', 'af-l10-q4', 'af-l10-q5', 'af-l11-q1', 'af-l11-q2', 'af-l11-q3', 'af-l11-q4', 'af-l11-q5', 'af-l12-q1', 'af-l12-q2', 'af-l12-q3', 'af-l12-q4', 'af-l12-q5', 'nk-l1-q1', 'nk-l1-q2', 'nk-l1-q3', 'nk-l2-q1', 'nk-l2-q2', 'nk-l2-q3', 'nk-l5-q1', 'nk-l5-q2', 'nk-l5-q3', 'nk-l5-q4', 'nk-l5-q5', 'nk-l6-q1', 'nk-l6-q2', 'nk-l6-q3', 'nk-l6-q4', 'nk-l6-q5', 'nk-l3-q1', 'nk-l3-q2', 'nk-l3-q3', 'nk-l4-q1', 'nk-l4-q2', 'nk-l4-q3', 'nk-l7-q1', 'nk-l7-q2', 'nk-l7-q3', 'nk-l7-q4', 'nk-l7-q5', 'nk-l8-q1', 'nk-l8-q2', 'nk-l8-q3', 'nk-l8-q4', 'nk-l8-q5', 'nk-l9-q1', 'nk-l9-q2', 'nk-l9-q3', 'nk-l9-q4', 'nk-l9-q5', 'nk-l10-q1', 'nk-l10-q2', 'nk-l10-q3', 'nk-l10-q4', 'nk-l10-q5', 'nk-l11-q1', 'nk-l11-q2', 'nk-l11-q3', 'nk-l11-q4', 'nk-l11-q5', 'nk-l12-q1', 'nk-l12-q2', 'nk-l12-q3', 'nk-l12-q4', 'nk-l12-q5', 'iq-l1-q1', 'iq-l1-q2', 'iq-l1-q3', 'iq-l2-q1', 'iq-l2-q2', 'iq-l2-q3', 'iq-l5-q1', 'iq-l5-q2', 'iq-l5-q3', 'iq-l5-q4', 'iq-l5-q5', 'iq-l6-q1', 'iq-l6-q2', 'iq-l6-q3', 'iq-l6-q4', 'iq-l6-q5', 'iq-l3-q1', 'iq-l3-q2', 'iq-l3-q3', 'iq-l4-q1', 'iq-l4-q2', 'iq-l4-q3', 'iq-l7-q1', 'iq-l7-q2', 'iq-l7-q3', 'iq-l7-q4', 'iq-l7-q5', 'iq-l8-q1', 'iq-l8-q2', 'iq-l8-q3', 'iq-l8-q4', 'iq-l8-q5', 'iq-l9-q1', 'iq-l9-q2', 'iq-l9-q3', 'iq-l9-q4', 'iq-l9-q5', 'iq-l10-q1', 'iq-l10-q2', 'iq-l10-q3', 'iq-l10-q4', 'iq-l10-q5', 'iq-l11-q1', 'iq-l11-q2', 'iq-l11-q3', 'iq-l11-q4', 'iq-l11-q5', 'iq-l12-q1', 'iq-l12-q2', 'iq-l12-q3', 'iq-l12-q4', 'iq-l12-q5', 'mg-l1-q1', 'mg-l1-q2', 'mg-l1-q3', 'mg-l2-q1', 'mg-l2-q2', 'mg-l2-q3', 'mg-l5-q1', 'mg-l5-q2', 'mg-l5-q3', 'mg-l5-q4', 'mg-l6-q1', 'mg-l6-q2', 'mg-l6-q3', 'mg-l6-q4', 'mg-l3-q1', 'mg-l3-q2', 'mg-l3-q3', 'mg-l4-q1', 'mg-l4-q2', 'mg-l4-q3', 'mg-l7-q1', 'mg-l7-q2', 'mg-l7-q3', 'mg-l7-q4', 'mg-l7-q5', 'mg-l8-q1', 'mg-l8-q2', 'mg-l8-q3', 'mg-l8-q4', 'mg-l8-q5', 'mg-l9-q1', 'mg-l9-q2', 'mg-l9-q3', 'mg-l9-q4', 'mg-l9-q5', 'mg-l10-q1', 'mg-l10-q2', 'mg-l10-q3', 'mg-l10-q4', 'mg-l11-q1', 'mg-l11-q2', 'mg-l11-q3', 'mg-l11-q4', 'mg-l11-q5', 'mg-l12-q1', 'mg-l12-q2', 'mg-l12-q3', 'mg-l12-q4', 'ei-l1-q1', 'ei-l1-q2', 'ei-l1-q3', 'ei-l2-q1', 'ei-l2-q2', 'ei-l2-q3', 'ei-l5-q1', 'ei-l5-q2', 'ei-l5-q3', 'ei-l5-q4', 'ei-l5-q5', 'ei-l6-q1', 'ei-l6-q2', 'ei-l6-q3', 'ei-l6-q4', 'ei-l6-q5', 'ei-l3-q1', 'ei-l3-q2', 'ei-l3-q3', 'ei-l4-q1', 'ei-l4-q2', 'ei-l4-q3', 'ei-l7-q1', 'ei-l7-q2', 'ei-l7-q3', 'ei-l7-q4', 'ei-l7-q5', 'ei-l8-q1', 'ei-l8-q2', 'ei-l8-q3', 'ei-l8-q4', 'ei-l8-q5', 'ei-l9-q1', 'ei-l9-q2', 'ei-l9-q3', 'ei-l9-q4', 'ei-l9-q5', 'ei-l10-q1', 'ei-l10-q2', 'ei-l10-q3', 'ei-l10-q4', 'ei-l10-q5', 'ei-l11-q1', 'ei-l11-q2', 'ei-l11-q3', 'ei-l11-q4', 'ei-l11-q5', 'ei-l12-q1', 'ei-l12-q2', 'ei-l12-q3', 'ei-l12-q4', 'ei-l12-q5', 'st-l1-q1', 'st-l1-q2', 'st-l1-q3', 'st-l2-q1', 'st-l2-q2', 'st-l2-q3', 'st-l5-q1', 'st-l5-q2', 'st-l5-q3', 'st-l5-q4', 'st-l5-q5', 'st-l6-q1', 'st-l6-q2', 'st-l6-q3', 'st-l6-q4', 'st-l6-q5', 'st-l3-q1', 'st-l3-q2', 'st-l3-q3', 'st-l4-q1', 'st-l4-q2', 'st-l4-q3', 'st-l7-q1', 'st-l7-q2', 'st-l7-q3', 'st-l7-q4', 'st-l7-q5', 'st-l8-q1', 'st-l8-q2', 'st-l8-q3', 'st-l8-q4', 'st-l8-q5', 'ca-l1-q1', 'ca-l1-q2', 'ca-l1-q3', 'ca-l2-q1', 'ca-l2-q2', 'ca-l2-q3', 'ca-l5-q1', 'ca-l5-q2', 'ca-l5-q3', 'ca-l5-q4', 'ca-l5-q5', 'ca-l6-q1', 'ca-l6-q2', 'ca-l6-q3', 'ca-l6-q4', 'ca-l6-q5', 'ca-l9-q1', 'ca-l9-q2', 'ca-l9-q3', 'ca-l9-q4', 'ca-l9-q5', 'ca-l10-q1', 'ca-l10-q2', 'ca-l10-q3', 'ca-l10-q4', 'ca-l10-q5', 'ca-l3-q1', 'ca-l3-q2', 'ca-l3-q3', 'ca-l4-q1', 'ca-l4-q2', 'ca-l4-q3', 'ca-l7-q1', 'ca-l7-q2', 'ca-l7-q3', 'ca-l7-q4', 'ca-l7-q5', 'ca-l8-q1', 'ca-l8-q2', 'ca-l8-q3', 'ca-l8-q4', 'ca-l8-q5', 'ca-l11-q1', 'ca-l11-q2', 'ca-l11-q3', 'ca-l11-q4', 'ca-l11-q5', 'ca-l12-q1', 'ca-l12-q2', 'ca-l12-q3', 'ca-l12-q4', 'ca-l12-q5')
     and private.question_key_problem(q.id) is not null;
   if v_bad is not null then
     raise exception 'seed: inconsistent answer keys: %', v_bad;
   end if;
   if (select count(*) from public.modules where slug in ('alphabet-forest', 'number-kingdom', 'iq-castle', 'memory-garden', 'english-island', 'school-town', 'challenge-arena')) <> 7
-    or (select count(*) from public.questions where slug in ('af-l1-q1', 'af-l1-q2', 'af-l1-q3', 'af-l2-q1', 'af-l2-q2', 'af-l2-q3', 'af-l5-q1', 'af-l5-q2', 'af-l5-q3', 'af-l5-q4', 'af-l5-q5', 'af-l6-q1', 'af-l6-q2', 'af-l6-q3', 'af-l6-q4', 'af-l6-q5', 'af-l3-q1', 'af-l3-q2', 'af-l3-q3', 'af-l4-q1', 'af-l4-q2', 'af-l4-q3', 'af-l7-q1', 'af-l7-q2', 'af-l7-q3', 'af-l7-q4', 'af-l7-q5', 'af-l8-q1', 'af-l8-q2', 'af-l8-q3', 'af-l8-q4', 'af-l8-q5', 'nk-l1-q1', 'nk-l1-q2', 'nk-l1-q3', 'nk-l2-q1', 'nk-l2-q2', 'nk-l2-q3', 'nk-l5-q1', 'nk-l5-q2', 'nk-l5-q3', 'nk-l5-q4', 'nk-l5-q5', 'nk-l6-q1', 'nk-l6-q2', 'nk-l6-q3', 'nk-l6-q4', 'nk-l6-q5', 'nk-l3-q1', 'nk-l3-q2', 'nk-l3-q3', 'nk-l4-q1', 'nk-l4-q2', 'nk-l4-q3', 'nk-l7-q1', 'nk-l7-q2', 'nk-l7-q3', 'nk-l7-q4', 'nk-l7-q5', 'nk-l8-q1', 'nk-l8-q2', 'nk-l8-q3', 'nk-l8-q4', 'nk-l8-q5', 'iq-l1-q1', 'iq-l1-q2', 'iq-l1-q3', 'iq-l2-q1', 'iq-l2-q2', 'iq-l2-q3', 'iq-l5-q1', 'iq-l5-q2', 'iq-l5-q3', 'iq-l5-q4', 'iq-l5-q5', 'iq-l6-q1', 'iq-l6-q2', 'iq-l6-q3', 'iq-l6-q4', 'iq-l6-q5', 'iq-l3-q1', 'iq-l3-q2', 'iq-l3-q3', 'iq-l4-q1', 'iq-l4-q2', 'iq-l4-q3', 'iq-l7-q1', 'iq-l7-q2', 'iq-l7-q3', 'iq-l7-q4', 'iq-l7-q5', 'iq-l8-q1', 'iq-l8-q2', 'iq-l8-q3', 'iq-l8-q4', 'iq-l8-q5', 'mg-l1-q1', 'mg-l1-q2', 'mg-l1-q3', 'mg-l2-q1', 'mg-l2-q2', 'mg-l2-q3', 'mg-l5-q1', 'mg-l5-q2', 'mg-l5-q3', 'mg-l5-q4', 'mg-l6-q1', 'mg-l6-q2', 'mg-l6-q3', 'mg-l6-q4', 'mg-l3-q1', 'mg-l3-q2', 'mg-l3-q3', 'mg-l4-q1', 'mg-l4-q2', 'mg-l4-q3', 'mg-l7-q1', 'mg-l7-q2', 'mg-l7-q3', 'mg-l7-q4', 'mg-l7-q5', 'mg-l8-q1', 'mg-l8-q2', 'mg-l8-q3', 'mg-l8-q4', 'mg-l8-q5', 'ei-l1-q1', 'ei-l1-q2', 'ei-l1-q3', 'ei-l2-q1', 'ei-l2-q2', 'ei-l2-q3', 'ei-l5-q1', 'ei-l5-q2', 'ei-l5-q3', 'ei-l5-q4', 'ei-l5-q5', 'ei-l6-q1', 'ei-l6-q2', 'ei-l6-q3', 'ei-l6-q4', 'ei-l6-q5', 'ei-l3-q1', 'ei-l3-q2', 'ei-l3-q3', 'ei-l4-q1', 'ei-l4-q2', 'ei-l4-q3', 'ei-l7-q1', 'ei-l7-q2', 'ei-l7-q3', 'ei-l7-q4', 'ei-l7-q5', 'ei-l8-q1', 'ei-l8-q2', 'ei-l8-q3', 'ei-l8-q4', 'ei-l8-q5', 'st-l1-q1', 'st-l1-q2', 'st-l1-q3', 'st-l2-q1', 'st-l2-q2', 'st-l2-q3', 'st-l5-q1', 'st-l5-q2', 'st-l5-q3', 'st-l5-q4', 'st-l5-q5', 'st-l6-q1', 'st-l6-q2', 'st-l6-q3', 'st-l6-q4', 'st-l6-q5', 'st-l3-q1', 'st-l3-q2', 'st-l3-q3', 'st-l4-q1', 'st-l4-q2', 'st-l4-q3', 'st-l7-q1', 'st-l7-q2', 'st-l7-q3', 'st-l7-q4', 'st-l7-q5', 'st-l8-q1', 'st-l8-q2', 'st-l8-q3', 'st-l8-q4', 'st-l8-q5', 'ca-l1-q1', 'ca-l1-q2', 'ca-l1-q3', 'ca-l2-q1', 'ca-l2-q2', 'ca-l2-q3', 'ca-l5-q1', 'ca-l5-q2', 'ca-l5-q3', 'ca-l5-q4', 'ca-l5-q5', 'ca-l6-q1', 'ca-l6-q2', 'ca-l6-q3', 'ca-l6-q4', 'ca-l6-q5', 'ca-l3-q1', 'ca-l3-q2', 'ca-l3-q3', 'ca-l4-q1', 'ca-l4-q2', 'ca-l4-q3', 'ca-l7-q1', 'ca-l7-q2', 'ca-l7-q3', 'ca-l7-q4', 'ca-l7-q5', 'ca-l8-q1', 'ca-l8-q2', 'ca-l8-q3', 'ca-l8-q4', 'ca-l8-q5')) <> 222
-    or (select count(*) from private.question_answer_keys k join public.questions q on q.id = k.question_id where q.slug in ('af-l1-q1', 'af-l1-q2', 'af-l1-q3', 'af-l2-q1', 'af-l2-q2', 'af-l2-q3', 'af-l5-q1', 'af-l5-q2', 'af-l5-q3', 'af-l5-q4', 'af-l5-q5', 'af-l6-q1', 'af-l6-q2', 'af-l6-q3', 'af-l6-q4', 'af-l6-q5', 'af-l3-q1', 'af-l3-q2', 'af-l3-q3', 'af-l4-q1', 'af-l4-q2', 'af-l4-q3', 'af-l7-q1', 'af-l7-q2', 'af-l7-q3', 'af-l7-q4', 'af-l7-q5', 'af-l8-q1', 'af-l8-q2', 'af-l8-q3', 'af-l8-q4', 'af-l8-q5', 'nk-l1-q1', 'nk-l1-q2', 'nk-l1-q3', 'nk-l2-q1', 'nk-l2-q2', 'nk-l2-q3', 'nk-l5-q1', 'nk-l5-q2', 'nk-l5-q3', 'nk-l5-q4', 'nk-l5-q5', 'nk-l6-q1', 'nk-l6-q2', 'nk-l6-q3', 'nk-l6-q4', 'nk-l6-q5', 'nk-l3-q1', 'nk-l3-q2', 'nk-l3-q3', 'nk-l4-q1', 'nk-l4-q2', 'nk-l4-q3', 'nk-l7-q1', 'nk-l7-q2', 'nk-l7-q3', 'nk-l7-q4', 'nk-l7-q5', 'nk-l8-q1', 'nk-l8-q2', 'nk-l8-q3', 'nk-l8-q4', 'nk-l8-q5', 'iq-l1-q1', 'iq-l1-q2', 'iq-l1-q3', 'iq-l2-q1', 'iq-l2-q2', 'iq-l2-q3', 'iq-l5-q1', 'iq-l5-q2', 'iq-l5-q3', 'iq-l5-q4', 'iq-l5-q5', 'iq-l6-q1', 'iq-l6-q2', 'iq-l6-q3', 'iq-l6-q4', 'iq-l6-q5', 'iq-l3-q1', 'iq-l3-q2', 'iq-l3-q3', 'iq-l4-q1', 'iq-l4-q2', 'iq-l4-q3', 'iq-l7-q1', 'iq-l7-q2', 'iq-l7-q3', 'iq-l7-q4', 'iq-l7-q5', 'iq-l8-q1', 'iq-l8-q2', 'iq-l8-q3', 'iq-l8-q4', 'iq-l8-q5', 'mg-l1-q1', 'mg-l1-q2', 'mg-l1-q3', 'mg-l2-q1', 'mg-l2-q2', 'mg-l2-q3', 'mg-l5-q1', 'mg-l5-q2', 'mg-l5-q3', 'mg-l5-q4', 'mg-l6-q1', 'mg-l6-q2', 'mg-l6-q3', 'mg-l6-q4', 'mg-l3-q1', 'mg-l3-q2', 'mg-l3-q3', 'mg-l4-q1', 'mg-l4-q2', 'mg-l4-q3', 'mg-l7-q1', 'mg-l7-q2', 'mg-l7-q3', 'mg-l7-q4', 'mg-l7-q5', 'mg-l8-q1', 'mg-l8-q2', 'mg-l8-q3', 'mg-l8-q4', 'mg-l8-q5', 'ei-l1-q1', 'ei-l1-q2', 'ei-l1-q3', 'ei-l2-q1', 'ei-l2-q2', 'ei-l2-q3', 'ei-l5-q1', 'ei-l5-q2', 'ei-l5-q3', 'ei-l5-q4', 'ei-l5-q5', 'ei-l6-q1', 'ei-l6-q2', 'ei-l6-q3', 'ei-l6-q4', 'ei-l6-q5', 'ei-l3-q1', 'ei-l3-q2', 'ei-l3-q3', 'ei-l4-q1', 'ei-l4-q2', 'ei-l4-q3', 'ei-l7-q1', 'ei-l7-q2', 'ei-l7-q3', 'ei-l7-q4', 'ei-l7-q5', 'ei-l8-q1', 'ei-l8-q2', 'ei-l8-q3', 'ei-l8-q4', 'ei-l8-q5', 'st-l1-q1', 'st-l1-q2', 'st-l1-q3', 'st-l2-q1', 'st-l2-q2', 'st-l2-q3', 'st-l5-q1', 'st-l5-q2', 'st-l5-q3', 'st-l5-q4', 'st-l5-q5', 'st-l6-q1', 'st-l6-q2', 'st-l6-q3', 'st-l6-q4', 'st-l6-q5', 'st-l3-q1', 'st-l3-q2', 'st-l3-q3', 'st-l4-q1', 'st-l4-q2', 'st-l4-q3', 'st-l7-q1', 'st-l7-q2', 'st-l7-q3', 'st-l7-q4', 'st-l7-q5', 'st-l8-q1', 'st-l8-q2', 'st-l8-q3', 'st-l8-q4', 'st-l8-q5', 'ca-l1-q1', 'ca-l1-q2', 'ca-l1-q3', 'ca-l2-q1', 'ca-l2-q2', 'ca-l2-q3', 'ca-l5-q1', 'ca-l5-q2', 'ca-l5-q3', 'ca-l5-q4', 'ca-l5-q5', 'ca-l6-q1', 'ca-l6-q2', 'ca-l6-q3', 'ca-l6-q4', 'ca-l6-q5', 'ca-l3-q1', 'ca-l3-q2', 'ca-l3-q3', 'ca-l4-q1', 'ca-l4-q2', 'ca-l4-q3', 'ca-l7-q1', 'ca-l7-q2', 'ca-l7-q3', 'ca-l7-q4', 'ca-l7-q5', 'ca-l8-q1', 'ca-l8-q2', 'ca-l8-q3', 'ca-l8-q4', 'ca-l8-q5')) <> 222
+    or (select count(*) from public.questions where slug in ('af-l1-q1', 'af-l1-q2', 'af-l1-q3', 'af-l2-q1', 'af-l2-q2', 'af-l2-q3', 'af-l5-q1', 'af-l5-q2', 'af-l5-q3', 'af-l5-q4', 'af-l5-q5', 'af-l6-q1', 'af-l6-q2', 'af-l6-q3', 'af-l6-q4', 'af-l6-q5', 'af-l3-q1', 'af-l3-q2', 'af-l3-q3', 'af-l4-q1', 'af-l4-q2', 'af-l4-q3', 'af-l7-q1', 'af-l7-q2', 'af-l7-q3', 'af-l7-q4', 'af-l7-q5', 'af-l8-q1', 'af-l8-q2', 'af-l8-q3', 'af-l8-q4', 'af-l8-q5', 'af-l9-q1', 'af-l9-q2', 'af-l9-q3', 'af-l9-q4', 'af-l9-q5', 'af-l10-q1', 'af-l10-q2', 'af-l10-q3', 'af-l10-q4', 'af-l10-q5', 'af-l11-q1', 'af-l11-q2', 'af-l11-q3', 'af-l11-q4', 'af-l11-q5', 'af-l12-q1', 'af-l12-q2', 'af-l12-q3', 'af-l12-q4', 'af-l12-q5', 'nk-l1-q1', 'nk-l1-q2', 'nk-l1-q3', 'nk-l2-q1', 'nk-l2-q2', 'nk-l2-q3', 'nk-l5-q1', 'nk-l5-q2', 'nk-l5-q3', 'nk-l5-q4', 'nk-l5-q5', 'nk-l6-q1', 'nk-l6-q2', 'nk-l6-q3', 'nk-l6-q4', 'nk-l6-q5', 'nk-l3-q1', 'nk-l3-q2', 'nk-l3-q3', 'nk-l4-q1', 'nk-l4-q2', 'nk-l4-q3', 'nk-l7-q1', 'nk-l7-q2', 'nk-l7-q3', 'nk-l7-q4', 'nk-l7-q5', 'nk-l8-q1', 'nk-l8-q2', 'nk-l8-q3', 'nk-l8-q4', 'nk-l8-q5', 'nk-l9-q1', 'nk-l9-q2', 'nk-l9-q3', 'nk-l9-q4', 'nk-l9-q5', 'nk-l10-q1', 'nk-l10-q2', 'nk-l10-q3', 'nk-l10-q4', 'nk-l10-q5', 'nk-l11-q1', 'nk-l11-q2', 'nk-l11-q3', 'nk-l11-q4', 'nk-l11-q5', 'nk-l12-q1', 'nk-l12-q2', 'nk-l12-q3', 'nk-l12-q4', 'nk-l12-q5', 'iq-l1-q1', 'iq-l1-q2', 'iq-l1-q3', 'iq-l2-q1', 'iq-l2-q2', 'iq-l2-q3', 'iq-l5-q1', 'iq-l5-q2', 'iq-l5-q3', 'iq-l5-q4', 'iq-l5-q5', 'iq-l6-q1', 'iq-l6-q2', 'iq-l6-q3', 'iq-l6-q4', 'iq-l6-q5', 'iq-l3-q1', 'iq-l3-q2', 'iq-l3-q3', 'iq-l4-q1', 'iq-l4-q2', 'iq-l4-q3', 'iq-l7-q1', 'iq-l7-q2', 'iq-l7-q3', 'iq-l7-q4', 'iq-l7-q5', 'iq-l8-q1', 'iq-l8-q2', 'iq-l8-q3', 'iq-l8-q4', 'iq-l8-q5', 'iq-l9-q1', 'iq-l9-q2', 'iq-l9-q3', 'iq-l9-q4', 'iq-l9-q5', 'iq-l10-q1', 'iq-l10-q2', 'iq-l10-q3', 'iq-l10-q4', 'iq-l10-q5', 'iq-l11-q1', 'iq-l11-q2', 'iq-l11-q3', 'iq-l11-q4', 'iq-l11-q5', 'iq-l12-q1', 'iq-l12-q2', 'iq-l12-q3', 'iq-l12-q4', 'iq-l12-q5', 'mg-l1-q1', 'mg-l1-q2', 'mg-l1-q3', 'mg-l2-q1', 'mg-l2-q2', 'mg-l2-q3', 'mg-l5-q1', 'mg-l5-q2', 'mg-l5-q3', 'mg-l5-q4', 'mg-l6-q1', 'mg-l6-q2', 'mg-l6-q3', 'mg-l6-q4', 'mg-l3-q1', 'mg-l3-q2', 'mg-l3-q3', 'mg-l4-q1', 'mg-l4-q2', 'mg-l4-q3', 'mg-l7-q1', 'mg-l7-q2', 'mg-l7-q3', 'mg-l7-q4', 'mg-l7-q5', 'mg-l8-q1', 'mg-l8-q2', 'mg-l8-q3', 'mg-l8-q4', 'mg-l8-q5', 'mg-l9-q1', 'mg-l9-q2', 'mg-l9-q3', 'mg-l9-q4', 'mg-l9-q5', 'mg-l10-q1', 'mg-l10-q2', 'mg-l10-q3', 'mg-l10-q4', 'mg-l11-q1', 'mg-l11-q2', 'mg-l11-q3', 'mg-l11-q4', 'mg-l11-q5', 'mg-l12-q1', 'mg-l12-q2', 'mg-l12-q3', 'mg-l12-q4', 'ei-l1-q1', 'ei-l1-q2', 'ei-l1-q3', 'ei-l2-q1', 'ei-l2-q2', 'ei-l2-q3', 'ei-l5-q1', 'ei-l5-q2', 'ei-l5-q3', 'ei-l5-q4', 'ei-l5-q5', 'ei-l6-q1', 'ei-l6-q2', 'ei-l6-q3', 'ei-l6-q4', 'ei-l6-q5', 'ei-l3-q1', 'ei-l3-q2', 'ei-l3-q3', 'ei-l4-q1', 'ei-l4-q2', 'ei-l4-q3', 'ei-l7-q1', 'ei-l7-q2', 'ei-l7-q3', 'ei-l7-q4', 'ei-l7-q5', 'ei-l8-q1', 'ei-l8-q2', 'ei-l8-q3', 'ei-l8-q4', 'ei-l8-q5', 'ei-l9-q1', 'ei-l9-q2', 'ei-l9-q3', 'ei-l9-q4', 'ei-l9-q5', 'ei-l10-q1', 'ei-l10-q2', 'ei-l10-q3', 'ei-l10-q4', 'ei-l10-q5', 'ei-l11-q1', 'ei-l11-q2', 'ei-l11-q3', 'ei-l11-q4', 'ei-l11-q5', 'ei-l12-q1', 'ei-l12-q2', 'ei-l12-q3', 'ei-l12-q4', 'ei-l12-q5', 'st-l1-q1', 'st-l1-q2', 'st-l1-q3', 'st-l2-q1', 'st-l2-q2', 'st-l2-q3', 'st-l5-q1', 'st-l5-q2', 'st-l5-q3', 'st-l5-q4', 'st-l5-q5', 'st-l6-q1', 'st-l6-q2', 'st-l6-q3', 'st-l6-q4', 'st-l6-q5', 'st-l3-q1', 'st-l3-q2', 'st-l3-q3', 'st-l4-q1', 'st-l4-q2', 'st-l4-q3', 'st-l7-q1', 'st-l7-q2', 'st-l7-q3', 'st-l7-q4', 'st-l7-q5', 'st-l8-q1', 'st-l8-q2', 'st-l8-q3', 'st-l8-q4', 'st-l8-q5', 'ca-l1-q1', 'ca-l1-q2', 'ca-l1-q3', 'ca-l2-q1', 'ca-l2-q2', 'ca-l2-q3', 'ca-l5-q1', 'ca-l5-q2', 'ca-l5-q3', 'ca-l5-q4', 'ca-l5-q5', 'ca-l6-q1', 'ca-l6-q2', 'ca-l6-q3', 'ca-l6-q4', 'ca-l6-q5', 'ca-l9-q1', 'ca-l9-q2', 'ca-l9-q3', 'ca-l9-q4', 'ca-l9-q5', 'ca-l10-q1', 'ca-l10-q2', 'ca-l10-q3', 'ca-l10-q4', 'ca-l10-q5', 'ca-l3-q1', 'ca-l3-q2', 'ca-l3-q3', 'ca-l4-q1', 'ca-l4-q2', 'ca-l4-q3', 'ca-l7-q1', 'ca-l7-q2', 'ca-l7-q3', 'ca-l7-q4', 'ca-l7-q5', 'ca-l8-q1', 'ca-l8-q2', 'ca-l8-q3', 'ca-l8-q4', 'ca-l8-q5', 'ca-l11-q1', 'ca-l11-q2', 'ca-l11-q3', 'ca-l11-q4', 'ca-l11-q5', 'ca-l12-q1', 'ca-l12-q2', 'ca-l12-q3', 'ca-l12-q4', 'ca-l12-q5')) <> 340
+    or (select count(*) from private.question_answer_keys k join public.questions q on q.id = k.question_id where q.slug in ('af-l1-q1', 'af-l1-q2', 'af-l1-q3', 'af-l2-q1', 'af-l2-q2', 'af-l2-q3', 'af-l5-q1', 'af-l5-q2', 'af-l5-q3', 'af-l5-q4', 'af-l5-q5', 'af-l6-q1', 'af-l6-q2', 'af-l6-q3', 'af-l6-q4', 'af-l6-q5', 'af-l3-q1', 'af-l3-q2', 'af-l3-q3', 'af-l4-q1', 'af-l4-q2', 'af-l4-q3', 'af-l7-q1', 'af-l7-q2', 'af-l7-q3', 'af-l7-q4', 'af-l7-q5', 'af-l8-q1', 'af-l8-q2', 'af-l8-q3', 'af-l8-q4', 'af-l8-q5', 'af-l9-q1', 'af-l9-q2', 'af-l9-q3', 'af-l9-q4', 'af-l9-q5', 'af-l10-q1', 'af-l10-q2', 'af-l10-q3', 'af-l10-q4', 'af-l10-q5', 'af-l11-q1', 'af-l11-q2', 'af-l11-q3', 'af-l11-q4', 'af-l11-q5', 'af-l12-q1', 'af-l12-q2', 'af-l12-q3', 'af-l12-q4', 'af-l12-q5', 'nk-l1-q1', 'nk-l1-q2', 'nk-l1-q3', 'nk-l2-q1', 'nk-l2-q2', 'nk-l2-q3', 'nk-l5-q1', 'nk-l5-q2', 'nk-l5-q3', 'nk-l5-q4', 'nk-l5-q5', 'nk-l6-q1', 'nk-l6-q2', 'nk-l6-q3', 'nk-l6-q4', 'nk-l6-q5', 'nk-l3-q1', 'nk-l3-q2', 'nk-l3-q3', 'nk-l4-q1', 'nk-l4-q2', 'nk-l4-q3', 'nk-l7-q1', 'nk-l7-q2', 'nk-l7-q3', 'nk-l7-q4', 'nk-l7-q5', 'nk-l8-q1', 'nk-l8-q2', 'nk-l8-q3', 'nk-l8-q4', 'nk-l8-q5', 'nk-l9-q1', 'nk-l9-q2', 'nk-l9-q3', 'nk-l9-q4', 'nk-l9-q5', 'nk-l10-q1', 'nk-l10-q2', 'nk-l10-q3', 'nk-l10-q4', 'nk-l10-q5', 'nk-l11-q1', 'nk-l11-q2', 'nk-l11-q3', 'nk-l11-q4', 'nk-l11-q5', 'nk-l12-q1', 'nk-l12-q2', 'nk-l12-q3', 'nk-l12-q4', 'nk-l12-q5', 'iq-l1-q1', 'iq-l1-q2', 'iq-l1-q3', 'iq-l2-q1', 'iq-l2-q2', 'iq-l2-q3', 'iq-l5-q1', 'iq-l5-q2', 'iq-l5-q3', 'iq-l5-q4', 'iq-l5-q5', 'iq-l6-q1', 'iq-l6-q2', 'iq-l6-q3', 'iq-l6-q4', 'iq-l6-q5', 'iq-l3-q1', 'iq-l3-q2', 'iq-l3-q3', 'iq-l4-q1', 'iq-l4-q2', 'iq-l4-q3', 'iq-l7-q1', 'iq-l7-q2', 'iq-l7-q3', 'iq-l7-q4', 'iq-l7-q5', 'iq-l8-q1', 'iq-l8-q2', 'iq-l8-q3', 'iq-l8-q4', 'iq-l8-q5', 'iq-l9-q1', 'iq-l9-q2', 'iq-l9-q3', 'iq-l9-q4', 'iq-l9-q5', 'iq-l10-q1', 'iq-l10-q2', 'iq-l10-q3', 'iq-l10-q4', 'iq-l10-q5', 'iq-l11-q1', 'iq-l11-q2', 'iq-l11-q3', 'iq-l11-q4', 'iq-l11-q5', 'iq-l12-q1', 'iq-l12-q2', 'iq-l12-q3', 'iq-l12-q4', 'iq-l12-q5', 'mg-l1-q1', 'mg-l1-q2', 'mg-l1-q3', 'mg-l2-q1', 'mg-l2-q2', 'mg-l2-q3', 'mg-l5-q1', 'mg-l5-q2', 'mg-l5-q3', 'mg-l5-q4', 'mg-l6-q1', 'mg-l6-q2', 'mg-l6-q3', 'mg-l6-q4', 'mg-l3-q1', 'mg-l3-q2', 'mg-l3-q3', 'mg-l4-q1', 'mg-l4-q2', 'mg-l4-q3', 'mg-l7-q1', 'mg-l7-q2', 'mg-l7-q3', 'mg-l7-q4', 'mg-l7-q5', 'mg-l8-q1', 'mg-l8-q2', 'mg-l8-q3', 'mg-l8-q4', 'mg-l8-q5', 'mg-l9-q1', 'mg-l9-q2', 'mg-l9-q3', 'mg-l9-q4', 'mg-l9-q5', 'mg-l10-q1', 'mg-l10-q2', 'mg-l10-q3', 'mg-l10-q4', 'mg-l11-q1', 'mg-l11-q2', 'mg-l11-q3', 'mg-l11-q4', 'mg-l11-q5', 'mg-l12-q1', 'mg-l12-q2', 'mg-l12-q3', 'mg-l12-q4', 'ei-l1-q1', 'ei-l1-q2', 'ei-l1-q3', 'ei-l2-q1', 'ei-l2-q2', 'ei-l2-q3', 'ei-l5-q1', 'ei-l5-q2', 'ei-l5-q3', 'ei-l5-q4', 'ei-l5-q5', 'ei-l6-q1', 'ei-l6-q2', 'ei-l6-q3', 'ei-l6-q4', 'ei-l6-q5', 'ei-l3-q1', 'ei-l3-q2', 'ei-l3-q3', 'ei-l4-q1', 'ei-l4-q2', 'ei-l4-q3', 'ei-l7-q1', 'ei-l7-q2', 'ei-l7-q3', 'ei-l7-q4', 'ei-l7-q5', 'ei-l8-q1', 'ei-l8-q2', 'ei-l8-q3', 'ei-l8-q4', 'ei-l8-q5', 'ei-l9-q1', 'ei-l9-q2', 'ei-l9-q3', 'ei-l9-q4', 'ei-l9-q5', 'ei-l10-q1', 'ei-l10-q2', 'ei-l10-q3', 'ei-l10-q4', 'ei-l10-q5', 'ei-l11-q1', 'ei-l11-q2', 'ei-l11-q3', 'ei-l11-q4', 'ei-l11-q5', 'ei-l12-q1', 'ei-l12-q2', 'ei-l12-q3', 'ei-l12-q4', 'ei-l12-q5', 'st-l1-q1', 'st-l1-q2', 'st-l1-q3', 'st-l2-q1', 'st-l2-q2', 'st-l2-q3', 'st-l5-q1', 'st-l5-q2', 'st-l5-q3', 'st-l5-q4', 'st-l5-q5', 'st-l6-q1', 'st-l6-q2', 'st-l6-q3', 'st-l6-q4', 'st-l6-q5', 'st-l3-q1', 'st-l3-q2', 'st-l3-q3', 'st-l4-q1', 'st-l4-q2', 'st-l4-q3', 'st-l7-q1', 'st-l7-q2', 'st-l7-q3', 'st-l7-q4', 'st-l7-q5', 'st-l8-q1', 'st-l8-q2', 'st-l8-q3', 'st-l8-q4', 'st-l8-q5', 'ca-l1-q1', 'ca-l1-q2', 'ca-l1-q3', 'ca-l2-q1', 'ca-l2-q2', 'ca-l2-q3', 'ca-l5-q1', 'ca-l5-q2', 'ca-l5-q3', 'ca-l5-q4', 'ca-l5-q5', 'ca-l6-q1', 'ca-l6-q2', 'ca-l6-q3', 'ca-l6-q4', 'ca-l6-q5', 'ca-l9-q1', 'ca-l9-q2', 'ca-l9-q3', 'ca-l9-q4', 'ca-l9-q5', 'ca-l10-q1', 'ca-l10-q2', 'ca-l10-q3', 'ca-l10-q4', 'ca-l10-q5', 'ca-l3-q1', 'ca-l3-q2', 'ca-l3-q3', 'ca-l4-q1', 'ca-l4-q2', 'ca-l4-q3', 'ca-l7-q1', 'ca-l7-q2', 'ca-l7-q3', 'ca-l7-q4', 'ca-l7-q5', 'ca-l8-q1', 'ca-l8-q2', 'ca-l8-q3', 'ca-l8-q4', 'ca-l8-q5', 'ca-l11-q1', 'ca-l11-q2', 'ca-l11-q3', 'ca-l11-q4', 'ca-l11-q5', 'ca-l12-q1', 'ca-l12-q2', 'ca-l12-q3', 'ca-l12-q4', 'ca-l12-q5')) <> 340
   then
     raise exception 'seed: unexpected row counts';
   end if;
