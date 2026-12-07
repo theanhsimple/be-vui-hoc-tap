@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { type AudioDeps, AudioEngine } from "./engine";
+import { VOICE_STYLES } from "./voice";
 
 /** Minimal fakes for the Web Audio / Speech APIs the engine touches. */
 function fakeParam() {
@@ -65,6 +66,7 @@ class FakeUtterance {
   voice: unknown = null;
   lang = "";
   rate = 1;
+  pitch = 1;
   volume = 1;
   onend: (() => void) | null = null;
   onerror: (() => void) | null = null;
@@ -174,6 +176,35 @@ describe("AudioEngine", () => {
     expect(u.lang).toBe("vi-VN");
     u.onend?.();
     await expect(p).resolves.toBe("tts");
+  });
+
+  it("speaks with the chosen voice and style (lively by default)", async () => {
+    const { engine, spoken } = setup({
+      voices: [
+        { lang: "vi-VN", name: "Linh" },
+        { lang: "vi-VN", name: "Linh (Enhanced)" },
+      ],
+    });
+    engine.unlock();
+    void engine.play({ text: "Một", lang: "vi-VN" });
+    await flush();
+    await flush();
+    let u = spoken.at(-1)!;
+    expect((u.voice as { name: string }).name).toBe("Linh (Enhanced)");
+    expect(u.pitch).toBe(VOICE_STYLES.lively.pitch);
+    expect(u.rate).toBe(VOICE_STYLES.lively.rate);
+
+    engine.setVoicePrefs({ voiceName: "Linh", style: "gentle" });
+    void engine.play({ text: "Hai", lang: "vi-VN" });
+    await flush();
+    await flush();
+    u = spoken.at(-1)!;
+    expect((u.voice as { name: string }).name).toBe("Linh");
+    expect(u.rate).toBe(VOICE_STYLES.gentle.rate);
+    expect((await engine.listVoices("vi-VN")).map((v) => v.name)).toEqual([
+      "Linh (Enhanced)",
+      "Linh",
+    ]);
   });
 
   it("reports 'unavailable' when there is no file and no matching voice", async () => {

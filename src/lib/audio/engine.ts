@@ -5,7 +5,13 @@ import {
   type SfxKind,
   sourceKey,
 } from "./types";
-import { pickVoice } from "./voice";
+import {
+  DEFAULT_VOICE_PREFS,
+  pickVoice,
+  VOICE_STYLES,
+  type VoicePrefs,
+  voicesFor,
+} from "./voice";
 
 /** Browser capabilities the engine needs. Injected so it can be unit-tested. */
 export interface AudioDeps {
@@ -82,7 +88,25 @@ export class AudioEngine {
     loadingKey: null,
   };
 
+  private voicePrefs: VoicePrefs = DEFAULT_VOICE_PREFS;
+
   constructor(private readonly deps: AudioDeps) {}
+
+  /** Which voice and speaking style to use for synthesized speech. */
+  setVoicePrefs(prefs: VoicePrefs): void {
+    this.voicePrefs = prefs;
+  }
+
+  getVoicePrefs(): VoicePrefs {
+    return this.voicePrefs;
+  }
+
+  /** System voices for a language on this device, best first. */
+  async listVoices(lang: string): Promise<SpeechSynthesisVoice[]> {
+    const speech = this.deps.speech;
+    if (!speech) return [];
+    return voicesFor(await voicesSoon(speech), lang);
+  }
 
   getState(): AudioState {
     return this.state;
@@ -252,7 +276,11 @@ export class AudioEngine {
   ): Promise<boolean | null> {
     const speech = this.deps.speech;
     if (!speech) return null;
-    const voice = pickVoice(await voicesSoon(speech), lang);
+    const voice = pickVoice(
+      await voicesSoon(speech),
+      lang,
+      this.voicePrefs.voiceName,
+    );
     if (!voice) return null;
     if (gen !== this.generation) return false;
 
@@ -260,7 +288,9 @@ export class AudioEngine {
       const u = this.deps.createUtterance(text);
       u.voice = voice;
       u.lang = voice.lang;
-      u.rate = 0.95;
+      const style = VOICE_STYLES[this.voicePrefs.style];
+      u.rate = style.rate;
+      u.pitch = style.pitch;
       u.onend = () => resolve(true);
       u.onerror = () => resolve(gen === this.generation);
       this.current = {

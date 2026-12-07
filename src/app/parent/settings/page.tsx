@@ -13,6 +13,7 @@ import {
   RemoveMember,
   RevokeInvite,
 } from "@/components/parent/SettingsForms";
+import { VoiceSettings } from "@/components/parent/VoiceSettings";
 import { LittleBadge } from "@/components/ui/LittleBadge";
 import { BUTTON_SIZES, BUTTON_VARIANTS } from "@/components/ui/buttonStyles";
 import { LittleCard } from "@/components/ui/LittleCard";
@@ -142,6 +143,8 @@ async function Settings({ searchParams }: PageProps<"/parent/settings">) {
           </>
         )}
       </LittleCard>
+
+      <VoiceSettings />
 
       <LittleCard padding="lg" className="flex flex-col gap-4">
         <h2 className="text-h2">Tài khoản & quyền riêng tư</h2>

@@ -177,6 +177,9 @@ Two more lessons per skill (56 lessons, 222 questions; new lessons have 5 questi
 ### D-058 · 2026-11-27 · Approved — Offline support in the device edition
 `scripts/build-sw.mjs` writes a versioned service worker that precaches every page, asset and RSC payload (~13 MB, ~1000 files); pages are network-first (fresh when online), static assets cache-first; old caches are removed on activation. Server edition unaffected.
 
+### D-060 · 2026-12-07 · Approved (product owner: "giọng đọc hơi chán, tìm giọng khác") — Livelier voice, parent voice choice
+Speech synthesis now prefers the most natural voice the device offers (neural/"Natural"/"Online"/"Premium" > "Enhanced"/Google > others; previously local voices were preferred, which are often the oldest-sounding) and speaks in a "Vui tươi" style by default (pitch 1.3, rate 1.02). Parents can choose the voice and a style (Vui tươi / Nhẹ nhàng / Bình thường) with a preview in Settings; stored per device. Still system TTS: recorded or AI-generated voiceover remains decision P-2 (source, licence, cost).
+
 ## Pending decisions
 
 | ID | Question | Owner |
