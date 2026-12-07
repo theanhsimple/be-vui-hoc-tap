@@ -13,4 +13,14 @@ export {
   type SfxKind,
   sourceKey,
 } from "./types";
-export { pickVoice } from "./voice";
+export {
+  DEFAULT_VOICE_PREFS,
+  loadVoicePrefs,
+  pickVoice,
+  saveVoicePrefs,
+  VOICE_STYLES,
+  type VoicePrefs,
+  type VoiceStyle,
+  voiceQuality,
+  voicesFor,
+} from "./voice";

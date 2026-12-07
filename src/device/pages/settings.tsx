@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 
 import { FormMessage, TextField } from "@/components/forms/FormBits";
+import { VoiceSettings } from "@/components/parent/VoiceSettings";
 import { LittleButton } from "@/components/ui/LittleButton";
 import { LittleCard } from "@/components/ui/LittleCard";
 import { LittleStatePanel } from "@/components/ui/LittleStatePanel";
@@ -46,6 +47,8 @@ export function DeviceSettings() {
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
       <h1 className="text-display">Cài đặt</h1>
+
+      <VoiceSettings />
 
       <LittleCard padding="lg" className="flex flex-col gap-4">
         <div>

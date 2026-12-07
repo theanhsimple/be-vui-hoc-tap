@@ -8,6 +8,7 @@ import {
 } from "react";
 
 import { AudioEngine, createBrowserAudioEngine } from "./engine";
+import { loadVoicePrefs } from "./voice";
 import type { AudioSource, AudioState, PlayOutcome, SfxKind } from "./types";
 
 let engine: AudioEngine | null = null;
@@ -15,7 +16,10 @@ let engine: AudioEngine | null = null;
 /** The single browser audio engine (null during server rendering). */
 export function getAudioEngine(): AudioEngine | null {
   if (typeof window === "undefined") return null;
-  engine ??= createBrowserAudioEngine();
+  if (!engine) {
+    engine = createBrowserAudioEngine();
+    engine.setVoicePrefs(loadVoicePrefs());
+  }
   return engine;
 }
 
