@@ -50,9 +50,9 @@ function play(s: DeviceState, child: string, lessonId: string, right = true) {
 }
 
 describe("device engine — grading (same rules as PostgreSQL)", () => {
-  it("grades all 222 questions correct with the key and wrong otherwise", () => {
+  it("grades every question correct with the key and wrong otherwise", () => {
     const qs = LESSONS.flatMap((l) => l.questions);
-    expect(qs).toHaveLength(222);
+    expect(qs).toHaveLength(346);
     for (const q of qs) {
       const key = DEMO_ANSWER_KEYS[q.id]!;
       const ok = E.gradeResponse(q, key, correctResponse(q));
@@ -60,6 +60,39 @@ describe("device engine — grading (same rules as PostgreSQL)", () => {
       const bad = E.gradeResponse(q, key, wrongResponse(q));
       expect(bad.valid && bad.score < bad.maxScore, q.id).toBe(true);
     }
+  });
+
+  it("grades 'Chọn tất cả': exact set only, partial credit, no duplicates", () => {
+    const q = c.info("nk-a1-q5")!.question; // numbers > 5: 7, 9, 6 of [3,7,5,9,2,6]
+    const key = DEMO_ANSWER_KEYS[q.id]!;
+    expect(key).toEqual({ type: "multi", optionIds: ["b", "d", "f"] });
+    expect(
+      E.gradeResponse(q, key, {
+        type: "multi_select",
+        optionIds: ["d", "b", "f"],
+      }),
+    ).toEqual({ valid: true, score: 3, maxScore: 3 });
+    expect(
+      E.gradeResponse(q, key, { type: "multi_select", optionIds: ["b", "d"] }),
+    ).toEqual({ valid: true, score: 2, maxScore: 3 });
+    expect(
+      E.gradeResponse(q, key, {
+        type: "multi_select",
+        optionIds: ["b", "d", "f", "a"],
+      }),
+    ).toEqual({ valid: true, score: 2, maxScore: 3 });
+    expect(
+      E.gradeResponse(q, key, { type: "multi_select", optionIds: ["a", "c"] })
+        .score,
+    ).toBe(0);
+    for (const bad of [[], ["b", "b"], ["z"], "b"])
+      expect(
+        E.gradeResponse(q, key, { type: "multi_select", optionIds: bad }).valid,
+      ).toBe(false);
+    expect(E.revealFor(key)).toEqual({
+      type: "multi",
+      optionIds: ["b", "d", "f"],
+    });
   });
 
   it("rejects malformed or foreign responses", () => {
@@ -260,7 +293,7 @@ describe("device engine — placement, report, children", () => {
     });
     expect(r.totals.activeSeconds).toBeGreaterThan(0);
     expect(r.last7).toHaveLength(7);
-    expect(r.skills).toHaveLength(14);
+    expect(r.skills).toHaveLength(21);
     expect(r.recent[0]).toMatchObject({ lessonId: "nk-l3" });
   });
 

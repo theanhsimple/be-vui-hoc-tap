@@ -1,3 +1,4 @@
+import { ADVANCED } from "./advanced";
 import { EXPANSION } from "./expansion";
 import type { WorldSource } from "./helpers";
 import { alphabetForest } from "./worlds/alphabet-forest";
@@ -11,10 +12,14 @@ import { schoolTown } from "./worlds/school-town";
 /** Appends the release-2 lessons (expansion.ts) after each skill's lessons. */
 const withExpansion = (w: WorldSource): WorldSource => ({
   ...w,
-  skills: w.skills.map((s) => ({
-    ...s,
-    lessons: [...s.lessons, ...(EXPANSION[s.id] ?? [])],
-  })),
+  skills: [
+    ...w.skills.map((s) => ({
+      ...s,
+      lessons: [...s.lessons, ...(EXPANSION[s.id] ?? [])],
+    })),
+    // Release 4: the harder "Nâng cao" skill comes last in each world.
+    ...(ADVANCED[w.id] ? [ADVANCED[w.id]!] : []),
+  ],
 });
 
 /** Public demo content, in world order. Contains no answer keys. */

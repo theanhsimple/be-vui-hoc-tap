@@ -14,6 +14,40 @@ export interface SkillGuide {
 }
 
 export const SKILL_GUIDES: Record<string, SkillGuide> = {
+  "af-adv": {
+    summary: "Thứ tự bảng chữ cái, chữ có dấu và âm đầu khó hơn (c / ch).",
+    homeActivity:
+      "Hát bài bảng chữ cái, dừng ở một chữ và hỏi bé chữ tiếp theo là gì.",
+  },
+  "nk-adv": {
+    summary: "Tách – gộp số trong phạm vi 10, so sánh bằng dấu, đếm cách 2.",
+    homeActivity:
+      "Chia 6 viên sỏi vào hai tay, mở một tay và đố bé tay kia có mấy viên.",
+  },
+  "iq-adv": {
+    summary: "Quy luật dài, phân loại nhiều thứ cùng lúc, suy luận về hình.",
+    homeActivity:
+      "Đổ lẫn đồ chơi ra sàn và nhờ bé nhặt tất cả những thứ cùng một nhóm.",
+  },
+  "mg-adv": {
+    summary: "Ghi nhớ nhiều thẻ, nhiều hình và thứ tự dài.",
+    homeActivity:
+      "Chơi “ai mất gì”: bày 6 món, che lại, lấy bớt hai món và hỏi bé.",
+  },
+  "ei-adv": {
+    summary: "Số đếm tiếng Anh đến 10 và nhận ra cả nhóm từ cùng loại.",
+    homeActivity: "Đếm bậc cầu thang bằng tiếng Anh cùng bé: one, two … ten.",
+  },
+  "st-adv": {
+    summary: "Nề nếp bốn bước, làm theo hướng dẫn dài và đếm đồ dùng.",
+    homeActivity:
+      "Giao cho bé một nhiệm vụ bốn bước (cất giày, rửa tay, lấy cốc, ngồi vào bàn).",
+  },
+  "ca-adv": {
+    summary: "Thử thách tổng hợp mức khó nhất.",
+    homeActivity:
+      "Khen nỗ lực của bé hơn là kết quả; làm lại cùng bé một câu bé thấy khó.",
+  },
   "af-s1": {
     summary: "Nhận ra hình dáng một số chữ cái quen thuộc.",
     homeActivity:

@@ -1,5 +1,6 @@
 import type { AnswerKey } from "@/features/learning/grading/keys";
 
+import { ADVANCED_KEYS } from "./advanced";
 import { EXPANSION_KEYS } from "./expansion";
 
 /**
@@ -123,6 +124,8 @@ export const DEMO_ANSWER_KEYS: Readonly<Record<string, AnswerKey>> = {
   "ca-l4-q3": choice("c", "b"),
   // Release 2 lessons (derived from their specs in expansion.ts).
   ...EXPANSION_KEYS,
+  // Release 4 "Nâng cao" lessons (advanced.ts).
+  ...ADVANCED_KEYS,
 };
 
 export function getDemoAnswerKey(questionId: string): AnswerKey | undefined {

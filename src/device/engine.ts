@@ -252,6 +252,23 @@ export function gradeResponse(
       const right = key.type === "choice" ? key.optionId : null;
       return { valid: true, score: opt === right ? 1 : 0, maxScore: 1 };
     }
+    case "multi_select": {
+      // Every right option and nothing else. Partial credit = right picks
+      // minus wrong picks (never below 0); correct only when exact.
+      const ids = response.optionIds;
+      if (!strings(ids) || ids.length < 1 || ids.length > q.options.length)
+        return invalid;
+      if (new Set(ids).size !== ids.length) return invalid;
+      if (ids.some((id) => !q.options.some((o) => o.id === id))) return invalid;
+      const answer = key.type === "multi" ? key.optionIds : [];
+      const right = ids.filter((id) => answer.includes(id)).length;
+      const wrong = ids.length - right;
+      return {
+        valid: answer.length > 0,
+        score: Math.max(0, right - wrong),
+        maxScore: answer.length,
+      };
+    }
     case "matching": {
       const pairs = response.pairs;
       if (!pairList(pairs) || pairs.length < 1 || pairs.length > 20)
@@ -330,6 +347,8 @@ export function revealFor(key: AnswerKey): Reveal | undefined {
   switch (key.type) {
     case "choice":
       return { type: "choice", optionId: key.optionId };
+    case "multi":
+      return { type: "multi", optionIds: key.optionIds };
     case "matching":
       return { type: "matching", pairs: key.pairs };
     case "ordering":

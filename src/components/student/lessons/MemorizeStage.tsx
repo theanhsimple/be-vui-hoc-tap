@@ -38,7 +38,12 @@ export function MemorizeStage({
         {visuals.map((v, i) => (
           <span
             key={i}
-            className="grid w-[clamp(96px,20vw,180px)] place-items-center rounded-xl bg-surface p-4 shadow-sm"
+            className={
+              // A single group ("how many?") gets a big tile so it can be counted.
+              visuals.length === 1 && v.kind === "group"
+                ? "grid w-[clamp(220px,55vw,420px)] place-items-center rounded-xl bg-surface p-5 shadow-sm"
+                : "grid w-[clamp(96px,20vw,180px)] place-items-center rounded-xl bg-surface p-4 shadow-sm"
+            }
           >
             <VisualView visual={v} />
           </span>

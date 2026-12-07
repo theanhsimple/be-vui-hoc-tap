@@ -39,6 +39,10 @@ const responseSchema = z.discriminatedUnion("type", [
     optionId,
   }),
   z.object({
+    type: z.literal("multi_select"),
+    optionIds: z.array(optionId).min(1).max(12),
+  }),
+  z.object({
     type: z.literal("matching"),
     pairs: z
       .array(z.tuple([optionId, optionId]))
@@ -84,6 +88,7 @@ const attemptSchema = z.object({
   reveal: z
     .discriminatedUnion("type", [
       z.object({ type: z.literal("choice"), optionId: z.string() }),
+      z.object({ type: z.literal("multi"), optionIds: z.array(z.string()) }),
       z.object({
         type: z.literal("matching"),
         pairs: z.array(z.tuple([z.string(), z.string()])),

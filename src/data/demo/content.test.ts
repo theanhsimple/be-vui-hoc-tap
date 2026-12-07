@@ -48,7 +48,7 @@ const chosen = (q: LearningQuestion) => {
 };
 
 describe("demo content library — structure", () => {
-  it("has 7 worlds, ≥2 skills and ≥2 lessons each, ≥3 questions per lesson, 222 questions", () => {
+  it("has 7 worlds, ≥2 skills and ≥2 lessons each, ≥3 questions per lesson, 346 questions", () => {
     expect(catalog.worlds).toHaveLength(7);
     for (const w of catalog.worlds) {
       expect(w.skills.length, w.id).toBeGreaterThanOrEqual(2);
@@ -59,8 +59,8 @@ describe("demo content library — structure", () => {
     }
     for (const l of lessons)
       expect(l.questions.length, l.id).toBeGreaterThanOrEqual(3);
-    expect(questions).toHaveLength(222);
-    expect(lessons).toHaveLength(56);
+    expect(questions).toHaveLength(346);
+    expect(lessons).toHaveLength(77);
   });
 
   it("uses all six question types", () => {
@@ -374,11 +374,25 @@ describe("demo content library — semantic answer checks", () => {
       "the banana": "food.banana",
       "the pencil": "object.pencil",
     };
-    const qs = find(/^Find /);
+    const numbers: Record<string, number> = {
+      six: 6,
+      seven: 7,
+      eight: 8,
+      nine: 9,
+      ten: 10,
+    };
+    // "Find all the …!" (multi-select) is checked with the release 4 rules.
+    const qs = find(/^Find (?!all the)/);
     expect(qs.length).toBeGreaterThanOrEqual(12);
     for (const q of qs) {
       const word = q.prompt.match(/^Find (.+?)!/)![1]!;
-      expect(visualId(chosen(q)!.visual), q.id).toBe(words[word]);
+      if (word in numbers) {
+        expect(numberOf(chosen(q)!), q.id).toBe(numbers[word]);
+        expect(
+          optionsOf(q).filter((o) => numberOf(o) === numbers[word]),
+          q.id,
+        ).toHaveLength(1);
+      } else expect(visualId(chosen(q)!.visual), q.id).toBe(words[word]);
     }
   });
 
@@ -545,6 +559,255 @@ describe("release 2 question types — semantic checks", () => {
         expect(colourOf[visualId(byId(q.config.right, r).visual)], q.id).toBe(
           visualId(byId(q.config.left, l).visual),
         );
+    }
+  });
+});
+
+describe("release 4 (Nâng cao) — semantic checks", () => {
+  const find = (re: RegExp) => questions.filter((q) => re.test(q.prompt));
+  const glyphText = (q: LearningQuestion) =>
+    q.stimulus?.kind === "glyph" ? q.stimulus.text : "";
+  const keyIds = (q: LearningQuestion) =>
+    [...(key(q) as { optionIds: string[] }).optionIds].sort();
+  const ids = (os: QuestionOption[]) => os.map((o) => o.id).sort();
+  const multis = questions.filter((q) => q.type === "multi_select");
+  const multiOptions = (q: LearningQuestion) =>
+    q.type === "multi_select" ? q.options : [];
+  const VI = "A Ă Â B C D Đ E Ê G H I K L M N O Ô Ơ P Q R S T U Ư V X Y".split(
+    " ",
+  );
+  const textOf = (o: QuestionOption) =>
+    o.visual.kind === "glyph" ? o.visual.text : "";
+
+  it("every 'Chọn tất cả' question has 2+ answers and at least one wrong option", () => {
+    expect(multis.length).toBeGreaterThanOrEqual(20);
+    for (const q of multis) {
+      const k = key(q) as { type: string; optionIds: string[] };
+      expect(k.type, q.id).toBe("multi");
+      expect(k.optionIds.length, q.id).toBeGreaterThanOrEqual(2);
+      expect(k.optionIds.length, q.id).toBeLessThan(multiOptions(q).length);
+      expect(new Set(k.optionIds).size, q.id).toBe(k.optionIds.length);
+    }
+  });
+
+  it("'Chọn tất cả' answers are exactly the options that fit the rule", () => {
+    const rules: Array<
+      [RegExp, (q: LearningQuestion, o: QuestionOption) => boolean]
+    > = [
+      [
+        /^Chọn tất cả chữ (.)\.$/,
+        (q, o) => textOf(o) === q.prompt.match(/chữ (.)\./)![1],
+      ],
+      [
+        /^Chọn tất cả chữ có dấu mũ\.$/,
+        (_, o) => ["Â", "Ê", "Ô"].includes(textOf(o)),
+      ],
+      [/^Chọn tất cả chữ có râu\.$/, (_, o) => ["Ơ", "Ư"].includes(textOf(o))],
+      [
+        /^Chọn tất cả tiếng bắt đầu bằng chữ (.)\.$/,
+        (q, o) => {
+          const l = q.prompt.match(/chữ (.)\./)![1]!.toLowerCase();
+          const w = o.label.toLowerCase();
+          return w.startsWith(l) && !(l === "c" && w.startsWith("ch"));
+        },
+      ],
+      [
+        /^Chọn tất cả số lớn hơn (\d+)\.$/,
+        (q, o) => numberOf(o) > Number(q.prompt.match(/\d+/)![0]),
+      ],
+      [
+        /^Chọn tất cả số bé hơn (\d+)\.$/,
+        (q, o) => numberOf(o) < Number(q.prompt.match(/\d+/)![0]),
+      ],
+      [
+        /^Chọn tất cả nhóm có (\d+) /,
+        (q, o) => numberOf(o) === Number(q.prompt.match(/\d+/)![0]),
+      ],
+      [
+        /^Chọn tất cả con vật\.$/,
+        (_, o) => visualId(o.visual).startsWith("animal."),
+      ],
+      [/^Chọn tất cả quả\.$/, (_, o) => visualId(o.visual).startsWith("food.")],
+      [
+        /^Chọn tất cả hình tròn\.$/,
+        (_, o) => visualId(o.visual) === "shape.circle",
+      ],
+      [
+        /^Chọn tất cả hình có góc\.$/,
+        (_, o) => /^shape\.(square|triangle|star)$/.test(visualId(o.visual)),
+      ],
+      [
+        /^Chọn tất cả đồ dùng học tập\.$/,
+        (_, o) => /^object\.(book|pencil|backpack)$/.test(visualId(o.visual)),
+      ],
+      [
+        /^Chọn tất cả việc giữ vệ sinh\.$/,
+        (_, o) => /^routine\.(soap|toothbrush)$/.test(visualId(o.visual)),
+      ],
+      [
+        /^Chọn tất cả hình con vừa thấy\.$/,
+        (q, o) =>
+          q.memorize!.visuals.map(visualId).includes(visualId(o.visual)),
+      ],
+      [
+        /^Find all the animals!/,
+        (_, o) => visualId(o.visual).startsWith("animal."),
+      ],
+      [
+        /^Find all the fruit!/,
+        (_, o) => visualId(o.visual).startsWith("food."),
+      ],
+      [
+        /^Find all the shapes!/,
+        (_, o) => visualId(o.visual).startsWith("shape."),
+      ],
+      [
+        /^Find all the colours!/,
+        (_, o) => visualId(o.visual).startsWith("color."),
+      ],
+    ];
+    for (const q of multis) {
+      const rule = rules.find(([re]) => re.test(q.prompt));
+      expect(rule, `${q.id}: no semantic rule for “${q.prompt}”`).toBeDefined();
+      expect(keyIds(q), q.id).toEqual(
+        ids(multiOptions(q).filter((o) => rule![1](q, o))),
+      );
+    }
+  });
+
+  it("number bonds: 'N gồm a và mấy?' picks N − a", () => {
+    const qs = find(/^\d+ gồm \d+ và mấy\?$/);
+    expect(qs.length).toBeGreaterThanOrEqual(5);
+    for (const q of qs) {
+      const [n, a] = q.prompt.match(/\d+/g)!.map(Number);
+      expect(glyphText(q), q.id).toBe(`${n} = ${a} + ?`);
+      expect(numberOf(chosen(q)!), q.id).toBe(n! - a!);
+    }
+  });
+
+  it("comparison signs match the two numbers", () => {
+    const qs = find(/^Chọn dấu đúng\.$/);
+    expect(qs.length).toBeGreaterThanOrEqual(4);
+    for (const q of qs) {
+      const [a, , b] = glyphText(q)
+        .split(" ")
+        .map((t) => t);
+      const want =
+        Number(a) > Number(b) ? ">" : Number(a) < Number(b) ? "<" : "=";
+      expect(textOf(chosen(q)!), q.id).toBe(want);
+    }
+  });
+
+  it("'lớn hơn a và bé hơn b' has exactly one fitting option", () => {
+    for (const q of find(/^Số nào lớn hơn \d+ và bé hơn \d+\?$/)) {
+      const [a, b] = q.prompt.match(/\d+/g)!.map(Number);
+      const fits = optionsOf(q).filter(
+        (o) => numberOf(o) > a! && numberOf(o) < b!,
+      );
+      expect(
+        fits.map((o) => o.id),
+        q.id,
+      ).toEqual([(key(q) as { optionId: string }).optionId]);
+    }
+  });
+
+  it("descending ordering is from largest to smallest", () => {
+    for (const q of find(/^Xếp các số từ lớn đến bé\.$/)) {
+      const k = key(q) as Extract<AnswerKey, { type: "ordering" }>;
+      const values = k.order.map((id) => numberOf(byId(optionsOf(q), id)));
+      expect(values, q.id).toEqual([...values].sort((x, y) => y - x));
+    }
+  });
+
+  it("missing number: the run has one constant step", () => {
+    for (const q of find(/^Số nào còn thiếu trong dãy\?$/)) {
+      const tokens = glyphText(q).split(" ");
+      const gap = tokens.indexOf("?");
+      const known = tokens
+        .map((t, i) => [i, Number(t)] as const)
+        .filter(([i]) => i !== gap);
+      const step =
+        (known[1]![1] - known[0]![1]) / (known[1]![0] - known[0]![0]);
+      const first = known[0]![1] - known[0]![0] * step;
+      for (const [i, v] of known) expect(v, q.id).toBe(first + i * step);
+      expect(numberOf(chosen(q)!), q.id).toBe(first + gap * step);
+    }
+  });
+
+  it("two-step stories: the answer evaluates the shown expression and the prompt's numbers", () => {
+    const qs = questions.filter((q) =>
+      /^\d+ [+−] \d+ [+−] \d+$/.test(glyphText(q)),
+    );
+    expect(qs.length).toBeGreaterThanOrEqual(3);
+    for (const q of qs) {
+      const t = glyphText(q).split(" ");
+      const value =
+        Number(t[0]) +
+        (t[1] === "+" ? 1 : -1) * Number(t[2]) +
+        (t[3] === "+" ? 1 : -1) * Number(t[4]);
+      expect(numberOf(chosen(q)!), q.id).toBe(value);
+      expect(q.prompt.match(/\d+/g)!.map(Number), q.id).toEqual([
+        Number(t[0]),
+        Number(t[2]),
+        Number(t[4]),
+      ]);
+    }
+  });
+
+  it("alphabet questions follow the Vietnamese alphabet", () => {
+    for (const q of find(/^Xếp các chữ theo thứ tự bảng chữ cái\.$/)) {
+      const k = key(q) as Extract<AnswerKey, { type: "ordering" }>;
+      const idx = k.order.map((id) =>
+        VI.indexOf(textOf(byId(optionsOf(q), id))),
+      );
+      expect(
+        idx.every((v) => v >= 0),
+        q.id,
+      ).toBe(true);
+      expect(idx, q.id).toEqual([...idx].sort((a, b) => a - b));
+    }
+    for (const q of find(/^Chữ nào đứng ngay (sau|trước) chữ (.)\?$/)) {
+      const [, dir, t] = q.prompt.match(/ngay (sau|trước) chữ (.)\?/)!;
+      expect(textOf(chosen(q)!), q.id).toBe(
+        VI[VI.indexOf(t!) + (dir === "sau" ? 1 : -1)],
+      );
+    }
+  });
+
+  it("shapes are matched to their number of corners", () => {
+    const corners: Record<string, number> = {
+      "shape.triangle": 3,
+      "shape.square": 4,
+      "shape.circle": 0,
+    };
+    for (const q of questions.filter(
+      (q) =>
+        q.type === "matching" && q.prompt.startsWith("Nối hình với số góc"),
+    )) {
+      if (q.type !== "matching") continue;
+      const k = key(q) as Extract<AnswerKey, { type: "matching" }>;
+      for (const [l, r] of k.pairs)
+        expect(numberOf(byId(q.config.right, r)), q.id).toBe(
+          corners[visualId(byId(q.config.left, l).visual)],
+        );
+    }
+  });
+
+  it("every world ends with its 'Nâng cao' skill of 3 harder lessons", () => {
+    for (const w of catalog.worlds) {
+      const last = w.skills.at(-1)!;
+      expect(last.id, w.id).toMatch(/-adv$/);
+      expect(last.lessons, w.id).toHaveLength(3);
+      for (const l of last.lessons) {
+        const full = lessons.find((x) => x.id === l.id)!;
+        expect(full.questions.length, l.id).toBeGreaterThanOrEqual(4);
+        expect(
+          full.questions.filter(
+            (q) => q.difficulty === "L3" || q.difficulty === "L4",
+          ).length,
+          l.id,
+        ).toBe(full.questions.length);
+      }
     }
   });
 });

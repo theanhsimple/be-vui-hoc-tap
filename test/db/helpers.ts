@@ -134,6 +134,8 @@ export function correctResponse(q: LearningQuestion): Record<string, unknown> {
   switch (key.type) {
     case "choice":
       return { type: q.type, optionId: key.optionId };
+    case "multi":
+      return { type: "multi_select", optionIds: key.optionIds };
     case "matching":
       return { type: "matching", pairs: key.pairs };
     case "ordering":
@@ -161,6 +163,11 @@ export function wrongResponse(q: LearningQuestion): Record<string, unknown> {
         type: q.type,
         optionId: q.options.find((o) => o.id !== right)!.id,
       };
+    }
+    case "multi_select": {
+      // Only the first right option: valid, but incomplete.
+      const ids = key.type === "multi" ? key.optionIds : [];
+      return { type: "multi_select", optionIds: [ids[0]!] };
     }
     case "matching": {
       const rights = q.config.right.map((r) => r.id);

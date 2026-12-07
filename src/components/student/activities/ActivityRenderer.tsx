@@ -1,6 +1,7 @@
 "use client";
 
 import { ChoiceActivity } from "./ChoiceActivity";
+import { MultiSelectActivity } from "./MultiSelectActivity";
 import {
   MatchingActivity,
   MemoryActivity,
@@ -19,6 +20,8 @@ export function ActivityRenderer(props: ActivityProps) {
     case "single_choice":
     case "image_choice":
       return <ChoiceActivity {...props} question={question} />;
+    case "multi_select":
+      return <MultiSelectActivity {...props} question={question} />;
     case "matching":
       return <MatchingActivity {...props} question={question} />;
     case "ordering":

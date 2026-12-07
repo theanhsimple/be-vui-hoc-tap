@@ -19,7 +19,7 @@ family_role        owner | guardian
 membership_status  active | invited | removed
 staff_role         content_editor | content_reviewer | publisher | admin
 content_status     draft | in_review | published | archived
-question_type      single_choice | image_choice | matching | ordering | pattern | memory
+question_type      single_choice | image_choice | matching | ordering | pattern | memory | multi_select (Release 4)
 child_status       active | archived
 session_status     in_progress | completed | abandoned
 mastery_state      not_started | learning | practicing | mastered | review
@@ -60,7 +60,7 @@ families 1─* family_invitations
 | `skills` | `module_id` → modules (restrict); `slug`; `title_vi`; `sort_order`; `status`; **Sprint 05:** `parent_summary_vi`, `home_activity_vi` (≤ 300, parent texts, draft pending education review) |
 | `lessons` | `skill_id` → skills (restrict); `slug`; `title_vi`, `objective_vi`, `minutes` 1–30, `cover` jsonb; `sort_order`; `status` |
 | `questions` | `slug`; `skill_id`; `type`; `difficulty` 1–4 (L1–L4); `prompt_vi`; `instruction_audio_url` (https or relative); `stimulus`, `memorize`, `feedback` jsonb; **`config` jsonb — public options/items/cards, no correctness**; `max_attempts` 1–5 (default 2); `status` |
-| `private.question_answer_keys` | PK `question_id` → questions (cascade); `answer` jsonb (`{type:'choice',optionId}` · `{type:'matching',pairs}` · `{type:'ordering',order}` · `{type:'pattern',fills}` · `{type:'memory',pairs}`); `hint_eliminate` (a wrong option) |
+| `private.question_answer_keys` | PK `question_id` → questions (cascade); `answer` jsonb (`{type:'choice',optionId}` · `{type:'matching',pairs}` · `{type:'ordering',order}` · `{type:'pattern',fills}` · `{type:'memory',pairs}` · `{type:'multi',optionIds}`); `hint_eliminate` (a wrong option) |
 | `lesson_questions` | PK (`lesson_id`, `position`); unique (`lesson_id`, `question_id`) |
 | `rewards` | `key` unique; `kind`; titles; `criteria_vi`; `illustration`; **`rule` jsonb** evaluated by the server: `{kind:'lessons_completed',count}` · `{kind:'modules_explored',count}` · `{kind:'module_lessons_completed',module,count}`; `status` |
 

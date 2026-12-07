@@ -127,6 +127,12 @@ export function toQuestion(row: QuestionRow): LearningQuestion {
         type: "image_choice",
         options: need("options") as QuestionOption[],
       };
+    case "multi_select":
+      return {
+        ...base,
+        type: "multi_select",
+        options: need("options") as QuestionOption[],
+      };
     case "matching":
       need("left");
       need("right");

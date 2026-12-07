@@ -172,6 +172,10 @@ Static build of the same app for GitHub Pages; learning engine runs on the devic
 
 56 lessons / 222 questions (D-057) and offline support (D-058). Verified: 439 unit tests (incl. semantic checks of every question), 54 DB tests on the regenerated seed, all 138 new questions rendered at 375 px and 1180 px without overflow or console errors, a full lesson played offline after the first visit, device E2E flow and 15 routes × 4 viewports (axe 0 serious/critical).
 
+## Release 4 — Harder "Nâng cao" skills and "Chọn tất cả" questions ✅ (branch `content/advanced`)
+
+77 lessons / 346 questions / 7 question types (D-061). Verified: unit tests (semantic checks of every question kind), 54 DB tests on the regenerated seed (server grades all 346 including the 29 multi-select questions), all 124 new questions rendered at 375 px and 1180 px with screenshots reviewed (clipped glyphs found and fixed), multi-select played in the browser (incomplete → try again, exact → correct, two wrong tries → answer shown, remember-all), device E2E, offline lesson, 15 routes × 4 viewports.
+
 ## Sprint 06 — Admin CMS & Production QA
 
 **Deliverables**

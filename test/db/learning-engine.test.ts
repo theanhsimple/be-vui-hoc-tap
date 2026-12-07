@@ -56,7 +56,7 @@ const overview = (childId: string) =>
   rpc<Overview>(parent.client, "get_student_overview", { p_child_id: childId });
 
 describe("server-side grading", () => {
-  it("grades every demo question correct when answered with the key (all six types)", async () => {
+  it("grades every demo question correct when answered with the key (all seven types)", async () => {
     const child = await newChild("Tất cả");
     // Order satisfies the progression rules: worlds in order, arena last.
     const order = [
@@ -87,6 +87,7 @@ describe("server-side grading", () => {
       "image_choice",
       "matching",
       "memory",
+      "multi_select",
       "ordering",
       "pattern",
       "single_choice",

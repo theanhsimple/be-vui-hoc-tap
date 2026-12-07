@@ -29,25 +29,28 @@ import {
  * meaning of every question independently.
  */
 
-type Level = LearningQuestion["difficulty"];
-interface Built {
+export type Level = LearningQuestion["difficulty"];
+export interface Built {
   q: LearningQuestion;
   key: AnswerKey;
 }
-const ABC = ["a", "b", "c", "d"];
+export const ABC = ["a", "b", "c", "d"];
 
-const choiceKey = (options: QuestionOption[], index: number): AnswerKey => ({
+export const choiceKey = (
+  options: QuestionOption[],
+  index: number,
+): AnswerKey => ({
   type: "choice",
   optionId: options[index]!.id,
 });
 
 // ── Builders ────────────────────────────────────────────────────────────
 
-const illustrationOf = (k: PictureKey) =>
+export const illustrationOf = (k: PictureKey) =>
   (P[k][1] as Extract<Visual, { kind: "illustration" }>).name;
 
 /** "Có bao nhiêu <noun>?" — answer = the shown count. */
-function count(
+export function count(
   id: string,
   l: Level,
   item: PictureKey,
@@ -72,7 +75,7 @@ function count(
 }
 
 /** "Đâu là chữ X?" */
-function findLetter(
+export function findLetter(
   id: string,
   l: Level,
   target: string,
@@ -92,7 +95,7 @@ function findLetter(
 }
 
 /** "Số nào đứng ngay sau/trước số N?" */
-function neighbour(
+export function neighbour(
   id: string,
   l: Level,
   n: number,
@@ -119,7 +122,7 @@ function neighbour(
 }
 
 /** "Số nào lớn/bé nhất?" */
-function extreme(
+export function extreme(
   id: string,
   l: Level,
   which: "lớn" | "bé",
@@ -140,7 +143,7 @@ function extreme(
   };
 }
 
-const groupOpt = (
+export const groupOpt = (
   id: string,
   item: PictureKey,
   noun: string,
@@ -148,7 +151,7 @@ const groupOpt = (
 ): QuestionOption => opt(id, `${n} ${noun}`, group(illustrationOf(item), n));
 
 /** "Nhóm nào có N <noun>?" */
-function groupOf(
+export function groupOf(
   id: string,
   l: Level,
   item: PictureKey,
@@ -171,7 +174,7 @@ function groupOf(
 }
 
 /** "Nhóm nào có nhiều/ít <noun> hơn?" */
-function moreLess(
+export function moreLess(
   id: string,
   l: Level,
   which: "nhiều" | "ít",
@@ -198,7 +201,7 @@ const ascendingIds = (
   value: (o: QuestionOption) => number,
 ) => [...items].sort((a, b) => value(a) - value(b)).map((o) => o.id);
 
-function orderNumbers(id: string, l: Level, nums: number[]): Built {
+export function orderNumbers(id: string, l: Level, nums: number[]): Built {
   const items = nums.map((n, i) => num(`i${i + 1}`, n));
   return {
     q: {
@@ -218,7 +221,7 @@ function orderNumbers(id: string, l: Level, nums: number[]): Built {
   };
 }
 
-function orderGroups(
+export function orderGroups(
   id: string,
   l: Level,
   item: PictureKey,
@@ -242,7 +245,7 @@ function orderGroups(
 }
 
 /** Upper-case ↔ lower-case. `rightOrder` shuffles the right column. */
-function matchCase(
+export function matchCase(
   id: string,
   l: Level,
   letters: string[],
@@ -274,7 +277,7 @@ function matchCase(
 }
 
 /** Group ↔ number. */
-function matchCount(
+export function matchCount(
   id: string,
   l: Level,
   item: PictureKey,
@@ -303,7 +306,7 @@ function matchCount(
 }
 
 /** Pairs of pictures (e.g. colour ↔ fruit, letter ↔ picture). */
-function matchPairs(
+export function matchPairs(
   id: string,
   l: Level,
   prompt: string,
@@ -327,7 +330,7 @@ function matchPairs(
 }
 
 /** Repeating pattern; blanks at the end. */
-function pattern(
+export function pattern(
   id: string,
   l: Level,
   prompt: string,
@@ -361,7 +364,7 @@ function pattern(
 }
 
 /** Generic picture choice; `answer` is the index of the right option. */
-function choose(
+export function choose(
   id: string,
   l: Level,
   prompt: string,
@@ -388,7 +391,7 @@ function choose(
 }
 
 /** "Tiếng nào bắt đầu bằng chữ X?" with one-word labels. */
-function initial(
+export function initial(
   id: string,
   l: Level,
   target: string,
@@ -412,7 +415,7 @@ function initial(
 }
 
 /** 'Tiếng “w” bắt đầu bằng chữ nào?' */
-function initialOf(
+export function initialOf(
   id: string,
   l: Level,
   word: string,
@@ -437,7 +440,7 @@ function initialOf(
 }
 
 /** English "Find …!" (same format as English Island). */
-function findEn(
+export function findEn(
   id: string,
   word: string,
   vi: string,
@@ -461,7 +464,7 @@ function findEn(
   };
 }
 
-function memory(
+export function memory(
   id: string,
   l: Level,
   prompt: string,
@@ -484,7 +487,7 @@ function memory(
     key: { type: "memory" },
   };
 }
-function memoryLetters(
+export function memoryLetters(
   id: string,
   l: Level,
   letters: string[],
@@ -508,7 +511,7 @@ function memoryLetters(
 }
 
 /** "Con vừa thấy hình nào?" — exactly one option was shown. */
-function seen(
+export function seen(
   id: string,
   l: Level,
   shown: PictureKey[],
@@ -529,7 +532,7 @@ function seen(
 }
 
 /** "Xếp lại đúng thứ tự con vừa thấy." `itemsOrder` = how the items are offered. */
-function recall(
+export function recall(
   id: string,
   l: Level,
   shown: PictureKey[],
@@ -554,7 +557,7 @@ function recall(
 }
 
 /** "Xếp theo lời cô: a, b, c." */
-function follow(
+export function follow(
   id: string,
   l: Level,
   spoken: PictureKey[],
@@ -577,7 +580,7 @@ function follow(
 }
 
 /** Ordered routine with custom labels (first → last). */
-function routine(
+export function routine(
   id: string,
   l: Level,
   prompt: string,
@@ -606,7 +609,7 @@ function routine(
 
 // ── Lessons ─────────────────────────────────────────────────────────────
 
-interface LessonSpec {
+export interface LessonSpec {
   id: string;
   title: string;
   objective: string;
@@ -614,10 +617,13 @@ interface LessonSpec {
   build: (q: (n: number) => string) => Built[];
 }
 
-const KEYS: Record<string, AnswerKey> = {};
-function lesson(spec: LessonSpec): LessonSource {
+/** Builds a lesson from a spec and records its keys in `keys`. */
+export function makeLesson(
+  keys: Record<string, AnswerKey>,
+  spec: LessonSpec,
+): LessonSource {
   const built = spec.build((n) => `${spec.id}-q${n}`);
-  for (const b of built) KEYS[b.q.id] = b.key;
+  for (const b of built) keys[b.q.id] = b.key;
   return {
     id: spec.id,
     title: spec.title,
@@ -627,6 +633,9 @@ function lesson(spec: LessonSpec): LessonSource {
     questions: built.map((b) => b.q),
   };
 }
+
+const KEYS: Record<string, AnswerKey> = {};
+const lesson = (spec: LessonSpec) => makeLesson(KEYS, spec);
 
 /** New lessons per skill id, appended after the existing lessons. */
 export const EXPANSION: Record<string, LessonSource[]> = {

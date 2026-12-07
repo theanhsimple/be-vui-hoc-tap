@@ -12,6 +12,19 @@ const GLYPH_FILL: Record<BrandTone, string> = {
   lavender: "fill-lavender-strong",
 };
 
+/**
+ * Glyph font size in the 120×120 viewBox: big for one or two characters,
+ * shrunk for longer text ("2 + 1", "6 7 ? 9") so it never gets clipped.
+ */
+export const glyphFontSize = (text: string) => {
+  if (text.length <= 1) return 88;
+  if (text.length === 2) return 64;
+  // Approximate width in ems: digits/symbols ≈ 0.62, spaces ≈ 0.28.
+  const spaces = text.split(" ").length - 1;
+  const em = (text.length - spaces) * 0.62 + spaces * 0.28;
+  return Math.min(64, Math.floor(112 / em));
+};
+
 const groupCols = (n: number) => (n <= 3 ? n : n === 4 ? 2 : n <= 6 ? 3 : 4);
 
 export interface VisualViewProps {
@@ -55,7 +68,7 @@ export function VisualView({
           y="62"
           textAnchor="middle"
           dominantBaseline="central"
-          fontSize={visual.text.length > 1 ? 64 : 88}
+          fontSize={glyphFontSize(visual.text)}
           fontWeight={800}
           className={GLYPH_FILL[visual.tone ?? "blue"]}
         >

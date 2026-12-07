@@ -14,7 +14,8 @@ export type QuestionType =
   | "matching"
   | "ordering"
   | "pattern"
-  | "memory";
+  | "memory"
+  | "multi_select";
 export type Difficulty = "L1" | "L2" | "L3" | "L4";
 
 /** What to draw. Replaces the brief's `imageUrl`: art is referenced by registry name. */
@@ -62,6 +63,8 @@ export type LearningQuestion =
       config: { confirm: boolean };
     })
   | (QuestionBase & { type: "image_choice"; options: QuestionOption[] })
+  /** "Chọn tất cả …": every right option and nothing else (Release 4). */
+  | (QuestionBase & { type: "multi_select"; options: QuestionOption[] })
   | (QuestionBase & {
       type: "matching";
       config: { left: QuestionOption[]; right: QuestionOption[] };
@@ -87,6 +90,7 @@ export type LearningQuestion =
 /** What the child answered. Sent to the grader. */
 export type QuestionResponse =
   | { type: "single_choice" | "image_choice"; optionId: string }
+  | { type: "multi_select"; optionIds: string[] }
   | { type: "matching"; pairs: Array<[string, string]> }
   | { type: "ordering"; order: string[] }
   | { type: "pattern"; fills: string[] }
@@ -96,6 +100,7 @@ export type QuestionResponse =
 /** The correct answer, returned only once a question is finished (last try or correct). */
 export type Reveal =
   | { type: "choice"; optionId: string }
+  | { type: "multi"; optionIds: string[] }
   | { type: "matching"; pairs: Array<[string, string]> }
   | { type: "ordering"; order: string[] }
   | { type: "pattern"; fills: string[] };
