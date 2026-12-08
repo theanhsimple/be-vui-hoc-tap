@@ -61,7 +61,18 @@ export function MultiSelectActivity({
       <div
         role="group"
         aria-label="Các lựa chọn"
-        className="grid grid-cols-2 gap-3 tablet:grid-cols-3 tablet:gap-5"
+        className={
+          question.columns
+            ? "grid gap-3 tablet:gap-5"
+            : "grid grid-cols-2 gap-3 tablet:grid-cols-3 tablet:gap-5"
+        }
+        style={
+          question.columns
+            ? {
+                gridTemplateColumns: `repeat(${question.columns}, minmax(0, auto))`,
+              }
+            : undefined
+        }
       >
         {question.options.map((o) => (
           <AnswerOption

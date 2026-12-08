@@ -86,6 +86,7 @@ describe("server-side grading", () => {
     expect([...types].sort()).toEqual([
       "image_choice",
       "matching",
+      "maze",
       "memory",
       "multi_select",
       "ordering",

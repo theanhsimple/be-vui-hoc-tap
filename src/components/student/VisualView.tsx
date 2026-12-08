@@ -1,5 +1,5 @@
 import type { BrandTone } from "@/design-system/tokens";
-import type { Visual } from "@/features/learning/types";
+import type { ScaleSpec, Visual } from "@/features/learning/types";
 import { cn } from "@/lib/cn";
 
 import { LittleIllustration } from "../ui/LittleIllustration";
@@ -32,7 +32,9 @@ const isWideText = (text: string) => text.length > 2 && glyphEm(text) > 3;
  * Callers that can give the visual a wider slot pass `wide` to VisualView.
  */
 export const isWideGlyph = (v: Visual) =>
-  v.kind === "glyph" && isWideText(v.text);
+  (v.kind === "glyph" && isWideText(v.text)) ||
+  v.kind === "scale" ||
+  v.kind === "board";
 
 export const glyphFontSize = (text: string, box = 120) => {
   if (text.length <= 1) return 88;
@@ -96,6 +98,38 @@ export function VisualView({
       </svg>
     );
   }
+  if (visual.kind === "scale")
+    return (
+      <div
+        role={label ? "img" : undefined}
+        aria-label={label}
+        aria-hidden={label ? undefined : true}
+        className={cn("flex w-full flex-col gap-2", className)}
+      >
+        {visual.scales.map((sc, i) => (
+          <Scale key={i} scale={sc} />
+        ))}
+      </div>
+    );
+  if (visual.kind === "board")
+    return (
+      <div
+        role={label ? "img" : undefined}
+        aria-label={label}
+        aria-hidden={label ? undefined : true}
+        data-board
+        className={cn("grid w-full gap-[3%]", className)}
+        style={{
+          gridTemplateColumns: `repeat(${visual.columns}, minmax(0, 1fr))`,
+        }}
+      >
+        {visual.cells.map((name, i) => (
+          <span key={i} className="rounded-lg bg-surface-muted p-[8%]">
+            <LittleIllustration name={name} decorative />
+          </span>
+        ))}
+      </div>
+    );
   const cols = groupCols(visual.count);
   return (
     <div
@@ -108,6 +142,89 @@ export function VisualView({
     >
       {Array.from({ length: visual.count }, (_, i) => (
         <LittleIllustration key={i} name={visual.name} decorative />
+      ))}
+    </div>
+  );
+}
+
+// ── Balance scale ───────────────────────────────────────────────────────
+// Geometry in a 200×120 box: pivot (100, 30), pans hang 40 below the beam
+// ends at x = 45 and 155; a tilt drops the heavier end by 10.
+
+const PAN_X = [45, 155] as const;
+const DROP = 10;
+
+function Scale({ scale }: { scale: ScaleSpec }) {
+  const dy = scale.tilt === "left" ? DROP : scale.tilt === "right" ? -DROP : 0;
+  const endY = [30 + dy, 30 - dy];
+  const dishY = endY.map((y) => y + 40);
+  return (
+    <div
+      className="relative w-full"
+      style={{ aspectRatio: "200 / 120" }}
+      data-scale={scale.tilt}
+    >
+      <svg viewBox="0 0 200 120" className="absolute inset-0 h-full w-full">
+        <path
+          d="M100 30L84 112h32z"
+          className="fill-ink-muted"
+          opacity="0.35"
+        />
+        <rect
+          x="74"
+          y="110"
+          width="52"
+          height="6"
+          rx="3"
+          className="fill-ink-muted"
+        />
+        <line
+          x1={PAN_X[0]}
+          y1={endY[0]}
+          x2={PAN_X[1]}
+          y2={endY[1]}
+          strokeWidth="5"
+          strokeLinecap="round"
+          className="stroke-yellow-strong"
+        />
+        <circle cx="100" cy="30" r="5" className="fill-yellow-strong" />
+        {PAN_X.map((x, i) => (
+          <g key={x} className="stroke-ink-muted" strokeWidth="1.5" fill="none">
+            <path
+              d={`M${x} ${endY[i]}L${x - 32} ${dishY[i]}M${x} ${endY[i]}L${x + 32} ${dishY[i]}`}
+            />
+            <path
+              d={`M${x - 36} ${dishY[i]}h72q-6 8-36 8t-36-8z`}
+              className="fill-yellow-strong stroke-none"
+            />
+          </g>
+        ))}
+      </svg>
+      {[scale.left, scale.right].map((items, i) => (
+        <div
+          key={i}
+          className="absolute flex flex-wrap-reverse items-end justify-center"
+          style={{
+            left: `${((PAN_X[i]! - 34) / 200) * 100}%`,
+            width: `${(68 / 200) * 100}%`,
+            bottom: `${((120 - dishY[i]!) / 120) * 100}%`,
+          }}
+        >
+          {items === null ? (
+            <span className="pb-1 text-[clamp(18px,5vw,32px)] leading-none font-extrabold text-coral-strong">
+              ?
+            </span>
+          ) : (
+            items.map((name, k) => (
+              <span
+                key={k}
+                className={items.length > 2 ? "w-[33%]" : "w-[45%]"}
+              >
+                <LittleIllustration name={name} decorative />
+              </span>
+            ))
+          )}
+        </div>
       ))}
     </div>
   );

@@ -58,6 +58,13 @@ const responseSchema = z.discriminatedUnion("type", [
     fills: z.array(optionId).min(1).max(20),
   }),
   z.object({
+    type: z.literal("maze"),
+    path: z
+      .array(z.string().regex(/^\d{1,2}-\d{1,2}$/))
+      .min(2)
+      .max(200),
+  }),
+  z.object({
     type: z.literal("memory"),
     moves: z.number().int().min(0).max(500),
     pairs: z

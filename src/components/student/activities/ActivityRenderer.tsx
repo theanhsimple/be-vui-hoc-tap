@@ -1,6 +1,7 @@
 "use client";
 
 import { ChoiceActivity } from "./ChoiceActivity";
+import { MazeActivity } from "./MazeActivity";
 import { MultiSelectActivity } from "./MultiSelectActivity";
 import {
   MatchingActivity,
@@ -30,5 +31,7 @@ export function ActivityRenderer(props: ActivityProps) {
       return <PatternActivity {...props} question={question} />;
     case "memory":
       return <MemoryActivity {...props} question={question} />;
+    case "maze":
+      return <MazeActivity {...props} question={question} />;
   }
 }

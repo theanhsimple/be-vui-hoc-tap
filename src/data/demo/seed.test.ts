@@ -12,10 +12,10 @@ describe("supabase/seed.sql", () => {
   it("migrates the whole demo library (no silent shrink)", () => {
     expect(seedStats()).toEqual({
       modules: 7,
-      skills: 25,
-      lessons: 91,
-      questions: 430,
-      keys: 430,
+      skills: 29,
+      lessons: 100,
+      questions: 474,
+      keys: 474,
       rewards: 6,
     });
   });

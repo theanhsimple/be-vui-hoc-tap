@@ -326,6 +326,18 @@ export function gradeResponse(
         maxScore: answer.length,
       };
     }
+    case "maze": {
+      // A perfect maze has one path; the walked path must be exactly it.
+      const path = response.path;
+      const max = q.config.rows * q.config.cols;
+      if (!strings(path) || path.length < 2 || path.length > max)
+        return invalid;
+      if (path.some((c) => !/^\d{1,2}-\d{1,2}$/.test(c))) return invalid;
+      const answer = key.type === "maze" ? key.path : [];
+      const same =
+        answer.length === path.length && answer.every((c, i) => path[i] === c);
+      return { valid: answer.length > 0, score: same ? 1 : 0, maxScore: 1 };
+    }
     case "pattern": {
       const fills = response.fills;
       const palette = new Set(q.config.palette.map((p) => p.id));

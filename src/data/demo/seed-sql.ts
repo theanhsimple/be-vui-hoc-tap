@@ -34,7 +34,9 @@ export function publicConfig(q: LearningQuestion): Record<string, unknown> {
       return { options: q.options, confirm: q.config.confirm };
     case "image_choice":
     case "multi_select":
-      return { options: q.options };
+      return q.columns
+        ? { options: q.options, columns: q.columns }
+        : { options: q.options };
     default:
       return q.config;
   }

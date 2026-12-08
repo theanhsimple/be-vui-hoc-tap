@@ -20,12 +20,16 @@ const lessons = contentRepository
 const questions = lessons.flatMap((l) => l.questions);
 const key = (q: LearningQuestion) => DEMO_ANSWER_KEYS[q.id] as AnswerKey;
 
-const visualId = (v: Visual) =>
+const visualId = (v: Visual): string =>
   v.kind === "illustration"
     ? v.name
     : v.kind === "glyph"
       ? `glyph:${v.text}`
-      : `group:${v.name}:${v.count}`;
+      : v.kind === "group"
+        ? `group:${v.name}:${v.count}`
+        : v.kind === "board"
+          ? `board:${v.cells.join(",")}`
+          : `scale:${JSON.stringify(v.scales)}`;
 const optionsOf = (q: LearningQuestion): QuestionOption[] =>
   "options" in q
     ? q.options
@@ -48,7 +52,7 @@ const chosen = (q: LearningQuestion) => {
 };
 
 describe("demo content library — structure", () => {
-  it("has 7 worlds, ≥2 skills and ≥2 lessons each, ≥3 questions per lesson, 430 questions", () => {
+  it("has 7 worlds, ≥2 skills and ≥2 lessons each, ≥3 questions per lesson, 474 questions", () => {
     expect(catalog.worlds).toHaveLength(7);
     for (const w of catalog.worlds) {
       expect(w.skills.length, w.id).toBeGreaterThanOrEqual(2);
@@ -59,8 +63,8 @@ describe("demo content library — structure", () => {
     }
     for (const l of lessons)
       expect(l.questions.length, l.id).toBeGreaterThanOrEqual(3);
-    expect(questions).toHaveLength(430);
-    expect(lessons).toHaveLength(91);
+    expect(questions).toHaveLength(474);
+    expect(lessons).toHaveLength(100);
   });
 
   it("uses all six question types", () => {
@@ -652,6 +656,14 @@ describe("release 4 (Nâng cao) — semantic checks", () => {
           q.memorize!.visuals.map(visualId).includes(visualId(o.visual)),
       ],
       [
+        /^Chọn tất cả ô khác bảng trên\.$/,
+        (q, o) => {
+          const b = q.stimulus as Extract<Visual, { kind: "board" }>;
+          const i = multiOptions(q).indexOf(o);
+          return visualId(o.visual) !== b.cells[i];
+        },
+      ],
+      [
         /^Find all the animals!/,
         (_, o) => visualId(o.visual).startsWith("animal."),
       ],
@@ -915,8 +927,17 @@ describe("release 5 (Luyện theo phiếu) — semantic checks", () => {
     }
   });
 
-  it("worksheet skills sit just before each world's 'Nâng cao' skill", () => {
-    const ws = ["nk-ss", "nk-pt", "iq-ql", "ei-mt"];
+  it("worksheet and puzzle skills sit just before each world's 'Nâng cao' skill", () => {
+    const ws = [
+      "nk-ss",
+      "nk-pt",
+      "iq-ql",
+      "iq-cn",
+      "iq-mc",
+      "mg-dk",
+      "ei-mt",
+      "st-tt",
+    ];
     for (const w of catalog.worlds) {
       const ids = w.skills.map((s) => s.id);
       const mine = ids.filter((id) => ws.includes(id));
@@ -928,5 +949,216 @@ describe("release 5 (Luyện theo phiếu) — semantic checks", () => {
         .flatMap((w) => w.skills.map((s) => s.id))
         .filter((id) => ws.includes(id)),
     ).toEqual(ws);
+  });
+});
+
+describe("release 6 (cân, điểm khác, tranh truyện, mê cung) — semantic checks", () => {
+  const find = (re: RegExp) => questions.filter((q) => re.test(q.prompt));
+  const choiceKeyOf = (q: LearningQuestion) =>
+    byId(optionsOf(q), (key(q) as { optionId: string }).optionId);
+  const scalesOf = (q: LearningQuestion) =>
+    (q.stimulus as Extract<Visual, { kind: "scale" }>).scales;
+
+  /** Every weight assignment (1..6 per picture) the drawn scales allow. */
+  function worlds(q: LearningQuestion): Array<Record<string, number>> {
+    const sc = scalesOf(q);
+    const names = [
+      ...new Set([
+        ...sc.flatMap((s) => [...s.left, ...(s.right ?? [])]),
+        ...optionsOf(q).map((o) =>
+          o.visual.kind === "illustration" || o.visual.kind === "group"
+            ? o.visual.name
+            : "",
+        ),
+      ]),
+    ].filter(Boolean);
+    const out: Array<Record<string, number>> = [];
+    const w: Record<string, number> = {};
+    const sum = (pan: string[]) => pan.reduce((t, n) => t + w[n]!, 0);
+    const go = (i: number) => {
+      if (i === names.length) {
+        const ok = sc.every((s) => {
+          if (s.right === null) return true;
+          const d = sum(s.left) - sum(s.right);
+          return s.tilt === "level"
+            ? d === 0
+            : s.tilt === "left"
+              ? d > 0
+              : d < 0;
+        });
+        if (ok) out.push({ ...w });
+        return;
+      }
+      for (let v = 1; v <= 6; v++) {
+        w[names[i]!] = v;
+        go(i + 1);
+      }
+    };
+    go(0);
+    expect(out.length, `${q.id}: no weights fit the scales`).toBeGreaterThan(0);
+    return out;
+  }
+  const weightOf = (o: QuestionOption, w: Record<string, number>) =>
+    o.visual.kind === "group"
+      ? o.visual.count * w[o.visual.name]!
+      : o.visual.kind === "illustration"
+        ? w[o.visual.name]!
+        : NaN;
+
+  it("'bên nào nặng / nhẹ hơn' and 'nặng nhất' hold for every weight the scales allow", () => {
+    const side = find(/^Bên nào (nặng|nhẹ) hơn\?$/);
+    const most = find(/^Cái nào nặng nhất\?$/);
+    expect(side.length).toBeGreaterThanOrEqual(6);
+    expect(most.length).toBeGreaterThanOrEqual(2);
+    for (const q of [...side, ...most]) {
+      const heavy = !/nhẹ/.test(q.prompt);
+      const k = choiceKeyOf(q);
+      for (const w of worlds(q))
+        for (const o of optionsOf(q)) {
+          if (o === k) continue;
+          const d = weightOf(k, w) - weightOf(o, w);
+          expect(heavy ? d > 0 : d < 0, `${q.id} ${JSON.stringify(w)}`).toBe(
+            true,
+          );
+        }
+    }
+  });
+
+  it("'đĩa trống cần mấy' — only the key balances, whatever the weights", () => {
+    const qs = find(/^Đĩa trống cần mấy /);
+    expect(qs.length).toBeGreaterThanOrEqual(6);
+    for (const q of qs) {
+      const last = scalesOf(q).at(-1)!;
+      expect(last.right, q.id).toBeNull();
+      const k = choiceKeyOf(q);
+      for (const w of worlds(q)) {
+        const need = last.left.reduce((t, n) => t + w[n]!, 0);
+        for (const o of optionsOf(q))
+          expect(weightOf(o, w) === need, `${q.id} ${o.id}`).toBe(o === k);
+      }
+    }
+  });
+
+  it("spot the difference: the key is the one cell unlike the top board", () => {
+    const qs = find(/^Ô nào khác bảng trên\?$/);
+    expect(qs.length).toBeGreaterThanOrEqual(4);
+    for (const q of qs) {
+      const b = q.stimulus as Extract<Visual, { kind: "board" }>;
+      const os = optionsOf(q);
+      expect(os.length, q.id).toBe(b.cells.length);
+      expect(q.type === "image_choice" && q.columns, q.id).toBe(b.columns);
+      const diff = os.filter((o, i) => visualId(o.visual) !== b.cells[i]);
+      expect(diff, q.id).toEqual([choiceKeyOf(q)]);
+    }
+  });
+
+  it("picture stories follow the true order (pot → seed → sprout → flower …)", () => {
+    const STORIES = [
+      ["story.pot", "story.seed", "story.sprout", "story.flower"],
+      [
+        "story.bread",
+        "story.bread-jam",
+        "story.bread-filled",
+        "story.sandwich",
+      ],
+      ["story.egg", "story.egg-crack", "story.egg-hatch", "story.chick"],
+    ];
+    const storyOf = (q: LearningQuestion) => {
+      const names = optionsOf(q).map((o) => visualId(o.visual));
+      const s = STORIES.find((st) => names.every((n) => st.includes(n)));
+      expect(s, q.id).toBeDefined();
+      return s!;
+    };
+    const orders = find(/^Xếp tranh theo đúng thứ tự\.$/);
+    expect(orders.length).toBeGreaterThanOrEqual(3);
+    for (const q of orders) {
+      const items = optionsOf(q);
+      const k = key(q) as { order: string[] };
+      expect(
+        k.order.map((id) => visualId(byId(items, id).visual)),
+        q.id,
+      ).toEqual(storyOf(q));
+    }
+    const picks = find(
+      /^(Tranh nào xảy ra (đầu tiên|cuối cùng)\?|Sau “.+” là tranh nào\?)$/,
+    );
+    expect(picks.length).toBeGreaterThanOrEqual(4);
+    for (const q of picks) {
+      const st = storyOf(q);
+      const got = st.indexOf(visualId(choiceKeyOf(q).visual));
+      if (/đầu tiên/.test(q.prompt)) expect(got, q.id).toBe(0);
+      else if (/cuối cùng/.test(q.prompt)) expect(got, q.id).toBe(3);
+      else {
+        const caption = q.prompt.match(/“(.+)”/)![1]!;
+        const prev = questions
+          .flatMap(optionsOf)
+          .find(
+            (o) =>
+              o.label.toLowerCase() === caption &&
+              visualId(o.visual).startsWith("story."),
+          );
+        expect(prev, `${q.id}: caption “${caption}”`).toBeDefined();
+        expect(st.indexOf(visualId(prev!.visual)) + 1, q.id).toBe(got);
+      }
+    }
+  });
+
+  it("mazes are perfect (one way between any two cells) and the key walks it", () => {
+    const qs = questions.filter((q) => q.type === "maze");
+    expect(qs.length).toBeGreaterThanOrEqual(8);
+    const STEP = [
+      [-1, 0, 1, 4],
+      [0, 1, 2, 8],
+      [1, 0, 4, 1],
+      [0, -1, 8, 2],
+    ] as const;
+    for (const q of qs) {
+      if (q.type !== "maze") continue;
+      const { rows, cols, open, start, goal } = q.config;
+      expect(open.length, q.id).toBe(rows);
+      let edges = 0;
+      const nb = (r: number, c: number) =>
+        STEP.filter(([, , out]) => open[r]![c]! & out).map(
+          ([dr, dc]) => [r + dr, c + dc] as const,
+        );
+      for (let r = 0; r < rows; r++) {
+        expect(open[r]!.length, q.id).toBe(cols);
+        for (let c = 0; c < cols; c++)
+          for (const [dr, dc, out, back] of STEP) {
+            if (!(open[r]![c]! & out)) continue;
+            const nr = r + dr;
+            const nc = c + dc;
+            expect(nr >= 0 && nr < rows && nc >= 0 && nc < cols, q.id).toBe(
+              true,
+            );
+            expect(open[nr]![nc]! & back, `${q.id} ${r}-${c}`).toBe(back);
+            edges++;
+          }
+      }
+      expect(edges / 2, q.id).toBe(rows * cols - 1);
+      const seen = new Set(["0-0"]);
+      const todo: Array<readonly [number, number]> = [[0, 0]];
+      while (todo.length) {
+        const [r, c] = todo.pop()!;
+        for (const [nr, nc] of nb(r, c))
+          if (!seen.has(`${nr}-${nc}`)) {
+            seen.add(`${nr}-${nc}`);
+            todo.push([nr, nc]);
+          }
+      }
+      expect(seen.size, `${q.id}: connected`).toBe(rows * cols);
+      const path = (key(q) as { path: string[] }).path;
+      expect(path[0], q.id).toBe(`${start[0]}-${start[1]}`);
+      expect(path.at(-1), q.id).toBe(`${goal[0]}-${goal[1]}`);
+      expect(new Set(path).size, q.id).toBe(path.length);
+      for (let i = 1; i < path.length; i++) {
+        const [r, c] = path[i - 1]!.split("-").map(Number);
+        expect(
+          nb(r!, c!).some(([nr, nc]) => `${nr}-${nc}` === path[i]),
+          `${q.id} step ${i}`,
+        ).toBe(true);
+      }
+      expect(path.length, `${q.id}: not trivial`).toBeGreaterThan(rows);
+    }
   });
 });

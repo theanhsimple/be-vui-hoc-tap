@@ -114,6 +114,61 @@ function medal(
   );
 }
 
+// ── Story-step helpers (story.* art) ──
+const SHELL = {
+  fill: "var(--surface)",
+  stroke: "var(--surface-edge)",
+  strokeWidth: 3,
+} as const;
+const BROWN = { fill: "var(--content-brown)" } as const;
+
+/** Clay pot with soil; `children` grow out of it. */
+function pot(c: Paint["c"], children?: ReactNode) {
+  return (
+    <>
+      {children}
+      <path d="M36 70h48l-7 34H43z" fill={c("orange")} />
+      <rect x="30" y="62" width="60" height="12" rx="4" fill={c("orange")} />
+      <ellipse cx="60" cy="63" rx="26" ry="4" style={BROWN} />
+    </>
+  );
+}
+
+/** One slice of bread (front view) at x; `spread` paints its top. */
+function slice(x: number, c: Paint["c"], spread?: ReactNode) {
+  return (
+    <>
+      <path d={`M${x} 56q0-18 20-18q20 0 20 18v40H${x}z`} fill={c("orange")} />
+      <path
+        d={`M${x + 4} 58q0-14 16-14q16 0 16 14v34H${x + 4}z`}
+        style={{ fill: "var(--yellow-50)" }}
+      />
+      {spread}
+    </>
+  );
+}
+
+/** White egg; `extra` draws cracks or a chick. */
+function egg(extra?: ReactNode) {
+  return (
+    <>
+      <path
+        d="M60 18c-20 0-32 32-32 52 0 20 14 34 32 34s32-14 32-34c0-20-12-52-32-52z"
+        style={SHELL}
+      />
+      {extra}
+    </>
+  );
+}
+
+const chickHead = (cx: number, cy: number, c: Paint["c"]) => (
+  <>
+    <circle cx={cx} cy={cy} r="20" fill={c("yellow")} />
+    {eyes(cy - 3, 7, cx)}
+    <path d={`M${cx - 5} ${cy + 5}h10l-5 7z`} fill={c("orange")} />
+  </>
+);
+
 export const CONTENT_ART = {
   // ── Animals ──
   "animal.cat": () => (
@@ -547,6 +602,164 @@ export const CONTENT_ART = {
               strokeLinecap: "round",
             }}
           />
+        </>
+      )}
+    />
+  ),
+
+  // ── Story steps (xếp tranh theo thứ tự) ──
+  "story.pot": () => <Art draw={({ c }) => pot(c)} />,
+  "story.seed": () => (
+    <Art
+      draw={({ c }) =>
+        pot(
+          c,
+          <>
+            <ellipse cx="60" cy="40" rx="6" ry="9" style={BROWN} />
+            <path d="M60 52v6M56 54l4 4 4-4" style={line(2.5)} />
+          </>,
+        )
+      }
+    />
+  ),
+  "story.sprout": () => (
+    <Art
+      draw={({ c }) =>
+        pot(
+          c,
+          <>
+            <path d="M60 62V40" style={line(4)} />
+            <path d="M60 46q-18-2-20-14q16 0 20 14z" fill={c("green")} />
+            <path d="M60 42q16-4 20-16q-16 0-20 16z" fill={c("green")} />
+          </>,
+        )
+      }
+    />
+  ),
+  "story.flower": () => (
+    <Art
+      draw={({ c }) =>
+        pot(
+          c,
+          <>
+            <path d="M60 62V30" style={line(4)} />
+            <path d="M60 52q-18-2-20-14q16 0 20 14z" fill={c("green")} />
+            <path d="M60 48q16-4 20-16q-16 0-20 16z" fill={c("green")} />
+            {[0, 72, 144, 216, 288].map((a) => (
+              <circle
+                key={a}
+                cx={60 + 11 * Math.cos((a * Math.PI) / 180)}
+                cy={24 + 11 * Math.sin((a * Math.PI) / 180)}
+                r="8"
+                fill={c("red")}
+              />
+            ))}
+            <circle cx="60" cy="24" r="7" fill={c("yellow")} />
+          </>,
+        )
+      }
+    />
+  ),
+  "story.bread": () => (
+    <Art
+      draw={({ c }) => (
+        <>
+          {slice(14, c)}
+          {slice(66, c)}
+        </>
+      )}
+    />
+  ),
+  "story.bread-jam": () => (
+    <Art
+      draw={({ c }) => (
+        <>
+          {slice(14, c)}
+          {slice(
+            66,
+            c,
+            <path d="M72 60q0-10 14-10q14 0 14 10v26H72z" fill={c("red")} />,
+          )}
+        </>
+      )}
+    />
+  ),
+  "story.bread-filled": () => (
+    <Art
+      draw={({ c }) => (
+        <>
+          {slice(
+            14,
+            c,
+            <>
+              <rect x="20" y="54" width="28" height="22" fill={c("yellow")} />
+              <path
+                d="M18 76q6-6 10 0t10 0t10 0t6 0v10H18z"
+                fill={c("green")}
+              />
+            </>,
+          )}
+          {slice(
+            66,
+            c,
+            <path d="M72 60q0-10 14-10q14 0 14 10v26H72z" fill={c("red")} />,
+          )}
+        </>
+      )}
+    />
+  ),
+  "story.sandwich": () => (
+    <Art
+      draw={({ c }) => (
+        <>
+          <rect
+            x="18"
+            y="82"
+            width="84"
+            height="16"
+            rx="6"
+            fill={c("orange")}
+          />
+          <path
+            d="M16 82q8-8 14 0t14 0t14 0t14 0t14 0t16 0v4H16z"
+            fill={c("green")}
+          />
+          <rect x="20" y="68" width="80" height="10" fill={c("yellow")} />
+          <rect x="22" y="60" width="76" height="8" rx="3" fill={c("red")} />
+          <path d="M16 60q0-26 44-26t44 26z" fill={c("orange")} />
+        </>
+      )}
+    />
+  ),
+  "story.egg": () => <Art draw={() => egg()} />,
+  "story.egg-crack": () => (
+    <Art
+      draw={() =>
+        egg(<path d="M36 58l8 8 8-10 8 10 8-10 8 8 8-6" style={line(3)} />)
+      }
+    />
+  ),
+  "story.egg-hatch": () => (
+    <Art
+      draw={({ c }) => (
+        <>
+          {chickHead(60, 46, c)}
+          <path
+            d="M28 66l8 8 8-10 8 10 8-10 8 10 8-10 8 8 8-6c0 22-14 34-32 34S28 88 28 66z"
+            style={SHELL}
+          />
+        </>
+      )}
+    />
+  ),
+  "story.chick": () => (
+    <Art
+      draw={({ c }) => (
+        <>
+          <ellipse cx="62" cy="76" rx="30" ry="24" fill={c("yellow")} />
+          <path d="M44 74q-14-4-12 10q8 2 12-10z" fill={c("yellow")} />
+          {chickHead(66, 42, c)}
+          <path d="M54 98v8M70 98v8" style={line(3)} />
         </>
       )}
     />

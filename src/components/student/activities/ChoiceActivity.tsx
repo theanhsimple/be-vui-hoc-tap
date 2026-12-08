@@ -39,6 +39,9 @@ export function ChoiceActivity({
     onSubmit({ type: question.type, optionId });
   };
 
+  const columns =
+    question.type === "image_choice" ? question.columns : undefined;
+
   const stateOf = (id: string): AnswerState => {
     if (status === "correct") return id === submitted ? "correct" : "dimmed";
     if (status === "reveal")
@@ -58,12 +61,22 @@ export function ChoiceActivity({
       <div
         role="group"
         aria-label="Các lựa chọn"
-        className="flex flex-wrap items-center justify-center gap-3 tablet:gap-6"
+        className={
+          columns
+            ? "grid gap-3 tablet:gap-5"
+            : "flex flex-wrap items-center justify-center gap-3 tablet:gap-6"
+        }
+        style={
+          columns
+            ? { gridTemplateColumns: `repeat(${columns}, minmax(0, auto))` }
+            : undefined
+        }
       >
         {question.options.map((o) => (
           <AnswerOption
             key={o.id}
             label={o.label}
+            size={columns ? "md" : undefined}
             state={stateOf(o.id)}
             feedbackKey={attempt}
             disabled={

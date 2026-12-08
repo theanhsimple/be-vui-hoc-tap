@@ -63,12 +63,12 @@ export function FeedbackPanel({
         state={mascot}
         className="size-14 shrink-0 tablet:size-16"
       />
-      <p className="flex min-w-0 flex-1 items-center gap-2 text-h3 text-ink">
+      <p className="flex min-w-[11rem] flex-1 items-center gap-2 text-h3 text-ink">
         <Icon aria-hidden className={cn("size-6 shrink-0", ICON_TONE[kind])} />
         {message}
       </p>
       {action && (
-        <div className="flex shrink-0 items-center gap-3">{action}</div>
+        <div className="ml-auto flex shrink-0 items-center gap-3">{action}</div>
       )}
     </motion.div>
   );

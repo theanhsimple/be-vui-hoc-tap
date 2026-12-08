@@ -175,6 +175,19 @@ ngay trước kỹ năng Nâng cao của thế giới đó; số liệu và hìn
 | Lâu Đài IQ | Quy luật theo phiếu | Hình gì tiếp theo? · Tô màu theo mẫu · Quy luật số | 5 |
 | Đảo Tiếng Anh | Maths in English | Bigger or smaller? · Before, after, between · Even, plus, take away | 1, 2, 3, 3b, 4, 5 (tiếng Anh) |
 
-Còn lại, cần tranh vẽ mới hoặc loại câu hỏi mới: cái cân (mục 7), xếp tranh
-truyện 4 bước (mục 6; hình hiện có chưa đủ để kể chuyện), tìm điểm khác (mục 8),
-mê cung (mục 9).
+## Đã đưa vào app (đợt 6, D-063)
+
+Bốn dạng còn lại, có tranh vẽ mới và loại câu hỏi mới “mê cung”
+(`src/data/demo/puzzles.ts`, `src/data/demo/maze.ts`).
+
+| Thế giới | Kỹ năng | Bài | Từ mục |
+|---|---|---|---|
+| Lâu Đài IQ | Cái cân thần kỳ | Bên nào nặng hơn? · Đĩa trống cần mấy? · Cân bắc cầu | 7 |
+| Lâu Đài IQ | Mê cung | Mê cung nhỏ (3×3, 4×4) · Mê cung lớn (5×5, 6×6) | 9 |
+| Vườn Trí Nhớ | Tìm điểm khác nhau | Một điểm khác · Nhiều điểm khác | 8 |
+| Thị Trấn Đến Trường | Kể chuyện theo tranh | Cây hoa và bánh mì · Gà con ra đời | 6 |
+
+Khác với phiếu giấy: tìm điểm khác dùng hai bảng tranh ô vuông (không phải
+một bức tranh vẽ lại); mê cung đi bằng cách chạm từng ô, không vẽ nét tự do;
+truyện tranh dùng ba câu chuyện tự vẽ (trồng hoa, làm bánh mì kẹp, gà nở),
+chưa có thả diều.

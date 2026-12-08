@@ -14,7 +14,7 @@ const ART = { ...PLACEHOLDER_ART, ...CONTENT_ART };
  *   {category}.{kebab-name}          → registry key
  *   public/illustrations/{category}/{kebab-name}@2x.webp → file path
  * Categories: world, object, shape, reward, avatar, mascot, state,
- * animal, food, color, routine, badge.
+ * animal, food, color, routine, badge, story.
  */
 
 export type IllustrationName = keyof typeof ART;

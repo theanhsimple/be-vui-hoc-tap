@@ -15,7 +15,8 @@ export type QuestionType =
   | "ordering"
   | "pattern"
   | "memory"
-  | "multi_select";
+  | "multi_select"
+  | "maze";
 export type Difficulty = "L1" | "L2" | "L3" | "L4";
 
 /** What to draw. Replaces the brief's `imageUrl`: art is referenced by registry name. */
@@ -24,7 +25,19 @@ export type Visual =
   /** A letter or number tile (text, not emoji). */
   | { kind: "glyph"; text: string; tone?: BrandTone }
   /** `count` copies of an illustration, for counting questions. */
-  | { kind: "group"; name: IllustrationName; count: number };
+  | { kind: "group"; name: IllustrationName; count: number }
+  /** One to three balance scales (toán tư duy “cái cân”). */
+  | { kind: "scale"; scales: ScaleSpec[] }
+  /** A grid of pictures (the top board of “tìm điểm khác”). */
+  | { kind: "board"; cells: IllustrationName[]; columns: number };
+
+export interface ScaleSpec {
+  left: IllustrationName[];
+  /** `null` = the empty pan the child has to fill (shown as “?”). */
+  right: IllustrationName[] | null;
+  /** Which side is lower (heavier), or level when both weigh the same. */
+  tilt: "left" | "right" | "level";
+}
 
 export interface QuestionOption {
   /** Opaque id — never encodes correctness. */
@@ -62,9 +75,18 @@ export type LearningQuestion =
       options: QuestionOption[];
       config: { confirm: boolean };
     })
-  | (QuestionBase & { type: "image_choice"; options: QuestionOption[] })
+  | (QuestionBase & {
+      type: "image_choice";
+      options: QuestionOption[];
+      /** Fixed grid (e.g. to mirror a "tìm điểm khác" board); default: flow. */
+      columns?: 2 | 3;
+    })
   /** "Chọn tất cả …": every right option and nothing else (Release 4). */
-  | (QuestionBase & { type: "multi_select"; options: QuestionOption[] })
+  | (QuestionBase & {
+      type: "multi_select";
+      options: QuestionOption[];
+      columns?: 2 | 3;
+    })
   | (QuestionBase & {
       type: "matching";
       config: { left: QuestionOption[]; right: QuestionOption[] };
@@ -85,7 +107,21 @@ export type LearningQuestion =
         columns: 2 | 3 | 4;
         peekAfterMismatches?: number;
       };
-    });
+    })
+  /** Mê cung: walk from the start picture to the goal (Release 6). */
+  | (QuestionBase & { type: "maze"; config: MazeConfig });
+
+/** A grid maze. Cells are named "row-col" (0-based). */
+export type MazeConfig = {
+  rows: number;
+  cols: number;
+  /** Open sides of each cell, row by row: 1 = up, 2 = right, 4 = down, 8 = left. */
+  open: number[][];
+  start: [number, number];
+  goal: [number, number];
+  startItem: IllustrationName;
+  goalItem: IllustrationName;
+};
 
 /** What the child answered. Sent to the grader. */
 export type QuestionResponse =
@@ -95,7 +131,9 @@ export type QuestionResponse =
   | { type: "ordering"; order: string[] }
   | { type: "pattern"; fills: string[] }
   /** The finished board: matched card-id pairs (validated by the server). */
-  | { type: "memory"; moves: number; pairs: Array<[string, string]> };
+  | { type: "memory"; moves: number; pairs: Array<[string, string]> }
+  /** The walked path, start to goal, as "row-col" cell names. */
+  | { type: "maze"; path: string[] };
 
 /** The correct answer, returned only once a question is finished (last try or correct). */
 export type Reveal =

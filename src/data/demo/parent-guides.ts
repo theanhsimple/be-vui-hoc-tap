@@ -37,6 +37,30 @@ export const SKILL_GUIDES: Record<string, SkillGuide> = {
     homeActivity:
       "Hỏi bé bằng tiếng Anh khi chia đồ ăn: “Which is bigger?”, “Two plus one?”.",
   },
+  "iq-cn": {
+    summary:
+      "Toán tư duy với cái cân: bên nặng hơn bị kéo xuống, cân thăng bằng thì hai bên nặng bằng nhau, đổi vật này lấy vật kia.",
+    homeActivity:
+      "Cầm hai món đồ ở hai tay, để bé đoán và thử xem tay nào nặng hơn.",
+  },
+  "iq-mc": {
+    summary:
+      "Mê cung: nhìn trước lối đi, tránh ngõ cụt và quay lại khi đi nhầm.",
+    homeActivity:
+      "Vẽ một mê cung đơn giản trên giấy và để bé dùng ngón tay dẫn đường.",
+  },
+  "mg-dk": {
+    summary:
+      "Tìm điểm khác nhau: so từng ô của hai bảng tranh để tìm chỗ bị thay đổi.",
+    homeActivity:
+      "Bày vài món đồ, bé nhắm mắt, đổi chỗ hoặc thay một món rồi hỏi bé cái gì khác đi.",
+  },
+  "st-tt": {
+    summary:
+      "Kể chuyện theo tranh: xếp bốn bức tranh theo thứ tự việc xảy ra trước, sau.",
+    homeActivity:
+      "Khi nấu ăn hay tưới cây, hỏi bé: việc gì làm trước, việc gì làm sau?",
+  },
   "af-adv": {
     summary: "Thứ tự bảng chữ cái, chữ có dấu và âm đầu khó hơn (c / ch).",
     homeActivity:

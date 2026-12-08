@@ -108,6 +108,8 @@ export function toQuestion(row: QuestionRow): LearningQuestion {
     feedback: (row.feedback ?? undefined) as LearningQuestion["feedback"],
     maxAttempts: row.max_attempts,
   };
+  const columnsOf = (c: Record<string, unknown>) =>
+    c.columns === 2 || c.columns === 3 ? { columns: c.columns as 2 | 3 } : {};
   const need = (key: string) => {
     if (!Array.isArray(config[key]))
       throw new Error(`question ${row.slug}: config.${key} missing`);
@@ -126,12 +128,14 @@ export function toQuestion(row: QuestionRow): LearningQuestion {
         ...base,
         type: "image_choice",
         options: need("options") as QuestionOption[],
+        ...columnsOf(config),
       };
     case "multi_select":
       return {
         ...base,
         type: "multi_select",
         options: need("options") as QuestionOption[],
+        ...columnsOf(config),
       };
     case "matching":
       need("left");
@@ -147,6 +151,9 @@ export function toQuestion(row: QuestionRow): LearningQuestion {
     case "memory":
       need("cards");
       return { ...base, type: "memory", config: config as never };
+    case "maze":
+      need("open");
+      return { ...base, type: "maze", config: config as never };
   }
 }
 

@@ -149,6 +149,8 @@ export function correctResponse(q: LearningQuestion): Record<string, unknown> {
         groups.set(c.pairKey, [...(groups.get(c.pairKey) ?? []), c.id]);
       return { type: "memory", pairs: [...groups.values()], moves: 6 };
     }
+    case "maze":
+      return { type: "maze", path: key.path };
   }
 }
 
@@ -203,6 +205,11 @@ export function wrongResponse(q: LearningQuestion): Record<string, unknown> {
         pairs.push([a, b]);
       }
       return { type: "memory", pairs, moves: 9 };
+    }
+    case "maze": {
+      // Start, then one step back where it began: valid cells, wrong path.
+      const path = key.type === "maze" ? key.path : [];
+      return { type: "maze", path: [path[0]!, path[1]!, path[0]!] };
     }
   }
 }
