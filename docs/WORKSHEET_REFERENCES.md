@@ -1,12 +1,13 @@
 # Tham khảo: các dạng bài từ phiếu bài tập
 
-Ngày 2026-12-08 bố mẹ gửi 32 phiếu bài tập in làm mẫu cho các dạng bài tiếp theo
-(đợt 1: phiếu 1–16, đợt 2: phiếu 17–32).
+Ngày 2026-12-08 bố mẹ gửi 36 phiếu bài tập in làm mẫu cho các dạng bài tiếp theo
+(đợt 1: phiếu 1–16, đợt 2: phiếu 17–32, đợt 3: phiếu 33–36; bộ tham khảo đã đủ).
 File này ghi lại **dạng bài, phạm vi số và cách chuyển sang app**. Ảnh gốc
 không được đưa vào kho: kho công khai, còn ảnh là tài liệu của người khác
 (Cô Bích, twistynoodle.com, FunMazeLand.com, thuvienchoimahoc.com ghi
 “KHÔNG được bán”, myhomeschoolmath.com, funmom.tistory.com và grade1to6.com ghi
-“All rights reserved”, dreamstime). Nội dung trong app phải tự viết theo dạng
+“All rights reserved”, worksheetfun.com, eduaakar.blogspot.com, liveworksheets.com,
+mojoomi.com, dreamstime). Nội dung trong app phải tự viết theo dạng
 bài, không chép số liệu hay hình vẽ của phiếu.
 
 Cột **Trong app** cho biết dạng câu hỏi hiện có (`types.ts`) đã làm được chưa.
@@ -43,10 +44,24 @@ có thể đổi thành “Cá sấu há miệng về phía số lớn hơn” n
 | # | Phiếu | Dạng bài | Phạm vi | Trong app |
 |---|---|---|---|---|
 | 32 | Odd and Even (Grade 1) | Mỗi ô 2 số, khoanh số **chẵn** | 1–9 | Chưa có khái niệm chẵn/lẻ. `single_choice` 2 thẻ số, hoặc `multi_select` “Chọn tất cả số chẵn” trong 6 số. |
+| 33 | Circle the number that is even | Như #32 | 1–25 | Như trên, bản khó hơn với số hai chữ số (chỉ cần nhìn chữ số cuối). |
 
 Phiếu ghi “Grade 1”, khó hơn các mục khác. Nên dạy bằng hình trước: “xếp đôi
 các quả táo, có thừa quả nào không?” (`choose` với nhóm hình), sau đó mới
 dùng số.
+
+## 3b. Số liền trước, liền sau, ở giữa
+
+| # | Phiếu | Dạng bài | Phạm vi | Trong app |
+|---|---|---|---|---|
+| 34 | After, Before & Between | Ba cột: số liền sau, số liền trước, số ở giữa | 11–20 | Một phần: `between` trong `advanced.ts` hỏi “Số nào lớn hơn a và bé hơn b?” (2 câu, số đến 8). Chưa có câu liền trước / liền sau. |
+| 35 | Write the missing number (Before / After / Between) | Như #34 | 0–10, có số 0 | Như trên. Phạm vi nhỏ, hợp bài mở đầu. |
+| 36 | Write the missing number in each column | Như #34 | 3–31, có qua chục (29 _ 31, _ 30, 9 _) | Như trên. Câu qua chục (19 → 20, 29 → 30) là khó nhất, để L3–L4. |
+
+Làm bằng `single_choice` với 3 thẻ số, câu hỏi hiện trên thẻ dạng `12, ?` /
+`?, 13` / `16, ?, 18` (giống cách `bond` hiện “6 = 4 + ?”). Phương án sai nên là
+số lệch 1 về phía kia (hỏi liền sau 12 thì có 11) và số lệch 2. Nên trộn ba kiểu
+trong cùng bài, vì bé hay nhầm “trước” với “sau”.
 
 ## 4. Cộng, trừ
 
@@ -142,7 +157,8 @@ hai ý hay giữ lại: nhân vật ở lối vào, đích là “nhà” của 
    - cộng/trừ trong 10, cộng trừ hai bước trong 20 (mục 4)
    - quy luật dài hơn: AAB, ABB, AABB, ABBA, ABCC (mục 5)
    - xếp thứ tự trồng cây, làm bánh bằng hình có sẵn (mục 6)
-2. **Số chẵn, số lẻ** bằng hình trước, số sau (mục 3).
+2. **Số liền trước, liền sau, ở giữa** đến 20, rồi qua chục đến 31 (mục 3b);
+   **số chẵn, số lẻ** bằng hình trước, số sau (mục 3).
 3. **Cái cân**: một loại hình mới, dùng lại dạng câu hỏi cũ (mục 7).
 4. **Tranh truyện 4 bước** có nhân vật: cần vẽ tranh (mục 6).
 5. **Tìm điểm khác** (bản lưới hình trước), rồi **mê cung**: cần loại câu hỏi mới (mục 8, 9).
