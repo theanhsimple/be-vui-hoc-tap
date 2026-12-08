@@ -1,28 +1,54 @@
 # Tham khảo: các dạng bài từ phiếu bài tập
 
-Bố mẹ gửi 16 phiếu bài tập in (ngày 2026-12-08) làm mẫu cho các dạng bài tiếp theo.
+Ngày 2026-12-08 bố mẹ gửi 32 phiếu bài tập in làm mẫu cho các dạng bài tiếp theo
+(đợt 1: phiếu 1–16, đợt 2: phiếu 17–32).
 File này ghi lại **dạng bài, phạm vi số và cách chuyển sang app**. Ảnh gốc
 không được đưa vào kho: kho công khai, còn ảnh là tài liệu của người khác
 (Cô Bích, twistynoodle.com, FunMazeLand.com, thuvienchoimahoc.com ghi
-“KHÔNG được bán”, dreamstime). Nội dung trong app phải tự viết theo dạng bài,
-không chép số liệu hay hình vẽ của phiếu.
+“KHÔNG được bán”, myhomeschoolmath.com, funmom.tistory.com và grade1to6.com ghi
+“All rights reserved”, dreamstime). Nội dung trong app phải tự viết theo dạng
+bài, không chép số liệu hay hình vẽ của phiếu.
 
 Cột **Trong app** cho biết dạng câu hỏi hiện có (`types.ts`) đã làm được chưa.
 
-## 1. So sánh số
+## 1. So sánh số: chọn số
 
 | # | Phiếu | Dạng bài | Phạm vi | Trong app |
 |---|---|---|---|---|
-| 1 | Colour the biggest number | Một hàng 4 số, tô số **lớn nhất** | 1–10, 11–19, 20–41 | `single_choice` với 4 thẻ số. Chưa có: `compare` trong `advanced.ts` là chọn dấu >, <, = cho 2 số đến 10, không phải chọn số lớn nhất. |
+| 1 | Colour the biggest number | Một hàng 4 số, tô số **lớn nhất** | 1–10, 11–19, 20–41 | `single_choice` với 4 thẻ số. Chưa có bài này. |
 | 2 | Circle the smaller number | Một hàng 3 số, khoanh số **bé nhất** | 11–21 | `single_choice`. Cần số đến 20. |
-| 3 | Color the carrot with the larger number | Cặp 2 số, tô số **lớn hơn** | 1–10 | `single_choice` 2 thẻ số. Gần với `compare` (chọn dấu) nhưng hỏi thẳng “số nào lớn hơn”, dễ hơn cho bé mới học. |
+| 3 | Color the carrot with the larger number | Cặp 2 số, tô số **lớn hơn** | 1–10 | `single_choice` 2 thẻ số. Hỏi thẳng “số nào lớn hơn”, dễ hơn chọn dấu, hợp làm bước trước mục 2. |
 | 4 | Color the light with the smaller number | Cặp 2 số, tô số **bé hơn** | 1–10 | Như trên, hỏi chiều “bé hơn”. |
 
 Gợi ý nâng độ khó: đổi chiều câu hỏi xen kẽ (lớn nhất / bé nhất) trong cùng bài;
 các số gần nhau (17, 18, 19) khó hơn số xa nhau (11, 19); số hai chữ số có cùng
 hàng chục (23, 25, 24, 21) bắt bé nhìn hàng đơn vị.
 
-## 2. Cộng, trừ
+## 2. So sánh số: điền dấu >, <, =
+
+| # | Phiếu | Dạng bài | Phạm vi | Trong app |
+|---|---|---|---|---|
+| 28 | Cá sấu > < = (twistynoodle) | `a ○ b`, cá sấu há miệng về phía số lớn | 0–9, có số 0 | Đã có: `compare` trong `advanced.ts` (chọn dấu cho `a ? b`), hiện chỉ có 5 câu, số 3–9. |
+| 29 | Xe tải | `a ○ b` trong thùng xe | 1–5 | Như trên. Phạm vi nhỏ, hợp làm bài mở đầu dễ (L2). |
+| 30 | Greater than, less than or equal to | `a ○ b` | 1–10 | Như trên. |
+| 31 | Membandingkan bilangan (cá sấu) | `a ○ b` | 2–19 | Như trên, cần thêm câu với số 11–19. |
+
+Việc cần làm: thêm một bài luyện dấu riêng (hiện `compare` chỉ nằm rải rác trong
+bài Nâng cao), có số 0, có cặp bằng nhau, rồi lên số đến 20. Hình cá sấu há
+miệng là cách nhớ quen thuộc; gợi ý hiện tại (“Miệng dấu > mở về phía số lớn”)
+có thể đổi thành “Cá sấu há miệng về phía số lớn hơn” nếu có hình cá sấu.
+
+## 3. Số chẵn, số lẻ
+
+| # | Phiếu | Dạng bài | Phạm vi | Trong app |
+|---|---|---|---|---|
+| 32 | Odd and Even (Grade 1) | Mỗi ô 2 số, khoanh số **chẵn** | 1–9 | Chưa có khái niệm chẵn/lẻ. `single_choice` 2 thẻ số, hoặc `multi_select` “Chọn tất cả số chẵn” trong 6 số. |
+
+Phiếu ghi “Grade 1”, khó hơn các mục khác. Nên dạy bằng hình trước: “xếp đôi
+các quả táo, có thừa quả nào không?” (`choose` với nhóm hình), sau đó mới
+dùng số.
+
+## 4. Cộng, trừ
 
 | # | Phiếu | Dạng bài | Phạm vi | Trong app |
 |---|---|---|---|---|
@@ -39,7 +65,37 @@ Lưu ý khi tự sinh đề:
   ngược phép (cộng thay vì trừ), chỉ làm bước đầu.
 - `+ 0`, `− 0`, `a − a` là câu riêng để bé hiểu số 0, không phải câu dễ ngẫu nhiên.
 
-## 3. Toán tư duy: cân
+## 5. Quy luật hình
+
+| # | Phiếu | Dạng bài | Trong app |
+|---|---|---|---|
+| 24 | Tìm quy luật và hoàn thành mẫu | 8 ô: vài ô đầu tô màu, các ô sau chỉ có viền hình; bé tô màu tiếp. Quy luật AB, ABBA, ABC, ABCA. | `pattern` (hàm `pattern` trong `expansion.ts`). Điểm mới: **hình đã cho sẵn, bé chỉ chọn màu**, và phải điền 4–5 ô liền. |
+| 26 | What comes next? | 6 hình, điền 2 hình tiếp. AB, ABC, AAABC, ABCC, AABBA. | `pattern` với 2 ô trống: đã làm được. Nên thêm các quy luật dài AAB, ABB, AABB, ABCC. |
+| 27 | Complete the Pattern | 4 hình, điền 2 hình. AB, AABB, ABBA, AABA, ABCA. | Như trên. Chỉ 4 hình mẫu cho quy luật 4 phần tử là khó (bé chưa thấy hết một vòng); để ở mức L3–L4. |
+
+`pattern` lặp lại `unit` nên làm được mọi quy luật trên, chỉ cần soạn thêm câu.
+Mức khó tăng dần: AB → ABC → AAB/ABB → AABB/ABBA → ít hình mẫu hơn, nhiều ô trống hơn.
+
+## 6. Xếp tranh theo thứ tự câu chuyện
+
+| # | Phiếu | Câu chuyện 4 tranh |
+|---|---|---|
+| 20 | Thả diều | Chơi thả diều → diều mắc cây, bạn trèo lên → bạn ngã, đau → nằm giường, tay bó bột |
+| 21 | Giặt đồ | Cho đồ vào máy giặt → phơi → là (ủi) → gấp đồ |
+| 22 | Dọn đồ chơi | Đồ chơi bừa trên thảm → cất gấu bông vào thùng → cất tiếp → thảm sạch, thùng đầy |
+| 23 | Làm bánh mì kẹp | Hai lát bánh → phết bơ, mứt → thêm phô mai, rau → úp lại thành bánh |
+| 25 | Trồng hoa | Chậu, đất, hạt → gieo hạt → tưới nước → hoa nở |
+
+Trong app: dạng `ordering` đã có, và bài Nâng cao “Nề nếp bốn bước” (st-adv) đã
+xếp việc buổi sáng / buổi tối theo thứ tự. Thiếu: **tranh vẽ từng bước**. Hiện
+mỗi bước chỉ là một hình nhỏ, nên các câu chuyện có nhiều trạng thái của cùng một
+vật (hạt → mầm → hoa; bánh → bánh kẹp) làm được bằng hình có sẵn, còn chuyện có
+người và cảm xúc (thả diều, ngã) cần tranh vẽ riêng.
+
+Truyện thả diều còn dạy an toàn (không trèo cây); khi làm nên thêm câu hỏi
+“Bạn nên làm gì khi diều mắc cây?” với đáp án “Nhờ người lớn”.
+
+## 7. Toán tư duy: cân
 
 | # | Phiếu | Dạng bài | Trong app |
 |---|---|---|---|
@@ -51,7 +107,7 @@ Lưu ý khi tự sinh đề:
 làm: thêm một loại hình `scale` (đĩa trái, đĩa phải, trạng thái nghiêng) vào
 `VisualView`, rồi dùng lại `single_choice` / `matching`, không cần loại câu hỏi mới.
 
-## 4. Tìm điểm khác nhau
+## 8. Tìm điểm khác nhau
 
 | # | Phiếu | Dạng bài |
 |---|---|---|
@@ -64,21 +120,31 @@ vào vùng trên tranh, kèm tranh vẽ riêng có toạ độ các điểm khá
 được ngay bằng `multi_select`: hai lưới 3×3 hình (emoji/hình có sẵn), hỏi
 “Chọn những ô khác với bảng trên”. Bắt đầu với 2–3 điểm khác, sau đó tăng dần.
 
-## 5. Mê cung
+## 9. Mê cung
 
-| # | Phiếu | Dạng bài |
-|---|---|---|
-| 16 | Mê cung gà mẹ – gà con | Vẽ đường từ gà mẹ đến gà con |
+| # | Phiếu | Dạng bài | Cỡ |
+|---|---|---|---|
+| 16 | Gà mẹ tìm gà con | Từ góc trên trái đến góc dưới phải | khoảng 16×20 ô |
+| 17 | Cua về bãi biển | Lối vào trên, lối ra dưới | khoảng 30×30 ô |
+| 18 | Sâu về nhà nấm | Từ góc trên trái đến góc dưới phải | khoảng 25×30 ô |
+| 19 | Mặt trời gặp mặt trăng | Khung hình bậc thang, nhiều ngõ cụt ngắn | khoảng 30×35 ô |
 
 **Chưa làm được**: cần loại câu hỏi mới (lưới ô, bé chạm/kéo từng bước) và một
-bộ sinh mê cung có đúng một lời giải. Phiếu mẫu là mê cung khoảng 16×20 ô, quá
-lớn cho màn hình bé; bản đầu nên 5×5 đến 7×7 ô.
+bộ sinh mê cung có đúng một lời giải. Cả bốn phiếu đều quá lớn cho màn hình và
+ngón tay của bé; bản đầu nên 5×5, tăng dần đến khoảng 9×9. Phiếu mẫu cho thấy
+hai ý hay giữ lại: nhân vật ở lối vào, đích là “nhà” của nhân vật.
 
 ## Thứ tự đề xuất
 
-1. **Dùng ngay dạng sẵn có**: so sánh 3–4 số đến 20, cộng/trừ trong 10, trừ và
-   cộng trừ hai bước trong 20. Chỉ cần thêm bài, không cần code giao diện mới.
-2. **Cái cân**: một loại hình mới, dùng lại dạng câu hỏi cũ.
-3. **Tìm điểm khác** (bản lưới hình trước), rồi **mê cung**: cần loại câu hỏi mới.
+1. **Dùng ngay dạng sẵn có, chỉ thêm bài**:
+   - chọn số lớn nhất / bé nhất (mục 1)
+   - bài luyện dấu >, <, = riêng, số 0–20 (mục 2)
+   - cộng/trừ trong 10, cộng trừ hai bước trong 20 (mục 4)
+   - quy luật dài hơn: AAB, ABB, AABB, ABBA, ABCC (mục 5)
+   - xếp thứ tự trồng cây, làm bánh bằng hình có sẵn (mục 6)
+2. **Số chẵn, số lẻ** bằng hình trước, số sau (mục 3).
+3. **Cái cân**: một loại hình mới, dùng lại dạng câu hỏi cũ (mục 7).
+4. **Tranh truyện 4 bước** có nhân vật: cần vẽ tranh (mục 6).
+5. **Tìm điểm khác** (bản lưới hình trước), rồi **mê cung**: cần loại câu hỏi mới (mục 8, 9).
 
 Chưa mục nào ở trên được làm trong app; đây là tài liệu tham khảo cho các đợt sau.
