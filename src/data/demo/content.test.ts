@@ -48,7 +48,7 @@ const chosen = (q: LearningQuestion) => {
 };
 
 describe("demo content library — structure", () => {
-  it("has 7 worlds, ≥2 skills and ≥2 lessons each, ≥3 questions per lesson, 346 questions", () => {
+  it("has 7 worlds, ≥2 skills and ≥2 lessons each, ≥3 questions per lesson, 430 questions", () => {
     expect(catalog.worlds).toHaveLength(7);
     for (const w of catalog.worlds) {
       expect(w.skills.length, w.id).toBeGreaterThanOrEqual(2);
@@ -59,8 +59,8 @@ describe("demo content library — structure", () => {
     }
     for (const l of lessons)
       expect(l.questions.length, l.id).toBeGreaterThanOrEqual(3);
-    expect(questions).toHaveLength(346);
-    expect(lessons).toHaveLength(77);
+    expect(questions).toHaveLength(430);
+    expect(lessons).toHaveLength(91);
   });
 
   it("uses all six question types", () => {
@@ -623,6 +623,8 @@ describe("release 4 (Nâng cao) — semantic checks", () => {
         /^Chọn tất cả nhóm có (\d+) /,
         (q, o) => numberOf(o) === Number(q.prompt.match(/\d+/)![0]),
       ],
+      [/^Chọn tất cả số chẵn\.$/, (_, o) => numberOf(o) % 2 === 0],
+      [/^Chọn tất cả số lẻ\.$/, (_, o) => numberOf(o) % 2 === 1],
       [
         /^Chọn tất cả con vật\.$/,
         (_, o) => visualId(o.visual).startsWith("animal."),
@@ -809,5 +811,122 @@ describe("release 4 (Nâng cao) — semantic checks", () => {
         ).toBe(full.questions.length);
       }
     }
+  });
+});
+
+describe("release 5 (Luyện theo phiếu) — semantic checks", () => {
+  const find = (re: RegExp) => questions.filter((q) => re.test(q.prompt));
+  const glyphText = (q: LearningQuestion) =>
+    q.stimulus?.kind === "glyph" ? q.stimulus.text : "";
+  const value = (q: LearningQuestion) => numberOf(chosen(q)!);
+  const EN = "zero one two three four five six seven eight nine ten".split(" ");
+  const onlyOne = (q: LearningQuestion, fits: (n: number) => boolean) =>
+    expect(
+      optionsOf(q)
+        .filter((o) => fits(numberOf(o)))
+        .map((o) => o.id),
+      q.id,
+    ).toEqual([(key(q) as { optionId: string }).optionId]);
+
+  it("'lớn/bé hơn' (also in English) picks the larger/smaller of two", () => {
+    const qs = find(/Số nào (lớn|bé) hơn\?$/);
+    expect(qs.length).toBeGreaterThanOrEqual(8);
+    for (const q of qs) {
+      const ns = optionsOf(q).map(numberOf);
+      expect(ns, q.id).toHaveLength(2);
+      const big = /lớn hơn/.test(q.prompt);
+      if (/^Which/.test(q.prompt))
+        expect(q.prompt, q.id).toMatch(big ? /bigger/ : /smaller/);
+      expect(value(q), q.id).toBe(big ? Math.max(...ns) : Math.min(...ns));
+    }
+  });
+
+  it("English 'biggest/smallest' agrees with the Vietnamese half", () => {
+    for (const q of find(/^Which is the (biggest|smallest)\?/)) {
+      const ns = optionsOf(q).map(numberOf);
+      const big = q.prompt.includes("biggest");
+      expect(q.prompt, q.id).toContain(big ? "lớn nhất" : "bé nhất");
+      expect(value(q), q.id).toBe(big ? Math.max(...ns) : Math.min(...ns));
+    }
+  });
+
+  it("'ở giữa' / 'between' picks the number between the two shown", () => {
+    const qs = find(/(ở giữa|between)/);
+    expect(qs.length).toBeGreaterThanOrEqual(4);
+    for (const q of qs) {
+      const [a, , b] = glyphText(q).split(" ").map(Number);
+      expect(b! - a!, q.id).toBe(2);
+      const vi = q.prompt.match(/ở giữa (\d+) và (\d+)/);
+      if (vi) expect([+vi[1]!, +vi[2]!], q.id).toEqual([a, b]);
+      const en = q.prompt.match(/between (\w+) and (\w+)\?/);
+      if (en)
+        expect([EN.indexOf(en[1]!), EN.indexOf(en[2]!)], q.id).toEqual([a, b]);
+      onlyOne(q, (n) => n === a! + 1);
+    }
+  });
+
+  it("English 'What comes after/before N' picks N±1 and says N in both languages", () => {
+    const qs = find(/^What comes (after|before) (\w+)\?/);
+    expect(qs.length).toBeGreaterThanOrEqual(4);
+    for (const q of qs) {
+      const [, dir, word] = q.prompt.match(
+        /^What comes (after|before) (\w+)\?/,
+      )!;
+      const n = EN.indexOf(word!);
+      expect(q.prompt, q.id).toContain(
+        `${dir === "after" ? "sau" : "trước"} ${n}?`,
+      );
+      expect(glyphText(q), q.id).toBe(String(n));
+      onlyOne(q, (v) => v === n + (dir === "after" ? 1 : -1));
+    }
+  });
+
+  it("even-number questions have exactly one even option, and it is the answer", () => {
+    const qs = find(/(Số nào là số chẵn|Which number is even)\?/);
+    expect(qs.length).toBeGreaterThanOrEqual(4);
+    for (const q of qs) onlyOne(q, (n) => n % 2 === 0);
+    for (const q of find(/^Nhóm nào xếp thành từng đôi vừa hết\?$/))
+      onlyOne(q, (n) => n % 2 === 0);
+  });
+
+  it("'expr = ?' sums: the answer is the value and no step goes below 0", () => {
+    const qs = questions.filter((q) => / = \?$/.test(glyphText(q)));
+    expect(qs.length).toBeGreaterThanOrEqual(20);
+    for (const q of qs) {
+      const t = glyphText(q)
+        .replace(/ = \?$/, "")
+        .split(" ");
+      let v = Number(t[0]);
+      for (let i = 1; i < t.length; i += 2) {
+        v += (t[i] === "+" ? 1 : -1) * Number(t[i + 1]);
+        expect(v, q.id).toBeGreaterThanOrEqual(0);
+      }
+      onlyOne(q, (n) => n === v);
+      const en = q.prompt.match(/^What is (\w+) (plus|take away) (\w+)\?/);
+      if (en)
+        expect(
+          [
+            EN.indexOf(en[1]!),
+            en[2] === "plus" ? "+" : "−",
+            EN.indexOf(en[3]!),
+          ],
+          q.id,
+        ).toEqual([Number(t[0]), t[1], Number(t[2])]);
+    }
+  });
+
+  it("worksheet skills sit just before each world's 'Nâng cao' skill", () => {
+    const ws = ["nk-ss", "nk-pt", "iq-ql", "ei-mt"];
+    for (const w of catalog.worlds) {
+      const ids = w.skills.map((s) => s.id);
+      const mine = ids.filter((id) => ws.includes(id));
+      if (mine.length === 0) continue;
+      expect(ids.slice(-1 - mine.length, -1), w.id).toEqual(mine);
+    }
+    expect(
+      catalog.worlds
+        .flatMap((w) => w.skills.map((s) => s.id))
+        .filter((id) => ws.includes(id)),
+    ).toEqual(ws);
   });
 });

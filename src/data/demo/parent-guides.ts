@@ -14,6 +14,29 @@ export interface SkillGuide {
 }
 
 export const SKILL_GUIDES: Record<string, SkillGuide> = {
+  "nk-ss": {
+    summary:
+      "So sánh số đến 25, dấu >, <, =, số liền trước / liền sau / ở giữa, làm quen số chẵn.",
+    homeActivity:
+      "Đi cầu thang cùng bé, dừng ở một bậc và hỏi: bậc trước là số mấy, bậc sau là số mấy?",
+  },
+  "nk-pt": {
+    summary: "Cộng, trừ trong phạm vi 10 và tính hai bước liền nhau đến 20.",
+    homeActivity:
+      "Đặt vài viên kẹo lên bàn, thêm hoặc bớt vài viên và để bé tự đếm lại kết quả.",
+  },
+  "iq-ql": {
+    summary:
+      "Quy luật hình và màu dài hơn (AAB, AABB, ABBA), quy luật số đếm cách 2.",
+    homeActivity:
+      "Xếp thìa, đũa theo quy luật “thìa, đũa, đũa” rồi để bé xếp tiếp.",
+  },
+  "ei-mt": {
+    summary:
+      "Toán bằng tiếng Anh: bigger / smaller, before / after / between, even, plus, take away.",
+    homeActivity:
+      "Hỏi bé bằng tiếng Anh khi chia đồ ăn: “Which is bigger?”, “Two plus one?”.",
+  },
   "af-adv": {
     summary: "Thứ tự bảng chữ cái, chữ có dấu và âm đầu khó hơn (c / ch).",
     homeActivity:

@@ -1,6 +1,7 @@
 import type { AnswerKey } from "@/features/learning/grading/keys";
 
 import { ADVANCED_KEYS } from "./advanced";
+import { WORKSHEET_KEYS } from "./worksheets";
 import { EXPANSION_KEYS } from "./expansion";
 
 /**
@@ -126,6 +127,7 @@ export const DEMO_ANSWER_KEYS: Readonly<Record<string, AnswerKey>> = {
   ...EXPANSION_KEYS,
   // Release 4 "Nâng cao" lessons (advanced.ts).
   ...ADVANCED_KEYS,
+  ...WORKSHEET_KEYS,
 };
 
 export function getDemoAnswerKey(questionId: string): AnswerKey | undefined {

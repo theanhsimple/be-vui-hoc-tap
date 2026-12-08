@@ -4,6 +4,7 @@ import { ArrowRight, Heart, House } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { cn } from "@/lib/cn";
 import type { PlacementRun } from "@/features/learning/backend/placement";
 import { useLearningRuntime } from "@/features/learning/runtime";
 import type {
@@ -22,7 +23,7 @@ import { LittleButton } from "../../ui/LittleButton";
 import { LittleCard } from "../../ui/LittleCard";
 import { ActivityRenderer } from "../activities/ActivityRenderer";
 import { StudentScreen } from "../StudentScreen";
-import { VisualView } from "../VisualView";
+import { isWideGlyph, VisualView } from "../VisualView";
 import { MemorizeStage } from "../lessons/MemorizeStage";
 
 /** Errors after which the page reloads the run from the server. */
@@ -202,11 +203,19 @@ export function PlacementPlayer({
           }
           stimulus={
             question.stimulus ? (
-              <span className="block w-[clamp(140px,26vw,260px)] rounded-xl bg-surface p-4 shadow-sm">
+              <span
+                className={cn(
+                  "block rounded-xl bg-surface p-4 shadow-sm",
+                  isWideGlyph(question.stimulus)
+                    ? "w-[clamp(240px,52vw,440px)]"
+                    : "w-[clamp(140px,26vw,260px)]",
+                )}
+              >
                 <VisualView
                   visual={question.stimulus}
                   label="Hình câu hỏi"
                   priority
+                  wide
                 />
               </span>
             ) : undefined

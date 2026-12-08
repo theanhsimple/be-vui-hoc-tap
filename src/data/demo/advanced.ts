@@ -87,7 +87,7 @@ export const VI_ALPHABET = [
 // ── New builders ────────────────────────────────────────────────────────
 
 /** "Chọn tất cả …" — `answers` are indexes into `options`. */
-function multi(
+export function multi(
   id: string,
   l: Level,
   prompt: string,
@@ -115,7 +115,7 @@ const pics = (keys: Array<PictureKey | [PictureKey, string]>) =>
   keys.map((k, i) =>
     Array.isArray(k) ? pic(ABC6[i]!, k[0], k[1]) : pic(ABC6[i]!, k),
   );
-const nums = (ns: number[]) => ns.map((n, i) => num(ABC6[i]!, n));
+export const nums = (ns: number[]) => ns.map((n, i) => num(ABC6[i]!, n));
 const letters = (ls: string[]) => ls.map((t, i) => letter(ABC6[i]!, t));
 
 /** "N gồm a và mấy?" — shows "N = a + ?". */
@@ -148,7 +148,7 @@ const SIGNS = [
   { text: "=", label: "Bằng" },
 ];
 /** "Chọn dấu đúng" for "a ? b". */
-function compare(id: string, l: Level, a: number, b: number): Built {
+export function compare(id: string, l: Level, a: number, b: number): Built {
   const options = SIGNS.map((s, i) =>
     opt(ABC[i]!, s.label, glyph(s.text, "coral")),
   );
@@ -218,7 +218,7 @@ function orderDesc(id: string, l: Level, ns: number[]): Built {
 }
 
 /** "Số nào còn thiếu trong dãy?" — arithmetic run (step may be 2 or −2). */
-function missing(
+export function missing(
   id: string,
   l: Level,
   start: number,
@@ -328,7 +328,7 @@ function letterNext(
 }
 
 /** Repeating number pattern; blanks at the end. */
-function numPattern(
+export function numPattern(
   id: string,
   l: Level,
   unit: number[],
@@ -459,7 +459,7 @@ function memoryNumbers(
   };
 }
 
-const EN_NUMBERS = [
+export const EN_NUMBERS = [
   "zero",
   "one",
   "two",

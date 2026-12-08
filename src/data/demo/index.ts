@@ -1,6 +1,7 @@
 import { ADVANCED } from "./advanced";
 import { EXPANSION } from "./expansion";
 import type { WorldSource } from "./helpers";
+import { WORKSHEETS } from "./worksheets";
 import { alphabetForest } from "./worlds/alphabet-forest";
 import { challengeArena } from "./worlds/challenge-arena";
 import { englishIsland } from "./worlds/english-island";
@@ -17,6 +18,8 @@ const withExpansion = (w: WorldSource): WorldSource => ({
       ...s,
       lessons: [...s.lessons, ...(EXPANSION[s.id] ?? [])],
     })),
+    // Release 5: worksheet-style skills, before the "Nâng cao" skill.
+    ...(WORKSHEETS[w.id] ?? []),
     // Release 4: the harder "Nâng cao" skill comes last in each world.
     ...(ADVANCED[w.id] ? [ADVANCED[w.id]!] : []),
   ],

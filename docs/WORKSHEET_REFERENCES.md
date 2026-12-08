@@ -163,4 +163,18 @@ hai ý hay giữ lại: nhân vật ở lối vào, đích là “nhà” của 
 4. **Tranh truyện 4 bước** có nhân vật: cần vẽ tranh (mục 6).
 5. **Tìm điểm khác** (bản lưới hình trước), rồi **mê cung**: cần loại câu hỏi mới (mục 8, 9).
 
-Chưa mục nào ở trên được làm trong app; đây là tài liệu tham khảo cho các đợt sau.
+## Đã đưa vào app (đợt 5, D-062)
+
+Bốn kỹ năng “Luyện theo phiếu” (`src/data/demo/worksheets.ts`), mỗi kỹ năng đứng
+ngay trước kỹ năng Nâng cao của thế giới đó; số liệu và hình do app tự soạn.
+
+| Thế giới | Kỹ năng | Bài | Từ mục |
+|---|---|---|---|
+| Vương Quốc Số | So sánh và thứ tự số | Số nào lớn hơn? · Lớn nhất, bé nhất · Dấu lớn, bé, bằng · Trước, sau, ở giữa · Số chẵn, số lẻ | 1, 2, 3, 3b |
+| Vương Quốc Số | Cộng trừ theo phiếu | Phép cộng trong 10 · Phép trừ trong 10 · Cộng trừ hai bước | 4 |
+| Lâu Đài IQ | Quy luật theo phiếu | Hình gì tiếp theo? · Tô màu theo mẫu · Quy luật số | 5 |
+| Đảo Tiếng Anh | Maths in English | Bigger or smaller? · Before, after, between · Even, plus, take away | 1, 2, 3, 3b, 4, 5 (tiếng Anh) |
+
+Còn lại, cần tranh vẽ mới hoặc loại câu hỏi mới: cái cân (mục 7), xếp tranh
+truyện 4 bước (mục 6; hình hiện có chưa đủ để kể chuyện), tìm điểm khác (mục 8),
+mê cung (mục 9).

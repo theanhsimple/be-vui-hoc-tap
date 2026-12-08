@@ -11,6 +11,7 @@ import {
   useState,
 } from "react";
 
+import { cn } from "@/lib/cn";
 import type { SessionState } from "@/features/learning/backend/overview";
 import { useLearningRuntime } from "@/features/learning/runtime";
 import {
@@ -34,7 +35,7 @@ import { LittleIconButton } from "../../ui/LittleIconButton";
 import { LittleModal } from "../../ui/LittleModal";
 import { ActivityRenderer } from "../activities/ActivityRenderer";
 import { StudentScreen } from "../StudentScreen";
-import { VisualView } from "../VisualView";
+import { isWideGlyph, VisualView } from "../VisualView";
 import { MemorizeStage } from "./MemorizeStage";
 
 export interface LessonPlayerProps {
@@ -215,11 +216,19 @@ export function LessonPlayer({ lesson, world, session }: LessonPlayerProps) {
           }
           stimulus={
             question.stimulus ? (
-              <span className="block w-[clamp(140px,26vw,260px)] rounded-xl bg-surface p-4 shadow-sm">
+              <span
+                className={cn(
+                  "block rounded-xl bg-surface p-4 shadow-sm",
+                  isWideGlyph(question.stimulus)
+                    ? "w-[clamp(240px,52vw,440px)]"
+                    : "w-[clamp(140px,26vw,260px)]",
+                )}
+              >
                 <VisualView
                   visual={question.stimulus}
                   label="Hình câu hỏi"
                   priority
+                  wide
                 />
               </span>
             ) : undefined

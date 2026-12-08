@@ -16,13 +16,28 @@ const GLYPH_FILL: Record<BrandTone, string> = {
  * Glyph font size in the 120×120 viewBox: big for one or two characters,
  * shrunk for longer text ("2 + 1", "6 7 ? 9") so it never gets clipped.
  */
-export const glyphFontSize = (text: string) => {
-  if (text.length <= 1) return 88;
-  if (text.length === 2) return 64;
+const glyphEm = (text: string) => {
   // Approximate width in ems: digits/symbols ≈ 0.62, spaces ≈ 0.28.
   const spaces = text.split(" ").length - 1;
-  const em = (text.length - spaces) * 0.62 + spaces * 0.28;
-  return Math.min(64, Math.floor(112 / em));
+  return (text.length - spaces) * 0.62 + spaces * 0.28;
+};
+
+/** Box width (viewBox units) for a glyph drawn `wide`: 120 or 240. */
+const glyphBox = (text: string, wide?: boolean) =>
+  wide && isWideText(text) ? 240 : 120;
+const isWideText = (text: string) => text.length > 2 && glyphEm(text) > 3;
+
+/**
+ * True for long glyphs ("14 − 3 − 9 = ?") that read better in a 2:1 box.
+ * Callers that can give the visual a wider slot pass `wide` to VisualView.
+ */
+export const isWideGlyph = (v: Visual) =>
+  v.kind === "glyph" && isWideText(v.text);
+
+export const glyphFontSize = (text: string, box = 120) => {
+  if (text.length <= 1) return 88;
+  if (text.length === 2) return 64;
+  return Math.min(64, Math.floor((box - 8) / glyphEm(text)));
 };
 
 const groupCols = (n: number) => (n <= 3 ? n : n === 4 ? 2 : n <= 6 ? 3 : 4);
@@ -33,6 +48,8 @@ export interface VisualViewProps {
   label?: string;
   className?: string;
   priority?: boolean;
+  /** Let a long glyph use a 2:1 box (the caller gives it a wide slot). */
+  wide?: boolean;
 }
 
 /** Renders any content Visual so it scales to its container. */
@@ -41,6 +58,7 @@ export function VisualView({
   label,
   className,
   priority,
+  wide,
 }: VisualViewProps) {
   if (visual.kind === "illustration") {
     return label ? (
@@ -55,20 +73,21 @@ export function VisualView({
     );
   }
   if (visual.kind === "glyph") {
+    const box = glyphBox(visual.text, wide);
     return (
       <svg
-        viewBox="0 0 120 120"
+        viewBox={`0 0 ${box} 120`}
         role={label ? "img" : undefined}
         aria-label={label}
         aria-hidden={label ? undefined : true}
         className={cn("block h-auto w-full", className)}
       >
         <text
-          x="60"
+          x={box / 2}
           y="62"
           textAnchor="middle"
           dominantBaseline="central"
-          fontSize={glyphFontSize(visual.text)}
+          fontSize={glyphFontSize(visual.text, box)}
           fontWeight={800}
           className={GLYPH_FILL[visual.tone ?? "blue"]}
         >
